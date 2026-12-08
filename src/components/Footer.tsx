@@ -1,0 +1,186 @@
+"use client";
+
+import Link from "next/link";
+import { Fragment, useRef, useState, type PointerEvent } from "react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import {
+  FOOTER_COPY,
+  FOOTER_LINKS,
+  HERO_COPY,
+  NAV_LINKS,
+  SERVICES,
+} from "@/lib/site-data";
+import { BrandLogo } from "./BrandLogo";
+
+export function Footer() {
+  const year = new Date().getFullYear();
+  const wordmarkRef = useRef<HTMLDivElement | null>(null);
+  const [wordmarkActive, setWordmarkActive] = useState(false);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleWordmarkMove = (e: PointerEvent<HTMLDivElement>) => {
+    const el = wordmarkRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    if (!wordmarkActive) setWordmarkActive(true);
+  };
+
+  return (
+    <footer className="relative overflow-hidden bg-[#070706] pt-20 pb-8 sm:pt-24">
+      {/* Subtle ambient golden glow at top center */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 h-64 w-[min(92vw,760px)] -translate-x-1/2 rounded-full bg-[#D4AF37]/[0.06] blur-[110px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Main multi-column footer grid */}
+        <div className="grid gap-12 pb-16 lg:grid-cols-12 lg:gap-8">
+          {/* Column 1: Brand summary & primary action */}
+          <div className="lg:col-span-5">
+            <BrandLogo variant="stacked" />
+            <p className="mt-5 max-w-[44ch] text-[15px] leading-[1.8] text-[#B8B8B2]">
+              {FOOTER_COPY.description}
+            </p>
+            <p className="mt-4 text-xs font-medium tracking-[0.04em] text-[#8E8E88]">
+              {HERO_COPY.smallLine}
+            </p>
+            <div className="mt-7">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/10 px-6 py-3 text-sm font-semibold text-[#F4DC8B] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A0A0A]"
+              >
+                <span>Start a conversation</span>
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </div>
+
+          {/* Column 2: Explore */}
+          <div className="sm:col-span-1 lg:col-span-2 lg:col-start-7">
+            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#D4AF37]">
+              Explore
+            </h2>
+            <ul className="mt-5 space-y-3.5">
+              {NAV_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="group inline-flex items-center gap-2 text-[15px] text-[#D4D4CE] transition-colors hover:text-[#D4AF37]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-1 w-1 rounded-full bg-[#D4AF37]/0 transition-colors group-hover:bg-[#D4AF37]"
+                    />
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Capabilities */}
+          <div className="lg:col-span-3">
+            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#D4AF37]">
+              Capabilities
+            </h2>
+            <ul className="mt-5 space-y-3.5">
+              {SERVICES.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    href={`/services#${service.slug}`}
+                    className="group inline-flex items-center gap-2 text-[15px] text-[#D4D4CE] transition-colors hover:text-[#D4AF37]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-1 w-1 rounded-full bg-[#D4AF37]/0 transition-colors group-hover:bg-[#D4AF37]"
+                    />
+                    <span>{service.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Back to top control */}
+          <div className="flex items-start lg:col-span-1 lg:justify-end">
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              className="group inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white/80 transition-all duration-200 hover:-translate-y-1 hover:border-[#D4AF37] hover:bg-[#D4AF37]/12 hover:text-[#D4AF37]"
+            >
+              <ArrowUp
+                className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        </div>
+
+        {/* Interactive Architectural BRAND NERVE Wordmark with Cursor-Tracking Gold Spotlight */}
+        <div
+          ref={wordmarkRef}
+          onPointerMove={handleWordmarkMove}
+          onPointerEnter={handleWordmarkMove}
+          onPointerLeave={() => setWordmarkActive(false)}
+          className="relative cursor-default select-none overflow-hidden border-t border-white/8 text-center"
+        >
+          <div
+            aria-hidden="true"
+            className={`bn-footer-wordmark-aura pointer-events-none absolute inset-0 transition-opacity duration-300 ${
+              wordmarkActive ? "opacity-100" : "opacity-0"
+            }`}
+          />
+          <p className="bn-footer-wordmark-base relative w-full py-8 text-[clamp(2.75rem,11vw,8.5rem)] font-extrabold uppercase leading-[0.9] tracking-[0.12em] sm:py-10">
+            BRAND NERVE
+          </p>
+          <p
+            aria-hidden="true"
+            className={`bn-footer-wordmark-glow pointer-events-none absolute inset-0 w-full py-8 text-[clamp(2.75rem,11vw,8.5rem)] font-extrabold uppercase leading-[0.9] tracking-[0.12em] transition-opacity duration-300 sm:py-10 ${
+              wordmarkActive ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            BRAND NERVE
+          </p>
+        </div>
+
+        {/* Bottom bar with copyright and required links */}
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/8 pt-7 text-sm sm:flex-row">
+          <div className="text-[#8E8E88]">
+            &copy; {year} Brand Nerve. All Rights Reserved.
+          </div>
+
+          <nav
+            aria-label="Footer legal and quick links"
+            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2"
+          >
+            {FOOTER_LINKS.map((link, index) => (
+              <Fragment key={link.label}>
+                <Link
+                  href={link.href}
+                  className="text-[#C8C8C2] transition-colors hover:text-[#D4AF37]"
+                >
+                  {link.label}
+                </Link>
+                {index < FOOTER_LINKS.length - 1 && (
+                  <span aria-hidden="true" className="text-[#D4AF37]/50">
+                    &middot;
+                  </span>
+                )}
+              </Fragment>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </footer>
+  );
+}

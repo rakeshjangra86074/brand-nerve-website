@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  --bn-gold: #D4AF37;
+  --bn-gold-hover: #E3BE48;
+  --bn-gold-dark: #A68421;
+  --bn-bg: #0A0A0A;
+  --bn-surface: #0D0D0C;
+  --bn-card: #131311;
+  --bn-card-hover: #171613;
+  --bn-text: #FFFFFF;
+  --bn-muted: #C8C8C4;
+  --bn-subtle: #9A9A94;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bn-bg);
+    color: var(--bn-text);
+  }
+
+  body {
+    background-color: var(--bn-bg);
+    color: var(--bn-text);
+    font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section[id],
+  article[id],
+  p[id] {
+    scroll-margin-top: 100px;
+  }
+
+  ::selection {
+    background-color: var(--bn-gold);
+    color: #0A0A0A;
+  }
+}
+
+/* Infinite Capabilities Marquee */
+@keyframes bn-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.bn-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: bn-marquee-scroll 34s linear infinite;
+}
+
+.bn-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.bn-marquee-word {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.24);
+  color: transparent;
+  transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
+}
+
+.bn-marquee-word:hover {
+  color: var(--bn-gold);
+  -webkit-text-stroke-color: var(--bn-gold);
+}
+
+/* Subtle Hero Sculpture Float */
+@keyframes bn-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+.bn-animate-float {
+  animation: bn-float 9s ease-in-out infinite;
+}
+
+/* Animated Gold Divider Line at the end of every section */
+@keyframes bn-divider-sweep {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(360%);
+    opacity: 0;
+  }
+}
+
+.bn-divider-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1.5px;
+  width: 28%;
+  min-width: 140px;
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0) 0%,
+    rgba(212, 175, 55, 0.55) 28%,
+    rgba(255, 240, 185, 0.98) 50%,
+    rgba(212, 175, 55, 0.55) 72%,
+    rgba(212, 175, 55, 0) 100%
+  );
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.65);
+  animation: bn-divider-sweep 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Subtle slow ambient drift for 3D hero render */
+@keyframes bn-hero-drift {
+  0%, 100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.065) translate3d(-10px, -6px, 0);
+  }
+}
+
+.bn-hero-3d-img {
+  animation: bn-hero-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Interactive Cursor-Tracking Gold Spotlight for Footer BRAND NERVE Wordmark */
+.bn-footer-wordmark-base {
+  color: rgba(255, 255, 255, 0.06);
+  -webkit-text-stroke: 1px rgba(212, 175, 55, 0.16);
+}
+
+.bn-footer-wordmark-glow {
+  background: linear-gradient(
+    120deg,
+    #fff4c2 0%,
+    #e5be4c 38%,
+    #d4af37 68%,
+    #fff0ad 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 240, 185, 0.45);
+  filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.42));
+  -webkit-mask-image: radial-gradient(
+    230px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 38%,
+    rgba(0, 0, 0, 0) 74%
+  );
+  mask-image: radial-gradient(
+    230px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 38%,
+    rgba(0, 0, 0, 0) 74%
+  );
+}
+
+.bn-footer-wordmark-aura {
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(212, 175, 55, 0.14) 0%,
+    rgba(212, 175, 55, 0.04) 45%,
+    transparent 75%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bn-marquee-track,
+  .bn-animate-float,
+  .bn-divider-beam,
+  .bn-hero-3d-img {
+    animation: none;
+  }
+  .bn-divider-beam {
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.7;
+  }
+}
