@@ -45,8 +45,8 @@ export function HeroSection() {
         </>
       )}
 
-      {/* Top-Right Anchored 3D Solar System on desktop (+40% larger; flows cleanly below text on mobile) */}
-      <div className="order-2 mt-6 flex w-full justify-center px-2 lg:order-none lg:pointer-events-auto lg:absolute lg:top-8 lg:right-0 lg:z-[8] lg:mt-0 lg:w-[66vw] lg:max-w-[952px] lg:px-0 xl:top-6 xl:right-2">
+      {/* Top-Right Anchored 3D Solar System on desktop (-10% refined size, shifted cleanly right with zero clipping) */}
+      <div className="order-2 mt-6 flex w-full justify-center px-2 lg:order-none lg:pointer-events-auto lg:absolute lg:top-8 lg:right-0 lg:z-[8] lg:mt-0 lg:w-[59vw] lg:max-w-[856px] lg:px-0 xl:top-6 xl:right-2">
         <HeroSolarSystem />
       </div>
 

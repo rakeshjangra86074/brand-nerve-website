@@ -625,19 +625,18 @@ export function HeroSolarSystem() {
 
       ctx.clearRect(0, 0, width, height);
 
-      const cx = width * 0.5;
-      const cy = height * 0.48;
-      // Guarantee every planet, icon orb, and hover tooltip stays safely inside bounds on all sides
-      const maxOrbitX = 246;
-      const maxOrbitY = 175;
-      const unitScale = Math.min(
-        Math.max(0.55, (width * 0.5 - 52) / maxOrbitX),
-        Math.max(0.55, (height * 0.48 - 52) / maxOrbitY)
-      );
-      const fov = 820;
-      const camZ = 820;
-      // Large commanding 3D Sun sphere scaled proportionally (+40% stage)
-      const sunR = Math.max(60, 90 * unitScale);
+      const cx = width * 0.52;
+      const cy = height * 0.49;
+      // Account for worst-case 3D front-orbit perspective magnification (~1.25x) + planet ring / orb radius
+      const edgePadX = 64;
+      const edgePadY = 64;
+      const availHalfX = Math.max(80, Math.min(cx, width - cx) - edgePadX);
+      const availHalfY = Math.max(80, Math.min(cy, height - cy) - edgePadY);
+      const unitScale = Math.min(availHalfX / 305, availHalfY / 232);
+      const fov = 860;
+      const camZ = 860;
+      // Commanding 3D Sun sphere scaled proportionally inside guaranteed unclipped orbits
+      const sunR = Math.max(48, 86 * unitScale);
 
       // Twinkling ambient stars / gold dust
       const lightMode = document.documentElement.dataset.theme === "light";
@@ -772,7 +771,7 @@ export function HeroSolarSystem() {
     <div
       ref={containerRef}
       aria-label="3D solar orbit with planets and digital marketing tool icons rotating around the sun"
-      className="relative h-[500px] w-full max-w-[952px] select-none sm:h-[620px] lg:h-[780px] xl:h-[840px]"
+      className="relative h-[450px] w-full max-w-[856px] select-none sm:h-[558px] lg:h-[700px] xl:h-[756px]"
     >
       {/* 3D Sun, Planets & Tilted Orbital Rings Canvas */}
       <canvas
@@ -807,14 +806,14 @@ export function HeroSolarSystem() {
                 hoveredIndexRef.current = null;
               }
             }}
-            className={`group pointer-events-auto absolute top-0 left-0 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] sm:h-14 sm:w-14 lg:h-[60px] lg:w-[60px] ${
+            className={`group pointer-events-auto absolute top-0 left-0 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] sm:h-12 sm:w-12 lg:h-[54px] lg:w-[54px] ${
               isLight
                 ? "border-[#B88918]/50 bg-[radial-gradient(circle_at_30%_30%,#FFFFFF_0%,#F8F3E8_70%,#ECE2CC_100%)] text-[#9B6F0E] shadow-[0_10px_24px_rgba(20,19,16,0.14),0_0_16px_rgba(184,137,24,0.18),inset_0_1px_2px_rgba(255,255,255,0.9)] hover:border-[#141310] hover:bg-[#141310] hover:text-[#F4DC8B]"
                 : "border-[#D4AF37]/50 bg-[radial-gradient(circle_at_30%_30%,#2A2519_0%,#12110E_70%,#090908_100%)] text-[#F0CC64] shadow-[0_10px_24px_rgba(0,0,0,0.68),0_0_18px_rgba(212,175,55,0.22),inset_0_1px_2px_rgba(255,244,195,0.35)] hover:border-[#FFF0B3] hover:text-[#FFF4C2]"
             }`}
             style={{ willChange: "transform, opacity" }}
           >
-            <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+            <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
 
             {/* Tool name tooltip revealed on cursor hover / keyboard focus */}
             <span
