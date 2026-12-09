@@ -602,6 +602,34 @@ export function HeroSolarSystem() {
       ctx.stroke();
     };
 
+    // Precompute exact worst-case projected orbit extents once (for zero-clipping dynamic scaling)
+    const FOV = 920;
+    const CAM_Z = 920;
+    let maxNormX = 1;
+    let maxNormY = 1;
+    for (const ring of ORBIT_RINGS) {
+      for (let s = 0; s < 36; s++) {
+        const a = (s / 36) * Math.PI * 2;
+        for (const yawSample of [-0.2, 0.2]) {
+          for (const pitchSample of [0.02, 0.3]) {
+            const p = getOrbitPoint(
+              ring.radius,
+              a,
+              ring.tiltX,
+              ring.tiltZ,
+              yawSample,
+              pitchSample
+            );
+            const pScale = FOV / Math.max(240, CAM_Z + p.z * 1.15);
+            const px = Math.abs(p.x * pScale);
+            const py = Math.abs(p.y * pScale);
+            if (px > maxNormX) maxNormX = px;
+            if (py > maxNormY) maxNormY = py;
+          }
+        }
+      }
+    }
+
     const render = (now: number) => {
       if (!isVisible && !prefersReducedMotion) {
         animId = 0;
@@ -625,18 +653,18 @@ export function HeroSolarSystem() {
 
       ctx.clearRect(0, 0, width, height);
 
-      const cx = width * 0.52;
-      const cy = height * 0.49;
-      // Account for worst-case 3D front-orbit perspective magnification (~1.25x) + planet ring / orb radius
-      const edgePadX = 64;
-      const edgePadY = 64;
-      const availHalfX = Math.max(80, Math.min(cx, width - cx) - edgePadX);
-      const availHalfY = Math.max(80, Math.min(cy, height - cy) - edgePadY);
-      const unitScale = Math.min(availHalfX / 305, availHalfY / 232);
-      const fov = 860;
-      const camZ = 860;
-      // Commanding 3D Sun sphere scaled proportionally inside guaranteed unclipped orbits
-      const sunR = Math.max(48, 86 * unitScale);
+      const cx = width * 0.5;
+      const cy = height * 0.5;
+      const fov = FOV;
+      const camZ = CAM_Z;
+
+      // Reserve exact margin for icon orbs (28px half-width + hover scale/glow) and top tooltip (56px)
+      const safeHalfX = Math.max(80, width * 0.5 - 48);
+      const safeHalfY = Math.max(80, height * 0.5 - 56);
+      const unitScale = Math.min(safeHalfX / maxNormX, safeHalfY / maxNormY);
+
+      // Commanding 3D Sun sphere filling the heart of the unclipped right-side space
+      const sunR = Math.max(46, 86 * unitScale);
 
       // Twinkling ambient stars / gold dust
       const lightMode = document.documentElement.dataset.theme === "light";
@@ -771,7 +799,7 @@ export function HeroSolarSystem() {
     <div
       ref={containerRef}
       aria-label="3D solar orbit with planets and digital marketing tool icons rotating around the sun"
-      className="relative h-[450px] w-full max-w-[856px] select-none sm:h-[558px] lg:h-[700px] xl:h-[756px]"
+      className="relative h-[400px] w-full select-none sm:h-[480px] lg:h-[calc(100vh-150px)] lg:min-h-[540px] lg:max-h-[760px]"
     >
       {/* 3D Sun, Planets & Tilted Orbital Rings Canvas */}
       <canvas
@@ -806,7 +834,7 @@ export function HeroSolarSystem() {
                 hoveredIndexRef.current = null;
               }
             }}
-            className={`group pointer-events-auto absolute top-0 left-0 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] sm:h-12 sm:w-12 lg:h-[54px] lg:w-[54px] ${
+            className={`group pointer-events-auto absolute top-0 left-0 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] sm:h-13 sm:w-13 lg:h-[56px] lg:w-[56px] ${
               isLight
                 ? "border-[#B88918]/50 bg-[radial-gradient(circle_at_30%_30%,#FFFFFF_0%,#F8F3E8_70%,#ECE2CC_100%)] text-[#9B6F0E] shadow-[0_10px_24px_rgba(20,19,16,0.14),0_0_16px_rgba(184,137,24,0.18),inset_0_1px_2px_rgba(255,255,255,0.9)] hover:border-[#141310] hover:bg-[#141310] hover:text-[#F4DC8B]"
                 : "border-[#D4AF37]/50 bg-[radial-gradient(circle_at_30%_30%,#2A2519_0%,#12110E_70%,#090908_100%)] text-[#F0CC64] shadow-[0_10px_24px_rgba(0,0,0,0.68),0_0_18px_rgba(212,175,55,0.22),inset_0_1px_2px_rgba(255,244,195,0.35)] hover:border-[#FFF0B3] hover:text-[#FFF4C2]"
