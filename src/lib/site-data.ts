@@ -6,6 +6,8 @@ export interface ServiceItem {
   startingPrice: string;
   priceSuffix?: string;
   description: string;
+  deliverables: string[];
+  note?: string;
   ctaLabel: string;
   image: string;
   imageAlt: string;
@@ -75,7 +77,15 @@ export const SERVICES: ServiceItem[] = [
     packageName: "Brand Starter",
     startingPrice: "₹7,500",
     description:
-      "Get clear on who you’re for, what makes you different, and how to talk about it. Includes a discovery call, audience and positioning basics, brand messaging, tagline options, and a simple visual direction.",
+      "Get clear on who your business serves, what makes it different, and how to talk about it.",
+    deliverables: [
+      "Discovery call",
+      "Audience and competitor overview",
+      "Positioning and key message",
+      "Tagline options",
+      "Simple brand direction",
+      "One revision round",
+    ],
     ctaLabel: "Explore this package",
     image: "/images/home/service-strategy.jpg?v=3",
     imageAlt: "Sunlit wooden strategy desk with open notebooks, paper cards, pen, and ceramic coffee cup",
@@ -87,7 +97,15 @@ export const SERVICES: ServiceItem[] = [
     packageName: "Identity Essentials",
     startingPrice: "₹15,000",
     description:
-      "Turn your strategy into a visual identity with character. Includes primary and secondary logo versions, a colour palette, typography, basic brand guidelines, and two revision rounds.",
+      "Turn your brand strategy into a distinctive visual identity that feels consistent across every touchpoint.",
+    deliverables: [
+      "Primary logo and secondary logo variation",
+      "Colour palette",
+      "Typography selection",
+      "Basic brand guidelines",
+      "Social profile image",
+      "Two revision rounds",
+    ],
     ctaLabel: "Explore this package",
     image: "/images/home/service-identity.jpg?v=3",
     imageAlt: "Natural-light designer desk with cotton paper stationery samples, linen and cardstock swatches, steel ruler, and wooden pencil",
@@ -99,7 +117,16 @@ export const SERVICES: ServiceItem[] = [
     packageName: "Website Launch",
     startingPrice: "₹25,000",
     description:
-      "Get a polished, mobile-friendly website that helps people understand what you do and how to get in touch. Includes up to five pages, responsive design, a contact form, and basic on-page SEO setup.",
+      "Get a polished, mobile-friendly website that explains your services clearly and makes it easy for visitors to contact you.",
+    deliverables: [
+      "Up to three pages",
+      "Responsive design for mobile and desktop",
+      "Contact form",
+      "Basic on-page SEO setup",
+      "Social media links",
+      "Two revision rounds",
+    ],
+    note: "The client provides the final website copy and images.",
     ctaLabel: "Explore this package",
     image: "/images/home/service-web.jpg?v=3",
     imageAlt: "Web designer working at a sunlit wooden desk with laptop, smartphone, pencil wireframe sketchbook, and coffee mug",
@@ -112,7 +139,16 @@ export const SERVICES: ServiceItem[] = [
     startingPrice: "₹12,000",
     priceSuffix: "per month",
     description:
-      "Show up more consistently with a practical monthly plan. Includes one digital channel, a monthly content plan, up to eight posts or creative assets, captions, basic scheduling, and a monthly summary.",
+      "Start showing up consistently online with a practical monthly marketing plan.",
+    deliverables: [
+      "One digital channel",
+      "Monthly content calendar",
+      "Up to eight posts or creative assets",
+      "Captions for each post",
+      "Basic scheduling",
+      "Monthly performance summary",
+    ],
+    note: "The paid advertising budget is not included.",
     ctaLabel: "Explore this package",
     image: "/images/home/service-marketing.jpg?v=3",
     imageAlt: "Two marketing strategists reviewing a digital campaign together on a laptop in a sunlit studio",
@@ -124,7 +160,13 @@ export const SERVICES: ServiceItem[] = [
     packageName: "Content Starter",
     startingPrice: "₹8,000",
     description:
-      "Get a useful batch of on-brand content. Includes up to five social captions or short-form content pieces, one content direction, and one revision round.",
+      "Create useful, on-brand content to make your communication more consistent and recognisable.",
+    deliverables: [
+      "Up to five social captions or short-form content pieces",
+      "One content direction",
+      "Platform-ready copy",
+      "One revision round",
+    ],
     ctaLabel: "Explore this package",
     image: "/images/home/service-creative.jpg?v=3",
     imageAlt: "Behind-the-scenes daylight creative production studio with cinema camera on tripod, light diffuser, and styled tabletop set",
@@ -132,7 +174,7 @@ export const SERVICES: ServiceItem[] = [
 ];
 
 export const SERVICES_PRICING_NOTE =
-  "Prices are starting estimates. Final pricing depends on the project scope and will be confirmed before work begins. Domain, hosting, paid advertising budgets, third-party costs, and premium software are not included unless stated in the proposal.";
+  "Prices are starting estimates. Final pricing depends on the project scope and will be confirmed before work begins. Domain, hosting, paid advertising budgets, third-party costs, and premium software are not included unless mentioned in your proposal.";
 
 export const SERVICES_PAGE_HERO_COPY = {
   eyebrow: "Brand Nerve · What We Do",
@@ -177,8 +219,8 @@ export const SERVICES_PAGE_APPROACH_COPY = {
 
 export const SERVICES_PAGE_CTA_COPY = {
   eyebrow: "Have a project in mind?",
-  heading: "Need a package shaped around your budget?",
-  body: "Tell us what you’re looking for and what you’re comfortable investing. We’ll help you find a practical place to start.",
+  heading: "Not sure which package is right for you?",
+  body: "Tell us about your needs and budget. We’ll suggest a practical place to start.",
   buttonLabel: "Start a conversation",
   smallLine: "Big brief or early idea, you’re welcome to get in touch.",
 } as const;

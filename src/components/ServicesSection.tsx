@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import {
   SERVICES,
   SERVICES_PRICING_NOTE,
@@ -57,7 +57,7 @@ export function ServicesSection({
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-6">
           {SERVICES.map((service, index) => {
             const spanClass =
               index < 3
@@ -84,17 +84,17 @@ export function ServicesSection({
                   </span>
                 </div>
 
-                <div className="flex flex-grow flex-col p-7 sm:p-8">
+                <div className="flex flex-grow flex-col p-6 sm:p-8">
                   <h3 className="text-2xl font-semibold leading-snug text-[var(--bn-text)]">
                     {service.title}
                   </h3>
 
-                  <p className="mt-3.5 flex-grow text-[15px] leading-[1.72] text-[var(--bn-muted)] sm:text-base">
+                  <p className="mt-3 text-[15px] leading-[1.7] text-[var(--bn-muted)] sm:text-base">
                     {service.description}
                   </p>
 
                   {/* Package Name & Starting Price */}
-                  <div className="mt-6 rounded-2xl border border-[var(--bn-gold-border)]/70 bg-[var(--bn-gold-soft)] px-4 py-3.5">
+                  <div className="mt-5 rounded-2xl border border-[var(--bn-gold-border)]/70 bg-[var(--bn-gold-soft)] px-4 py-3.5">
                     <div className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--bn-gold)]">
                       {service.packageName}
                     </div>
@@ -113,16 +113,48 @@ export function ServicesSection({
                     </div>
                   </div>
 
-                  <Link
-                    href="/contact"
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--bn-text)] transition-colors group-hover:text-[var(--bn-gold)]"
-                  >
-                    <span>{service.ctaLabel}</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 text-[var(--bn-gold)] transition-transform duration-200 group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </Link>
+                  {/* What's included deliverables list */}
+                  <div className="mt-6 flex-grow border-t border-[var(--bn-border)] pt-5">
+                    <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--bn-text)]/80">
+                      What’s included
+                    </h4>
+                    <ul className="mt-3.5 space-y-2.5">
+                      {service.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-[14.5px] leading-[1.55] text-[var(--bn-text-secondary)] sm:text-[15px]"
+                        >
+                          <Check
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bn-gold)]"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {service.note && (
+                      <p className="mt-4 rounded-xl bg-[var(--bn-surface)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--bn-subtle)]">
+                        <span className="font-semibold text-[var(--bn-muted)]">
+                          Note:
+                        </span>{" "}
+                        {service.note}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="mt-7 border-t border-[var(--bn-border)] pt-5">
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--bn-text)] transition-colors group-hover:text-[var(--bn-gold)]"
+                    >
+                      <span>{service.ctaLabel}</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 text-[var(--bn-gold)] transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
                 </div>
               </article>
             );
