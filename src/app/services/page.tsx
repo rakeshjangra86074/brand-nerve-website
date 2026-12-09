@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "From a sharper brand story to a website built for what’s next—brand strategy, identity, web design, digital marketing, and creative from Brand Nerve.",
+    "Website Design, SEO, Social Media Marketing, Content and Creative, Video Editing, and AI Videos from Brand Nerve—clear digital services to help your business grow.",
 };
 
 export default function ServicesPage() {
@@ -30,7 +30,6 @@ export default function ServicesPage() {
         eyebrow={SERVICES_PAGE_APPROACH_COPY.eyebrow}
         headingLead={SERVICES_PAGE_APPROACH_COPY.headingLead}
         headingAccent={SERVICES_PAGE_APPROACH_COPY.headingAccent}
-        intro={SERVICES_PAGE_APPROACH_COPY.intro}
         steps={SERVICES_PAGE_APPROACH_COPY.steps}
       />
       <ContactCtaSection
@@ -38,7 +37,7 @@ export default function ServicesPage() {
         heading={SERVICES_PAGE_CTA_COPY.heading}
         body={SERVICES_PAGE_CTA_COPY.body}
         buttonLabel={SERVICES_PAGE_CTA_COPY.buttonLabel}
-        smallLine={SERVICES_PAGE_CTA_COPY.smallLine}
+        smallLine=""
       />
     </>
   );

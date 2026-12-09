@@ -58,13 +58,8 @@ export function ServicesSection({
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-6">
-          {SERVICES.map((service, index) => {
-            const spanClass =
-              index < 3
-                ? "md:col-span-3 lg:col-span-2"
-                : index === 3
-                ? "md:col-span-3 lg:col-span-3"
-                : "md:col-span-6 lg:col-span-3";
+          {SERVICES.map((service) => {
+            const spanClass = "md:col-span-3 lg:col-span-2";
 
             return (
               <article

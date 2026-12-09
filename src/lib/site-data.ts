@@ -62,101 +62,81 @@ export const INTRO_COPY = {
 } as const;
 
 export const SERVICES_SECTION_COPY = {
-  eyebrow: "Services",
-  headingLead: "The right support for",
-  headingAccent: "your next move.",
+  eyebrow: "Our Services",
+  headingLead: "The right digital support,",
+  headingAccent: "all in one place.",
   intro:
-    "Some projects need one clear piece of the puzzle. Others need a joined-up approach. Wherever you’re starting, we’ll help you find the work that makes the biggest difference.",
+    "Whether you need a new website, stronger visibility in search, or video content for social media, we’ll help you focus on the work that fits your goals and budget.",
 } as const;
 
 export const SERVICES: ServiceItem[] = [
   {
     number: "01",
-    slug: "brand-strategy",
-    title: "Brand strategy",
-    packageName: "Brand Starter",
-    startingPrice: "₹7,500",
-    description:
-      "Get clear on who your business serves, what makes it different, and how to talk about it.",
-    deliverables: [
-      "Discovery call",
-      "Audience and competitor overview",
-      "Positioning and key message",
-      "Tagline options",
-      "Simple brand direction",
-      "One revision round",
-    ],
-    ctaLabel: "Explore this package",
-    image: "/images/home/service-strategy.jpg?v=3",
-    imageAlt: "Sunlit wooden strategy desk with open notebooks, paper cards, pen, and ceramic coffee cup",
-  },
-  {
-    number: "02",
-    slug: "brand-identity",
-    title: "Brand identity and design",
-    packageName: "Identity Essentials",
-    startingPrice: "₹15,000",
-    description:
-      "Turn your brand strategy into a distinctive visual identity that feels consistent across every touchpoint.",
-    deliverables: [
-      "Primary logo and secondary logo variation",
-      "Colour palette",
-      "Typography selection",
-      "Basic brand guidelines",
-      "Social profile image",
-      "Two revision rounds",
-    ],
-    ctaLabel: "Explore this package",
-    image: "/images/home/service-identity.jpg?v=3",
-    imageAlt: "Natural-light designer desk with cotton paper stationery samples, linen and cardstock swatches, steel ruler, and wooden pencil",
-  },
-  {
-    number: "03",
-    slug: "web-design",
-    title: "Web design and development",
-    packageName: "Website Launch",
+    slug: "website-design",
+    title: "Website Design",
+    packageName: "Website Essentials",
     startingPrice: "₹25,000",
     description:
-      "Get a polished, mobile-friendly website that explains your services clearly and makes it easy for visitors to contact you.",
+      "A clear, modern website that introduces your business and makes it easy for customers to take the next step.",
     deliverables: [
-      "Up to three pages",
-      "Responsive design for mobile and desktop",
+      "Up to five pages",
+      "Mobile-friendly design",
       "Contact form",
       "Basic on-page SEO setup",
       "Social media links",
       "Two revision rounds",
     ],
-    note: "The client provides the final website copy and images.",
-    ctaLabel: "Explore this package",
+    note: "The client provides final website copy and images.",
+    ctaLabel: "Discuss your website",
     image: "/images/home/service-web.jpg?v=3",
     imageAlt: "Web designer working at a sunlit wooden desk with laptop, smartphone, pencil wireframe sketchbook, and coffee mug",
   },
   {
-    number: "04",
-    slug: "digital-marketing",
-    title: "Digital marketing",
-    packageName: "Marketing Kickstart",
+    number: "02",
+    slug: "seo",
+    title: "SEO",
+    packageName: "SEO Foundation",
+    startingPrice: "₹10,000",
+    priceSuffix: "per month",
+    description:
+      "Improve the foundations that help search engines understand your website and help customers find your business.",
+    deliverables: [
+      "Website and keyword review",
+      "On-page SEO recommendations",
+      "Page title and meta description updates",
+      "Basic technical SEO checks",
+      "Monthly progress summary",
+    ],
+    ctaLabel: "Discuss SEO",
+    image: "/images/home/service-seo.jpg",
+    imageAlt: "Daylight studio desk with laptop, notebook, pen, glasses, and coffee mug for SEO planning and website review",
+  },
+  {
+    number: "03",
+    slug: "social-media-marketing",
+    title: "Social Media Marketing",
+    packageName: "Social Starter",
     startingPrice: "₹12,000",
     priceSuffix: "per month",
     description:
-      "Start showing up consistently online with a practical monthly marketing plan.",
+      "Show up more consistently on social media with thoughtful content planned around your business and audience.",
     deliverables: [
-      "One digital channel",
+      "One social media platform",
       "Monthly content calendar",
-      "Up to eight posts or creative assets",
-      "Captions for each post",
+      "Up to eight posts per month",
+      "Captions and creative assets",
       "Basic scheduling",
       "Monthly performance summary",
     ],
-    note: "The paid advertising budget is not included.",
-    ctaLabel: "Explore this package",
+    note: "Paid advertising spend and community management are not included unless agreed separately.",
+    ctaLabel: "Discuss social media",
     image: "/images/home/service-marketing.jpg?v=3",
-    imageAlt: "Two marketing strategists reviewing a digital campaign together on a laptop in a sunlit studio",
+    imageAlt: "Two marketing strategists planning a social media content calendar together on a laptop in a sunlit studio",
   },
   {
-    number: "05",
+    number: "04",
     slug: "content-creative",
-    title: "Content and creative",
+    title: "Content and Creative",
     packageName: "Content Starter",
     startingPrice: "₹8,000",
     description:
@@ -167,70 +147,111 @@ export const SERVICES: ServiceItem[] = [
       "Platform-ready copy",
       "One revision round",
     ],
-    ctaLabel: "Explore this package",
+    ctaLabel: "Discuss content & creative",
     image: "/images/home/service-creative.jpg?v=3",
     imageAlt: "Behind-the-scenes daylight creative production studio with cinema camera on tripod, light diffuser, and styled tabletop set",
+  },
+  {
+    number: "05",
+    slug: "video-editing",
+    title: "Video Editing",
+    packageName: "Video Edit Starter",
+    startingPrice: "₹1,500",
+    priceSuffix: "per video",
+    description:
+      "Turn your raw footage into a polished video that’s ready to share with your audience.",
+    deliverables: [
+      "Editing of one client-provided video",
+      "Basic cuts and pacing",
+      "Music from an agreed source",
+      "Captions or subtitles",
+      "One revision round",
+      "Export in one agreed format",
+    ],
+    note: "Price may vary based on video length and editing requirements.",
+    ctaLabel: "Discuss video editing",
+    image: "/images/home/service-video-editing.jpg",
+    imageAlt: "Video editor working at a sunlit studio desk with editing monitor, keyboard, and studio headphones",
+  },
+  {
+    number: "06",
+    slug: "ai-videos",
+    title: "AI Videos",
+    packageName: "AI Video Starter",
+    startingPrice: "₹3,000",
+    priceSuffix: "per video",
+    description:
+      "Create original AI-assisted video content for campaigns, explainers, or social media—planned around your idea and brand.",
+    deliverables: [
+      "Creative concept and prompt direction",
+      "One short AI-generated video",
+      "Basic editing and finishing",
+      "One revision round",
+      "Export in one agreed format",
+    ],
+    note: "Final scope depends on video length, style, and generation requirements.",
+    ctaLabel: "Discuss AI videos",
+    image: "/images/home/service-ai-videos.jpg",
+    imageAlt: "Creative director workspace with studio monitor showing visual video storyboards alongside notebook and camera lens",
   },
 ];
 
 export const SERVICES_PRICING_NOTE =
-  "Prices are starting estimates. Final pricing depends on the project scope and will be confirmed before work begins. Domain, hosting, paid advertising budgets, third-party costs, and premium software are not included unless mentioned in your proposal.";
+  "Prices are starting estimates. Final pricing depends on the project scope and will be confirmed before work begins. Domain, hosting, paid advertising budgets, third-party costs, and premium software are not included unless stated in your proposal.";
 
 export const SERVICES_PAGE_HERO_COPY = {
   eyebrow: "Brand Nerve · What We Do",
-  title: "Services",
+  title: "Digital services to help your business grow.",
   subtitle:
-    "From a sharper brand story to a website built for what’s next, we bring the right creative and digital skills together to help your business move forward.",
+    "From a better website to content that earns attention, we help your business show up clearly and consistently online.",
 } as const;
 
 export const SERVICES_PAGE_APPROACH_COPY = {
-  eyebrow: "Our Approach",
-  headingLead: "Good work starts with",
-  headingAccent: "listening.",
-  intro:
-    "We keep the process collaborative and straightforward. You bring your knowledge of the business; we bring fresh eyes, clear thinking, and the skills to move the work forward.",
+  eyebrow: "A Simple Process",
+  headingLead: "Clear steps.",
+  headingAccent: "Collaborative work.",
   steps: [
     {
       number: "01",
-      title: "Get to know your business",
+      title: "Tell us what you need",
       description:
-        "We start with a conversation about where you are, who you want to reach, and what you’d like to change. No assumptions—just the right questions.",
+        "Share your goals, audience, timing, and budget. We’ll ask questions to understand what would be most useful.",
     },
     {
       number: "02",
-      title: "Find the focus",
+      title: "Agree on the scope",
       description:
-        "Together, we decide what matters most. You’ll get a clear direction and a practical plan shaped around your goals, audience, and priorities.",
+        "We’ll recommend a package or prepare a tailored scope, with deliverables, timing, and price confirmed before work begins.",
     },
     {
       number: "03",
-      title: "Make the work",
+      title: "Make and refine",
       description:
-        "We bring the plan to life, sharing progress and inviting your input along the way. Strategy, design, content, and development stay connected throughout.",
+        "We’ll work through the agreed deliverables and gather your feedback at the planned review points.",
     },
     {
       number: "04",
-      title: "Keep building",
+      title: "Deliver and plan ahead",
       description:
-        "When the work is out in the world, we can help you review what’s resonating and decide what would be useful to do next.",
+        "You’ll receive the finished work and any agreed handover materials, along with suggestions for what to do next.",
     },
   ] as ApproachStep[],
 } as const;
 
 export const SERVICES_PAGE_CTA_COPY = {
   eyebrow: "Have a project in mind?",
-  heading: "Not sure which package is right for you?",
-  body: "Tell us about your needs and budget. We’ll suggest a practical place to start.",
+  heading: "Let’s find the right place to start.",
+  body: "Tell us what you’re hoping to create or improve. We’ll help you choose a service and scope that makes sense for your goals and budget.",
   buttonLabel: "Start a conversation",
-  smallLine: "Big brief or early idea, you’re welcome to get in touch.",
 } as const;
 
 export const MARQUEE_ITEMS = [
-  "Brand Strategy",
-  "Brand Identity & Design",
-  "Web Design & Development",
-  "Digital Marketing",
+  "Website Design",
+  "SEO",
+  "Social Media Marketing",
   "Content & Creative",
+  "Video Editing",
+  "AI Videos",
 ] as const;
 
 export const APPROACH_SECTION_COPY = {
