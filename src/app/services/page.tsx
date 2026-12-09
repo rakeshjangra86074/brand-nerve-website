@@ -13,7 +13,13 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <PageHero title="Services" breadcrumb="Services" />
+      <PageHero
+        title="Services"
+        breadcrumb="Services"
+        eyebrow="Brand Nerve · What We Do"
+        subtitle="Bring us in for a focused project or to connect the full picture—strategy, identity, web, digital marketing, and creative."
+        bannerImage="/images/background/services-hero-banner.jpg"
+      />
       <ServicesSection showExploreButton={false} />
       <ApproachSection />
       <ContactCtaSection />
