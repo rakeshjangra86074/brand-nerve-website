@@ -11,9 +11,12 @@ import {
   SERVICES,
 } from "@/lib/site-data";
 import { BrandLogo } from "./BrandLogo";
+import { useTheme } from "./ThemeProvider";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const wordmarkRef = useRef<HTMLDivElement | null>(null);
   const [wordmarkActive, setWordmarkActive] = useState(false);
 
@@ -31,11 +34,13 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden bg-[#070706] pt-20 pb-8 sm:pt-24">
+    <footer className="relative overflow-hidden bg-[var(--bn-footer-bg)] pt-20 pb-8 transition-colors duration-300 sm:pt-24">
       {/* Subtle ambient golden glow at top center */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-64 w-[min(92vw,760px)] -translate-x-1/2 rounded-full bg-[#D4AF37]/[0.06] blur-[110px]"
+        className={`pointer-events-none absolute top-0 left-1/2 h-64 w-[min(92vw,760px)] -translate-x-1/2 rounded-full blur-[110px] ${
+          isLight ? "bg-[#C89922]/[0.12]" : "bg-[#D4AF37]/[0.06]"
+        }`}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
@@ -44,16 +49,20 @@ export function Footer() {
           {/* Column 1: Brand summary & primary action */}
           <div className="lg:col-span-5">
             <BrandLogo variant="stacked" />
-            <p className="mt-5 max-w-[44ch] text-[15px] leading-[1.8] text-[#B8B8B2]">
+            <p className="mt-5 max-w-[44ch] text-[15px] leading-[1.8] text-[var(--bn-muted)]">
               {FOOTER_COPY.description}
             </p>
-            <p className="mt-4 text-xs font-medium tracking-[0.04em] text-[#8E8E88]">
+            <p className="mt-4 text-xs font-medium tracking-[0.04em] text-[var(--bn-subtle)]">
               {HERO_COPY.smallLine}
             </p>
             <div className="mt-7">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/10 px-6 py-3 text-sm font-semibold text-[#F4DC8B] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A0A0A]"
+                className={`group inline-flex items-center gap-2.5 rounded-full border px-6 py-3 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 ${
+                  isLight
+                    ? "border-[#141310] bg-[#141310] text-[#FAF8F4] hover:border-[#B88918] hover:bg-[#B88918] hover:text-[#141310]"
+                    : "border-[#D4AF37]/45 bg-[#D4AF37]/10 text-[#F4DC8B] hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A0A0A]"
+                }`}
               >
                 <span>Start a conversation</span>
                 <ArrowUpRight
@@ -66,7 +75,7 @@ export function Footer() {
 
           {/* Column 2: Explore */}
           <div className="sm:col-span-1 lg:col-span-2 lg:col-start-7">
-            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#D4AF37]">
+            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--bn-gold)]">
               Explore
             </h2>
             <ul className="mt-5 space-y-3.5">
@@ -74,11 +83,11 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group inline-flex items-center gap-2 text-[15px] text-[#D4D4CE] transition-colors hover:text-[#D4AF37]"
+                    className="group inline-flex items-center gap-2 text-[15px] text-[var(--bn-text-secondary)] transition-colors hover:text-[var(--bn-gold)]"
                   >
                     <span
                       aria-hidden="true"
-                      className="h-1 w-1 rounded-full bg-[#D4AF37]/0 transition-colors group-hover:bg-[#D4AF37]"
+                      className="h-1 w-1 rounded-full bg-transparent transition-colors group-hover:bg-[var(--bn-gold)]"
                     />
                     <span>{item.label}</span>
                   </Link>
@@ -89,7 +98,7 @@ export function Footer() {
 
           {/* Column 3: Capabilities */}
           <div className="lg:col-span-3">
-            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#D4AF37]">
+            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--bn-gold)]">
               Capabilities
             </h2>
             <ul className="mt-5 space-y-3.5">
@@ -97,11 +106,11 @@ export function Footer() {
                 <li key={service.slug}>
                   <Link
                     href={`/services#${service.slug}`}
-                    className="group inline-flex items-center gap-2 text-[15px] text-[#D4D4CE] transition-colors hover:text-[#D4AF37]"
+                    className="group inline-flex items-center gap-2 text-[15px] text-[var(--bn-text-secondary)] transition-colors hover:text-[var(--bn-gold)]"
                   >
                     <span
                       aria-hidden="true"
-                      className="h-1 w-1 rounded-full bg-[#D4AF37]/0 transition-colors group-hover:bg-[#D4AF37]"
+                      className="h-1 w-1 rounded-full bg-transparent transition-colors group-hover:bg-[var(--bn-gold)]"
                     />
                     <span>{service.title}</span>
                   </Link>
@@ -116,7 +125,7 @@ export function Footer() {
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="group inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white/80 transition-all duration-200 hover:-translate-y-1 hover:border-[#D4AF37] hover:bg-[#D4AF37]/12 hover:text-[#D4AF37]"
+              className="group inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[var(--bn-border)] bg-[var(--bn-card)]/75 text-[var(--bn-text)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--bn-gold)] hover:bg-[var(--bn-gold-soft)] hover:text-[var(--bn-gold)]"
             >
               <ArrowUp
                 className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5"
@@ -132,7 +141,7 @@ export function Footer() {
           onPointerMove={handleWordmarkMove}
           onPointerEnter={handleWordmarkMove}
           onPointerLeave={() => setWordmarkActive(false)}
-          className="relative cursor-default select-none overflow-hidden border-t border-white/8 text-center"
+          className="relative cursor-default select-none overflow-hidden border-t border-[var(--bn-border)] text-center"
         >
           <div
             aria-hidden="true"
@@ -154,8 +163,8 @@ export function Footer() {
         </div>
 
         {/* Bottom bar with copyright and required links */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/8 pt-7 text-sm sm:flex-row">
-          <div className="text-[#8E8E88]">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-[var(--bn-border)] pt-7 text-sm sm:flex-row">
+          <div className="text-[var(--bn-subtle)]">
             &copy; {year} Brand Nerve. All Rights Reserved.
           </div>
 
@@ -167,12 +176,12 @@ export function Footer() {
               <Fragment key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-[#C8C8C2] transition-colors hover:text-[#D4AF37]"
+                  className="text-[var(--bn-muted)] transition-colors hover:text-[var(--bn-gold)]"
                 >
                   {link.label}
                 </Link>
                 {index < FOOTER_LINKS.length - 1 && (
-                  <span aria-hidden="true" className="text-[#D4AF37]/50">
+                  <span aria-hidden="true" className="text-[var(--bn-gold)]/55">
                     &middot;
                   </span>
                 )}

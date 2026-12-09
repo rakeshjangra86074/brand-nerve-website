@@ -6,7 +6,7 @@ export function MarqueeSection() {
   return (
     <section
       aria-label="Core capabilities"
-      className="relative overflow-hidden bg-[#0A0A0A] py-8 sm:py-10"
+      className="relative overflow-hidden bg-[var(--bn-bg)] py-8 transition-colors duration-300 sm:py-10"
     >
       <Section3DScene variant="marquee" className="opacity-85" />
       <div className="bn-marquee-track relative z-10">
@@ -17,7 +17,10 @@ export function MarqueeSection() {
             className="flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16"
           >
             {MARQUEE_ITEMS.map((item) => (
-              <div key={`${groupIndex}-${item}`} className="flex items-center gap-12 sm:gap-16">
+              <div
+                key={`${groupIndex}-${item}`}
+                className="flex items-center gap-12 sm:gap-16"
+              >
                 <span className="bn-marquee-word whitespace-nowrap text-3xl font-bold tracking-tight sm:text-5xl">
                   {item}
                 </span>
@@ -25,7 +28,7 @@ export function MarqueeSection() {
                   src="/images/icons/sub-title-shape.png"
                   alt=""
                   aria-hidden="true"
-                  className="h-4 w-4 shrink-0 opacity-75"
+                  className="h-4 w-4 shrink-0 opacity-80"
                 />
               </div>
             ))}

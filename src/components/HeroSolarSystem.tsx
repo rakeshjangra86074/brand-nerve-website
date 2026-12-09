@@ -10,6 +10,7 @@ import {
   Share2,
   Sparkles,
 } from "lucide-react";
+import { useTheme } from "./ThemeProvider";
 
 interface MarketingToolOrbit {
   id: string;
@@ -209,6 +210,8 @@ function getOrbitPoint(
 }
 
 export function HeroSolarSystem() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const toolRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -307,8 +310,11 @@ export function HeroSolarSystem() {
         const s1 = fov / Math.max(120, camZ + p1.z);
         const s2 = fov / Math.max(120, camZ + p2.z);
         const depthFade = drawBack ? 0.5 : 1.0;
+        const lightMode = document.documentElement.dataset.theme === "light";
 
-        ctx.strokeStyle = `rgba(212, 175, 55, ${ring.alpha * depthFade})`;
+        ctx.strokeStyle = lightMode
+          ? `rgba(156, 112, 14, ${Math.min(0.65, ring.alpha * 1.65 * depthFade)})`
+          : `rgba(212, 175, 55, ${ring.alpha * depthFade})`;
         ctx.beginPath();
         ctx.moveTo(cx + p1.x * s1, cy + p1.y * s1);
         ctx.lineTo(cx + p2.x * s2, cy + p2.y * s2);
@@ -619,23 +625,31 @@ export function HeroSolarSystem() {
 
       ctx.clearRect(0, 0, width, height);
 
-      const cx = width * 0.52;
-      const cy = height * 0.5;
-      const minDim = Math.min(width, height);
-      const unitScale = minDim / 500;
-      const fov = 620;
-      const camZ = 600;
-      // Larger commanding 3D Sun sphere
-      const sunR = Math.max(52, 88 * unitScale);
+      const cx = width * 0.5;
+      const cy = height * 0.48;
+      // Guarantee every planet, icon orb, and hover tooltip stays safely inside bounds on all sides
+      const maxOrbitX = 246;
+      const maxOrbitY = 175;
+      const unitScale = Math.min(
+        Math.max(0.55, (width * 0.5 - 52) / maxOrbitX),
+        Math.max(0.55, (height * 0.48 - 52) / maxOrbitY)
+      );
+      const fov = 820;
+      const camZ = 820;
+      // Large commanding 3D Sun sphere scaled proportionally (+40% stage)
+      const sunR = Math.max(60, 90 * unitScale);
 
-      // Twinkling ambient stars
+      // Twinkling ambient stars / gold dust
+      const lightMode = document.documentElement.dataset.theme === "light";
       for (const s of stars) {
         const sx = cx + s.rx * width * 0.94;
         const sy = cy + s.ry * height * 0.94;
         const twinkle = prefersReducedMotion
           ? 0.45
           : 0.2 + (Math.sin(sunSpinTime * 1.4 + s.phase) * 0.5 + 0.5) * 0.45;
-        ctx.fillStyle = `rgba(246, 224, 148, ${twinkle})`;
+        ctx.fillStyle = lightMode
+          ? `rgba(176, 130, 22, ${twinkle * 0.65})`
+          : `rgba(246, 224, 148, ${twinkle})`;
         ctx.beginPath();
         ctx.arc(sx, sy, s.size, 0, Math.PI * 2);
         ctx.fill();
@@ -758,7 +772,7 @@ export function HeroSolarSystem() {
     <div
       ref={containerRef}
       aria-label="3D solar orbit with planets and digital marketing tool icons rotating around the sun"
-      className="relative h-[420px] w-full max-w-[740px] select-none sm:h-[520px] lg:h-[630px] xl:h-[680px]"
+      className="relative h-[500px] w-full max-w-[952px] select-none sm:h-[620px] lg:h-[780px] xl:h-[840px]"
     >
       {/* 3D Sun, Planets & Tilted Orbital Rings Canvas */}
       <canvas
@@ -793,15 +807,19 @@ export function HeroSolarSystem() {
                 hoveredIndexRef.current = null;
               }
             }}
-            className="group pointer-events-auto absolute top-0 left-0 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#D4AF37]/50 bg-[radial-gradient(circle_at_30%_30%,#2A2519_0%,#12110E_70%,#090908_100%)] text-[#F0CC64] shadow-[0_10px_24px_rgba(0,0,0,0.68),0_0_18px_rgba(212,175,55,0.22),inset_0_1px_2px_rgba(255,244,195,0.35)] backdrop-blur-md transition-colors duration-200 hover:border-[#FFF0B3] hover:text-[#FFF4C2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px]"
+            className={`group pointer-events-auto absolute top-0 left-0 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] sm:h-14 sm:w-14 lg:h-[60px] lg:w-[60px] ${
+              isLight
+                ? "border-[#B88918]/50 bg-[radial-gradient(circle_at_30%_30%,#FFFFFF_0%,#F8F3E8_70%,#ECE2CC_100%)] text-[#9B6F0E] shadow-[0_10px_24px_rgba(20,19,16,0.14),0_0_16px_rgba(184,137,24,0.18),inset_0_1px_2px_rgba(255,255,255,0.9)] hover:border-[#141310] hover:bg-[#141310] hover:text-[#F4DC8B]"
+                : "border-[#D4AF37]/50 bg-[radial-gradient(circle_at_30%_30%,#2A2519_0%,#12110E_70%,#090908_100%)] text-[#F0CC64] shadow-[0_10px_24px_rgba(0,0,0,0.68),0_0_18px_rgba(212,175,55,0.22),inset_0_1px_2px_rgba(255,244,195,0.35)] hover:border-[#FFF0B3] hover:text-[#FFF4C2]"
+            }`}
             style={{ willChange: "transform, opacity" }}
           >
-            <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+            <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
 
             {/* Tool name tooltip revealed on cursor hover / keyboard focus */}
             <span
               role="tooltip"
-              className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 translate-y-1.5 whitespace-nowrap rounded-full border border-[#D4AF37]/60 bg-[#0F0E0B]/95 px-3 py-1 text-xs font-semibold tracking-[0.03em] text-[#FFF2BC] opacity-0 shadow-[0_8px_22px_rgba(0,0,0,0.75)] transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+              className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 translate-y-1.5 whitespace-nowrap rounded-full border border-[#D4AF37]/60 bg-[#141310]/95 px-3 py-1 text-xs font-semibold tracking-[0.03em] text-[#FFF2BC] opacity-0 shadow-[0_8px_22px_rgba(0,0,0,0.45)] transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
             >
               {tool.label}
             </span>

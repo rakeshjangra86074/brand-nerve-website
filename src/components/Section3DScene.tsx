@@ -162,6 +162,19 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
 
     const startTime = performance.now();
 
+    const getGold = (alpha: number, bright = false) => {
+      const isLight = document.documentElement.dataset.theme === "light";
+      if (isLight) {
+        const a = Math.min(0.85, alpha * 1.45);
+        return bright
+          ? `rgba(156, 108, 12, ${a})`
+          : `rgba(168, 122, 20, ${a})`;
+      }
+      return bright
+        ? `rgba(246, 224, 148, ${alpha})`
+        : `rgba(212, 175, 55, ${alpha})`;
+    };
+
     const drawIntro = (t: number) => {
       const ox = width >= 1024 ? width * 0.84 : width * 0.78;
       const oy = height * 0.52;
@@ -169,9 +182,9 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
 
       // Subtle warm golden aura
       const aura = ctx.createRadialGradient(ox, oy, 10, ox, oy, 220);
-      aura.addColorStop(0, "rgba(212, 175, 55, 0.14)");
-      aura.addColorStop(0.55, "rgba(212, 175, 55, 0.03)");
-      aura.addColorStop(1, "rgba(10, 10, 10, 0)");
+      aura.addColorStop(0, getGold(0.14));
+      aura.addColorStop(0.55, getGold(0.03));
+      aura.addColorStop(1, "rgba(212, 175, 55, 0)");
       ctx.fillStyle = aura;
       ctx.fillRect(0, 0, width, height);
 
@@ -189,7 +202,7 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
           if (i === 0) ctx.moveTo(pt.x, pt.y);
           else ctx.lineTo(pt.x, pt.y);
         }
-        ctx.strokeStyle = `rgba(212, 175, 55, ${opacity})`;
+        ctx.strokeStyle = getGold(opacity);
         ctx.lineWidth = 1.1;
         ctx.stroke();
       };
@@ -207,7 +220,7 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
         const b = projected[j];
         const avgZ = (a.z + b.z) * 0.5;
         const depthAlpha = Math.max(0.1, Math.min(0.52, 0.36 - avgZ / 420));
-        ctx.strokeStyle = `rgba(212, 175, 55, ${depthAlpha})`;
+        ctx.strokeStyle = getGold(depthAlpha);
         ctx.lineWidth = avgZ < 0 ? 1.25 : 0.75;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
@@ -218,7 +231,7 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
       // Luminous gold vertices
       for (const pt of projected) {
         const alpha = Math.max(0.18, Math.min(0.85, 0.55 - pt.z / 300));
-        ctx.fillStyle = `rgba(246, 224, 148, ${alpha})`;
+        ctx.fillStyle = getGold(alpha, true);
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, Math.max(1.4, 2.3 * pt.scale), 0, Math.PI * 2);
         ctx.fill();
@@ -248,7 +261,7 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
           else ctx.lineTo(pt.x, pt.y);
         }
         const alpha = 0.08 + (rows - r) * 0.032;
-        ctx.strokeStyle = `rgba(212, 175, 55, ${alpha})`;
+        ctx.strokeStyle = getGold(alpha);
         ctx.lineWidth = r === 0 ? 1.35 : 0.9;
         ctx.stroke();
       }
@@ -261,7 +274,6 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
       const yaw = -0.22 + Math.sin(t * 0.22) * 0.1 + smoothPX * 0.32;
       const pitch = 0.26 + smoothPY * 0.2;
 
-      // 4 ascending 3D wireframe monolith cubes representing steps 01 -> 04
       const nodes: Vec3[] = [
         { x: -340, y: -95, z: 60 },
         { x: -115, y: -25, z: -20 },
@@ -280,19 +292,17 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
         );
       });
 
-      // Connecting golden pathway line between the 4 3D cubes
       ctx.beginPath();
       projectedCenters.forEach((pt, idx) => {
         if (idx === 0) ctx.moveTo(pt.x, pt.y);
         else ctx.lineTo(pt.x, pt.y);
       });
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.22)";
+      ctx.strokeStyle = getGold(0.24);
       ctx.setLineDash([5, 7]);
       ctx.lineWidth = 1.2;
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Draw each rotating 3D cube
       nodes.forEach((center, idx) => {
         const floatY = Math.sin(t * 0.9 + idx * 1.1) * 12;
         const size = 34 + idx * 7;
@@ -314,10 +324,7 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
         });
 
         for (const [a, b] of CUBE_EDGES) {
-          ctx.strokeStyle =
-            idx === 3
-              ? "rgba(235, 200, 96, 0.34)"
-              : "rgba(212, 175, 55, 0.22)";
+          ctx.strokeStyle = idx === 3 ? getGold(0.36, true) : getGold(0.24);
           ctx.lineWidth = 1.05;
           ctx.beginPath();
           ctx.moveTo(verts[a].x, verts[a].y);
@@ -325,10 +332,9 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
           ctx.stroke();
         }
 
-        // Center golden node glow
         const cPt = projectedCenters[idx];
         const glow = ctx.createRadialGradient(cPt.x, cPt.y, 1, cPt.x, cPt.y, 26);
-        glow.addColorStop(0, "rgba(248, 226, 152, 0.55)");
+        glow.addColorStop(0, getGold(0.5, true));
         glow.addColorStop(1, "rgba(212, 175, 55, 0)");
         ctx.fillStyle = glow;
         ctx.beginPath();
@@ -344,7 +350,6 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
       const yaw = t * 0.24 + smoothPX * 0.45;
       const pitch = 0.52 + Math.cos(t * 0.2) * 0.14 + smoothPY * 0.3;
 
-      // Sculpted 3D Torus wireframe lattice
       const R = 135;
       const r = 46;
       const uSteps = 22;
@@ -362,7 +367,7 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
           if (j === 0) ctx.moveTo(pt.x, pt.y);
           else ctx.lineTo(pt.x, pt.y);
         }
-        ctx.strokeStyle = "rgba(212, 175, 55, 0.16)";
+        ctx.strokeStyle = getGold(0.16);
         ctx.lineWidth = 0.9;
         ctx.stroke();
       }
@@ -379,7 +384,7 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
           if (i === 0) ctx.moveTo(pt.x, pt.y);
           else ctx.lineTo(pt.x, pt.y);
         }
-        ctx.strokeStyle = "rgba(244, 220, 139, 0.2)";
+        ctx.strokeStyle = getGold(0.2, true);
         ctx.lineWidth = 0.9;
         ctx.stroke();
       }
@@ -392,7 +397,6 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
       const yaw = t * 0.35 + smoothPX * 0.5;
       const pitch = 0.22 + smoothPY * 0.25;
 
-      // Ascending 3D Double-Helix Growth Constellation ("Brand Nerve" neural energy)
       const count = 26;
       const strandA: Projected[] = [];
       const strandB: Projected[] = [];
@@ -429,7 +433,6 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
         strandB.push(ptB);
       }
 
-      // Draw strands
       const strokeStrand = (pts: Projected[], color: string) => {
         ctx.beginPath();
         pts.forEach((pt, idx) => {
@@ -441,13 +444,12 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
         ctx.stroke();
       };
 
-      strokeStrand(strandA, "rgba(212, 175, 55, 0.42)");
-      strokeStrand(strandB, "rgba(246, 224, 148, 0.28)");
+      strokeStrand(strandA, getGold(0.42));
+      strokeStrand(strandB, getGold(0.28, true));
 
-      // Draw cross-synapse rungs & glowing nodes
       for (let i = 0; i < count; i++) {
         if (i % 2 === 0) {
-          ctx.strokeStyle = "rgba(212, 175, 55, 0.16)";
+          ctx.strokeStyle = getGold(0.16);
           ctx.lineWidth = 0.85;
           ctx.beginPath();
           ctx.moveTo(strandA[i].x, strandA[i].y);
@@ -457,7 +459,7 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
 
         for (const pt of [strandA[i], strandB[i]]) {
           const r = Math.max(1.5, 2.6 * pt.scale);
-          ctx.fillStyle = "rgba(248, 228, 158, 0.72)";
+          ctx.fillStyle = getGold(0.72, true);
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
           ctx.fill();
