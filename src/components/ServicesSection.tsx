@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { SERVICES, SERVICES_SECTION_COPY } from "@/lib/site-data";
+import {
+  SERVICES,
+  SERVICES_PRICING_NOTE,
+  SERVICES_SECTION_COPY,
+} from "@/lib/site-data";
 import { SectionDivider } from "./SectionDivider";
 
 interface ServicesSectionProps {
@@ -84,14 +88,36 @@ export function ServicesSection({
                   <h3 className="text-2xl font-semibold leading-snug text-[var(--bn-text)]">
                     {service.title}
                   </h3>
-                  <p className="mt-3.5 flex-grow text-base leading-[1.72] text-[var(--bn-muted)]">
+
+                  <p className="mt-3.5 flex-grow text-[15px] leading-[1.72] text-[var(--bn-muted)] sm:text-base">
                     {service.description}
                   </p>
+
+                  {/* Package Name & Starting Price */}
+                  <div className="mt-6 rounded-2xl border border-[var(--bn-gold-border)]/70 bg-[var(--bn-gold-soft)] px-4 py-3.5">
+                    <div className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--bn-gold)]">
+                      {service.packageName}
+                    </div>
+                    <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="text-xs font-medium text-[var(--bn-subtle)]">
+                        Starting at
+                      </span>
+                      <span className="text-xl font-bold tracking-tight text-[var(--bn-text)]">
+                        {service.startingPrice}
+                      </span>
+                      {service.priceSuffix && (
+                        <span className="text-sm font-medium text-[var(--bn-muted)]">
+                          {service.priceSuffix}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
                   <Link
                     href="/contact"
-                    className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--bn-text)] transition-colors group-hover:text-[var(--bn-gold)]"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--bn-text)] transition-colors group-hover:text-[var(--bn-gold)]"
                   >
-                    <span>Start a conversation</span>
+                    <span>{service.ctaLabel}</span>
                     <ArrowRight
                       className="h-3.5 w-3.5 text-[var(--bn-gold)] transition-transform duration-200 group-hover:translate-x-1"
                       aria-hidden="true"
@@ -102,6 +128,11 @@ export function ServicesSection({
             );
           })}
         </div>
+
+        {/* Starting Price Note */}
+        <p className="mt-10 rounded-2xl border border-[var(--bn-border)] bg-[var(--bn-surface)] px-6 py-4 text-sm leading-relaxed text-[var(--bn-muted)]">
+          {SERVICES_PRICING_NOTE}
+        </p>
       </div>
       <SectionDivider delaySeconds={2.4} />
     </section>

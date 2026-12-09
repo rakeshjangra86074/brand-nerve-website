@@ -2,7 +2,11 @@ export interface ServiceItem {
   number: string;
   slug: string;
   title: string;
+  packageName: string;
+  startingPrice: string;
+  priceSuffix?: string;
   description: string;
+  ctaLabel: string;
   image: string;
   imageAlt: string;
 }
@@ -57,10 +61,10 @@ export const INTRO_COPY = {
 
 export const SERVICES_SECTION_COPY = {
   eyebrow: "Services",
-  headingLead: "Everything your",
-  headingAccent: "next stage needs.",
+  headingLead: "The right support for",
+  headingAccent: "your next move.",
   intro:
-    "Bring us in for a focused project or to connect the full picture. We’ll help you find the right starting point.",
+    "Some projects need one clear piece of the puzzle. Others need a joined-up approach. Wherever you’re starting, we’ll help you find the work that makes the biggest difference.",
 } as const;
 
 export const SERVICES: ServiceItem[] = [
@@ -68,48 +72,116 @@ export const SERVICES: ServiceItem[] = [
     number: "01",
     slug: "brand-strategy",
     title: "Brand strategy",
+    packageName: "Brand Starter",
+    startingPrice: "₹7,500",
     description:
-      "Get clear on your audience, positioning, and message—so your brand knows what it stands for and who it’s for.",
-    image: "/images/home/service-strategy.jpg?v=2",
-    imageAlt: "Brand strategy studio desk with connected audience flow cards, gold pins, and notebook",
+      "Get clear on who you’re for, what makes you different, and how to talk about it. Includes a discovery call, audience and positioning basics, brand messaging, tagline options, and a simple visual direction.",
+    ctaLabel: "Explore this package",
+    image: "/images/home/service-strategy.jpg?v=3",
+    imageAlt: "Sunlit wooden strategy desk with open notebooks, paper cards, pen, and ceramic coffee cup",
   },
   {
     number: "02",
     slug: "brand-identity",
     title: "Brand identity and design",
+    packageName: "Identity Essentials",
+    startingPrice: "₹15,000",
     description:
-      "Build a distinctive visual system that feels true to your business and stays consistent across every touchpoint.",
-    image: "/images/home/service-identity.jpg?v=2",
-    imageAlt: "Dark and gold brand identity stationery, packaging, color swatches, and tablet geometric grid",
+      "Turn your strategy into a visual identity with character. Includes primary and secondary logo versions, a colour palette, typography, basic brand guidelines, and two revision rounds.",
+    ctaLabel: "Explore this package",
+    image: "/images/home/service-identity.jpg?v=3",
+    imageAlt: "Natural-light designer desk with cotton paper stationery samples, linen and cardstock swatches, steel ruler, and wooden pencil",
   },
   {
     number: "03",
     slug: "web-design",
     title: "Web design and development",
+    packageName: "Website Launch",
+    startingPrice: "₹25,000",
     description:
-      "Create a considered, responsive website that tells your story clearly and makes the next step easy.",
-    image: "/images/home/service-web.jpg?v=2",
-    imageAlt: "Matte black laptop and smartphone displaying a dark and gold responsive website layout",
+      "Get a polished, mobile-friendly website that helps people understand what you do and how to get in touch. Includes up to five pages, responsive design, a contact form, and basic on-page SEO setup.",
+    ctaLabel: "Explore this package",
+    image: "/images/home/service-web.jpg?v=3",
+    imageAlt: "Web designer working at a sunlit wooden desk with laptop, smartphone, pencil wireframe sketchbook, and coffee mug",
   },
   {
     number: "04",
     slug: "digital-marketing",
     title: "Digital marketing",
+    packageName: "Marketing Kickstart",
+    startingPrice: "₹12,000",
+    priceSuffix: "per month",
     description:
-      "Reach and engage the people who matter with a joined-up approach to content, campaigns, and digital channels.",
-    image: "/images/home/service-marketing.jpg?v=2",
-    imageAlt: "Widescreen dark studio monitor showing golden campaign growth curves, reach rings, and channel network",
+      "Show up more consistently with a practical monthly plan. Includes one digital channel, a monthly content plan, up to eight posts or creative assets, captions, basic scheduling, and a monthly summary.",
+    ctaLabel: "Explore this package",
+    image: "/images/home/service-marketing.jpg?v=3",
+    imageAlt: "Two marketing strategists reviewing a digital campaign together on a laptop in a sunlit studio",
   },
   {
     number: "05",
     slug: "content-creative",
     title: "Content and creative",
+    packageName: "Content Starter",
+    startingPrice: "₹8,000",
     description:
-      "Give your brand a more consistent voice and a steady stream of thoughtful, on-brand creative.",
-    image: "/images/home/service-creative.jpg?v=2",
-    imageAlt: "Dark creative production studio with cinema camera, warm studio lighting, and visual storyboards",
+      "Get a useful batch of on-brand content. Includes up to five social captions or short-form content pieces, one content direction, and one revision round.",
+    ctaLabel: "Explore this package",
+    image: "/images/home/service-creative.jpg?v=3",
+    imageAlt: "Behind-the-scenes daylight creative production studio with cinema camera on tripod, light diffuser, and styled tabletop set",
   },
 ];
+
+export const SERVICES_PRICING_NOTE =
+  "Prices are starting estimates. Final pricing depends on the project scope and will be confirmed before work begins. Domain, hosting, paid advertising budgets, third-party costs, and premium software are not included unless stated in the proposal.";
+
+export const SERVICES_PAGE_HERO_COPY = {
+  eyebrow: "Brand Nerve · What We Do",
+  title: "Services",
+  subtitle:
+    "From a sharper brand story to a website built for what’s next, we bring the right creative and digital skills together to help your business move forward.",
+} as const;
+
+export const SERVICES_PAGE_APPROACH_COPY = {
+  eyebrow: "Our Approach",
+  headingLead: "Good work starts with",
+  headingAccent: "listening.",
+  intro:
+    "We keep the process collaborative and straightforward. You bring your knowledge of the business; we bring fresh eyes, clear thinking, and the skills to move the work forward.",
+  steps: [
+    {
+      number: "01",
+      title: "Get to know your business",
+      description:
+        "We start with a conversation about where you are, who you want to reach, and what you’d like to change. No assumptions—just the right questions.",
+    },
+    {
+      number: "02",
+      title: "Find the focus",
+      description:
+        "Together, we decide what matters most. You’ll get a clear direction and a practical plan shaped around your goals, audience, and priorities.",
+    },
+    {
+      number: "03",
+      title: "Make the work",
+      description:
+        "We bring the plan to life, sharing progress and inviting your input along the way. Strategy, design, content, and development stay connected throughout.",
+    },
+    {
+      number: "04",
+      title: "Keep building",
+      description:
+        "When the work is out in the world, we can help you review what’s resonating and decide what would be useful to do next.",
+    },
+  ] as ApproachStep[],
+} as const;
+
+export const SERVICES_PAGE_CTA_COPY = {
+  eyebrow: "Have a project in mind?",
+  heading: "Need a package shaped around your budget?",
+  body: "Tell us what you’re looking for and what you’re comfortable investing. We’ll help you find a practical place to start.",
+  buttonLabel: "Start a conversation",
+  smallLine: "Big brief or early idea, you’re welcome to get in touch.",
+} as const;
 
 export const MARQUEE_ITEMS = [
   "Brand Strategy",
@@ -191,5 +263,5 @@ export const CONTACT_COPY = {
 
 export const FOOTER_COPY = {
   description:
-    "Brand Nerve helps businesses build stronger brands and grow their digital presence through strategy, design, development, and marketing.",
+    "Brand Nerve helps businesses build clearer brands and stronger digital experiences through strategy, design, development, and marketing.",
 } as const;

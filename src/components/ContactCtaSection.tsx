@@ -6,7 +6,21 @@ import { SectionDivider } from "./SectionDivider";
 import { Section3DScene } from "./Section3DScene";
 import { useTheme } from "./ThemeProvider";
 
-export function ContactCtaSection() {
+interface ContactCtaSectionProps {
+  eyebrow?: string;
+  heading?: string;
+  body?: string;
+  buttonLabel?: string;
+  smallLine?: string;
+}
+
+export function ContactCtaSection({
+  eyebrow = CONTACT_COPY.eyebrow,
+  heading = CONTACT_COPY.heading,
+  body = CONTACT_COPY.body,
+  buttonLabel = CONTACT_COPY.buttonLabel,
+  smallLine = CONTACT_COPY.smallLine,
+}: ContactCtaSectionProps) {
   const { theme } = useTheme();
   const isLight = theme === "light";
 
@@ -33,20 +47,22 @@ export function ContactCtaSection() {
                   alt=""
                   className="h-3.5 w-3.5 object-contain"
                 />
-                <span>{CONTACT_COPY.eyebrow}</span>
+                <span>{eyebrow}</span>
               </div>
 
               <h2 className="mt-5 text-3xl font-semibold leading-[1.18] tracking-tight text-[var(--bn-text)] sm:text-4xl lg:text-5xl">
-                {CONTACT_COPY.heading}
+                {heading}
               </h2>
 
               <p className="mt-4 text-base leading-[1.7] text-[var(--bn-text-secondary)] sm:text-lg">
-                {CONTACT_COPY.body}
+                {body}
               </p>
 
-              <p className="mt-3 text-[15px] leading-relaxed text-[var(--bn-subtle)]">
-                {CONTACT_COPY.smallLine}
-              </p>
+              {smallLine && (
+                <p className="mt-3 text-[15px] leading-relaxed text-[var(--bn-subtle)]">
+                  {smallLine}
+                </p>
+              )}
             </div>
 
             <div className="lg:col-span-4 lg:text-right">
@@ -58,7 +74,7 @@ export function ContactCtaSection() {
                     : "bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E3BE48] hover:shadow-[0_12px_30px_rgba(212,175,55,0.25)]"
                 }`}
               >
-                {CONTACT_COPY.buttonLabel}
+                {buttonLabel}
               </Link>
             </div>
           </div>
