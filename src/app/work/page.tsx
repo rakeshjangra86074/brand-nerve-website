@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { PageHero } from "@/components/PageHero";
+import { WorkShowcaseSection } from "@/components/WorkShowcaseSection";
+import {
+  AiVideosSection,
+  ShortsReelsSection,
+  YouTubeShowcaseSection,
+} from "@/components/VideoShowcaseSections";
+import { ContactCtaSection } from "@/components/ContactCtaSection";
+import { WORK_PAGE_COPY } from "@/lib/site-data";
+
+export const metadata: Metadata = {
+  title: "Work",
+  description:
+    "Explore selected websites, SEO foundations, social media systems, content planning, Shorts & Reels, and AI videos crafted by Brand Nerve.",
+};
+
+export default function WorkPage() {
+  return (
+    <>
+      <PageHero
+        title={WORK_PAGE_COPY.heroTitle}
+        breadcrumb="Work"
+        eyebrow={WORK_PAGE_COPY.heroEyebrow}
+        subtitle={WORK_PAGE_COPY.heroSubtitle}
+        bannerImage="/images/background/services-hero-banner.jpg?v=2"
+      />
+      <WorkShowcaseSection />
+      <ShortsReelsSection />
+      <AiVideosSection />
+      <YouTubeShowcaseSection />
+      <ContactCtaSection
+        eyebrow={WORK_PAGE_COPY.ctaEyebrow}
+        heading={WORK_PAGE_COPY.ctaHeading}
+        body={WORK_PAGE_COPY.ctaBody}
+        buttonLabel={WORK_PAGE_COPY.ctaButtonLabel}
+        smallLine=""
+      />
+    </>
+  );
+}

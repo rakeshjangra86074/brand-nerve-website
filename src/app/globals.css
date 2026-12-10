@@ -267,6 +267,16 @@
     0 6px 20px rgba(212, 175, 55, 0.14);
 }
 
+/* Hide native scrollbar on horizontal reel strips while preserving touch/wheel scroll */
+.bn-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.bn-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Interactive Cursor-Tracking Gold Spotlight for Footer BRAND NERVE Wordmark */
 .bn-footer-wordmark-base {
   color: rgba(20, 19, 16, 0.06);

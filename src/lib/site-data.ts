@@ -30,15 +30,68 @@ export interface TestimonialItem {
   quote: string;
 }
 
+export type WorkCategory =
+  | "Website Design"
+  | "SEO"
+  | "Social Media Marketing"
+  | "Content & Creative"
+  | "Video Editing"
+  | "AI Videos";
+
+export interface WorkShowcaseItem {
+  id: string;
+  number: string;
+  client: string;
+  title: string;
+  categories: WorkCategory[];
+  scopeLabel: string;
+  liveUrl?: string;
+  liveDomain?: string;
+  summary: string;
+  direction: string;
+  deliverables: string[];
+  image: string;
+  imageAlt: string;
+}
+
+export interface VideoReelItem {
+  id: string;
+  number: string;
+  title: string;
+  channel: string;
+  platform: "YouTube Shorts" | "Instagram Reels" | "Reels & Shorts";
+  youtubeUrl: string;
+}
+
+export interface AiVideoItem {
+  id: string;
+  number: string;
+  title: string;
+  channel: string;
+  platform: "YouTube Shorts" | "Instagram Reels";
+  url: string;
+  fallbackImage?: string;
+}
+
+export interface YouTubeShowcaseItem {
+  id: string;
+  title: string;
+  channel: string;
+  category: "Long Video" | "YouTube Short" | "Video Edit" | "AI Video";
+  youtubeUrl: string;
+}
+
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 export const FOOTER_LINKS = [
   { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
   { label: "Privacy", href: "/contact#privacy-note" },
@@ -361,6 +414,392 @@ export const TESTIMONIALS: TestimonialItem[] = [
     service: "Content & Video Editing",
     quote:
       "Every short-form edit and creative piece came back sharp, well-paced, and true to how we want to sound. They take time to listen carefully before touching design or cuts.",
+  },
+];
+
+export const WORK_CATEGORIES = [
+  "All",
+  "Website Design",
+  "SEO",
+  "Social Media Marketing",
+  "Content & Creative",
+] as const;
+
+export const WORK_PAGE_COPY = {
+  heroEyebrow: "Brand Nerve · Portfolio & Showcase",
+  heroTitle: "Selected work built with clear intent.",
+  heroSubtitle:
+    "Explore live websites, SEO foundations, social media campaigns, content planning, short-form reels, and AI videos crafted for growing brands.",
+  sectionEyebrow: "Our Work",
+  sectionHeadingLead: "Websites, SEO & campaigns",
+  sectionHeadingAccent: "crafted to stand out.",
+  sectionIntro:
+    "Filter by capability or open any card to review the creative direction, deliverables, and live website links.",
+  reelsEyebrow: "Video Editing · Shorts & Reels",
+  reelsHeadingLead: "YouTube Shorts &",
+  reelsHeadingAccent: "vertical Reels showcase.",
+  reelsIntro:
+    "Scroll-stopping vertical edits produced for client channels—filter by creator or tap any Short to watch directly on YouTube.",
+  aiVideosEyebrow: "AI Videos",
+  aiVideosHeadingLead: "Concept-led AI videos",
+  aiVideosHeadingAccent: "shaped around your brand.",
+  aiVideosIntro:
+    "Original AI-assisted motion pieces guided by structured visual prompts, pacing edits, and brand finishing.",
+  youtubeEyebrow: "YouTube · Long-Form Videos",
+  youtubeHeadingLead: "YouTube long videos",
+  youtubeHeadingAccent: "& channel showcases.",
+  youtubeIntro:
+    "Browse long-form YouTube edits produced across business, healthcare, and creator channels—click any thumbnail to watch directly on YouTube.",
+  ctaEyebrow: "Have a project in mind?",
+  ctaHeading: "Ready to build something worth showcasing?",
+  ctaBody:
+    "Tell us what you’re planning—from a focused website launch to ongoing social, reels, or AI video creative—and we’ll shape the right scope with you.",
+  ctaButtonLabel: "Start a conversation",
+} as const;
+
+export const WORK_ITEMS: WorkShowcaseItem[] = [
+  {
+    id: "cure-stone-hospital",
+    number: "01",
+    client: "Cure Stone Hospital",
+    title: "Urology & kidney stone hospital website and search SEO",
+    categories: ["Website Design", "SEO"],
+    scopeLabel: "Website Design & SEO",
+    liveUrl: "https://thecurestone.com/",
+    liveDomain: "thecurestone.com",
+    summary:
+      "Designed a patient-friendly medical website for Cure Stone Hospital in Gurugram showcasing laser kidney stone procedures, specialist credentials, and clear appointment contact pathways, backed by structured on-page SEO.",
+    direction:
+      "Organised treatments like RIRS, Mini-PCNL, URSL, and ESWL into calm, easy-to-scan service pages with clean hierarchy, fast mobile navigation, and location-focused SEO foundations.",
+    deliverables: [
+      "Responsive healthcare website design",
+      "Treatment-focused page & metadata SEO",
+      "Patient consultation & inquiry flow",
+    ],
+    image: "/images/work/hero-curestone.png",
+    imageAlt:
+      "Cure Stone Hospital live website hero section showing the Welcome to Cure Stone laser kidney stone surgery banner",
+  },
+  {
+    id: "bindra-dental-cosmetology",
+    number: "02",
+    client: "Dr. Bindra Dental & Cosmetology",
+    title: "Multi-speciality dental & skin clinic website with ongoing SEO",
+    categories: ["Website Design", "SEO"],
+    scopeLabel: "Website Design & SEO",
+    liveUrl: "https://www.bindradentalandcosmetology.in/",
+    liveDomain: "bindradentalandcosmetology.in",
+    summary:
+      "Built the digital presence for Dr. Bindra Dental Care Centre & Cosmetology in Ambala Cantt—highlighting dental implants, smile designing, aligners, and facial aesthetics alongside ongoing search visibility work.",
+    direction:
+      "Balanced warm, approachable clinical presentation for both dental and cosmetology treatments with structured treatment pages, local clinic details, and clear on-page SEO updates.",
+    deliverables: [
+      "Custom clinic website design & mobile layout",
+      "Dual dental & skin treatment architecture",
+      "Local & on-page SEO optimization",
+    ],
+    image: "/images/work/hero-bindra.png",
+    imageAlt:
+      "Dr. Bindra Dental Care Centre and Cosmetology live website hero section showing Where every smile is designed with care",
+  },
+  {
+    id: "subchond",
+    number: "03",
+    client: "Subchond",
+    title: "Orthopedic joint-preservation platform design & SEO",
+    categories: ["Website Design", "SEO"],
+    scopeLabel: "Website Design & SEO",
+    liveUrl: "https://subchond.com/",
+    liveDomain: "subchond.com",
+    summary:
+      "Designed and structured the Subchond medical platform led by orthopedic and sports medicine specialist Dr. Manu Bora, explaining subchondral joint-preservation procedures clearly while building strong search foundations.",
+    direction:
+      "Created educational treatment pages around knee osteoarthritis, subchondral injections, and arthroscopic care with clean medical readability and condition-specific SEO structure.",
+    deliverables: [
+      "Custom orthopedic platform website design",
+      "Procedure & condition content structure",
+      "Ongoing on-page & technical SEO setup",
+    ],
+    image: "/images/work/hero-subchond.png",
+    imageAlt:
+      "Subchond live website hero section showing Preserving your own knee for longer orthopedic joint preservation banner",
+  },
+  {
+    id: "solis-wellness-social",
+    number: "04",
+    client: "Multi-Platform Social",
+    title: "Social media visuals across Instagram, YouTube, LinkedIn & Facebook",
+    categories: ["Social Media Marketing"],
+    scopeLabel: "Monthly Social System",
+    summary:
+      "Consistent campaign graphics, carousel layouts, and multi-channel visual branding designed to stay unmistakable across every social feed.",
+    direction:
+      "Built platform-adapted assets for Instagram, YouTube, LinkedIn, and Facebook—combining clean grid pacing, recognisable channel branding, and scheduled monthly themes.",
+    deliverables: [
+      "Platform-tailored feed & story visuals",
+      "Monthly content calendar & themes",
+      "Captions, scheduling & performance review",
+    ],
+    image: "/images/work/work-social-logos.jpg",
+    imageAlt:
+      "Sunlit marketing studio workspace displaying multi-platform social media grid campaigns alongside Instagram, YouTube, LinkedIn, and Facebook icons",
+  },
+  {
+    id: "loom-clay-creative",
+    number: "05",
+    client: "Editorial Planning",
+    title: "Structured content planning, calendars & creative direction",
+    categories: ["Content & Creative"],
+    scopeLabel: "Content Planning & Copy",
+    summary:
+      "Turning scattered ideas into an organised monthly content roadmap—mapping topics, visual briefs, shoot lists, and platform-ready captions ahead of production.",
+    direction:
+      "Mapped weekly content pillars, hook angles, and shot lists on a visual planning board so every post, reel, and campaign asset launches on schedule.",
+    deliverables: [
+      "Monthly content calendar & weekly pillars",
+      "Post briefs, hooks & platform-ready copy",
+      "Visual moodboards & shoot checklists",
+    ],
+    image: "/images/work/work-content-planning.jpg",
+    imageAlt:
+      "Overhead studio planning table showing a monthly content calendar spread, handwritten campaign notes, topic cards, and swatches",
+  },
+];
+
+export const VIDEO_REELS_ITEMS: VideoReelItem[] = [
+  {
+    id: "short-curestone-water-timing",
+    number: "01",
+    title: "Drink Water at THIS Exact Time to Flush Kidney Stones (Animation Explained)",
+    channel: "Cure Stone",
+    platform: "YouTube Shorts",
+    youtubeUrl: "https://youtube.com/shorts/5XnT2iwGyYE?si=5cU8Sde9vB2q__gv",
+  },
+  {
+    id: "short-curestone-8mm",
+    number: "02",
+    title: "8mm kidney stone treatment #urology",
+    channel: "Cure Stone",
+    platform: "YouTube Shorts",
+    youtubeUrl: "https://youtube.com/shorts/KT95e6av_qo?si=UMPIzT216ZD3h7_8",
+  },
+  {
+    id: "short-deepak-tough-times",
+    number: "03",
+    title: "बुरा वक्त चल रहा है? तो ये कहानी आपकी सोच बदल देगी !",
+    channel: "Deepak Bajaj",
+    platform: "YouTube Shorts",
+    youtubeUrl: "https://youtube.com/shorts/XJecIeEEqYA?si=VgPe5T2G3OFdWWjP",
+  },
+  {
+    id: "short-deepak-7-businesses",
+    number: "04",
+    title: "2027 में ये 7 Businesses सबसे ज़्यादा Grow करेंगे!",
+    channel: "Deepak Bajaj",
+    platform: "YouTube Shorts",
+    youtubeUrl: "https://youtube.com/shorts/KNSlrfroduI?si=jBklau_ivcrKqxOv",
+  },
+  {
+    id: "short-deepak-keep-happy",
+    number: "05",
+    title: "You are destroying yourself to keep others happy",
+    channel: "Deepak Bajaj",
+    platform: "YouTube Shorts",
+    youtubeUrl: "https://youtube.com/shorts/QjSDD-YuUQU?si=dlXPYt_0Z7zuEZ93",
+  },
+  {
+    id: "short-astro-kark-dec",
+    number: "06",
+    title: "Kark Rashi walon, December 2026 aapke liye kya naya lekar aa raha hai?",
+    channel: "Astro Arun Pandit",
+    platform: "YouTube Shorts",
+    youtubeUrl: "https://youtube.com/shorts/W-BInBlgwvI?si=GY8e06kSyQVh6hoK",
+  },
+  {
+    id: "short-astro-singh-ketu",
+    number: "07",
+    title: "अनचाहे खर्चों पर लगेगी लगाम! सिंह लग्न पर केतु का असर",
+    channel: "Astro Arun Pandit",
+    platform: "YouTube Shorts",
+    youtubeUrl: "https://youtube.com/shorts/vvPlEChiZsI?si=7xn7RcoViKsp3UAs",
+  },
+  {
+    id: "short-ivf-lab-icsi",
+    number: "08",
+    title: "Inside the IVF Lab: ICSI, Day 3 & Day 5 Blastocyst Grading",
+    channel: "Cure Infertility",
+    platform: "YouTube Shorts",
+    youtubeUrl: "https://youtube.com/shorts/I6i7AHEbEhg?si=Z4ljrY_Twgar7e8O",
+  },
+  {
+    id: "short-ivf-fibroids",
+    number: "09",
+    title: "कौन से Fibroids Pregnancy में बाधा डालते है?",
+    channel: "Cure Infertility",
+    platform: "YouTube Shorts",
+    youtubeUrl: "https://youtube.com/shorts/0_wnPqhBE80?si=TkiCGze0TYczVccR",
+  },
+];
+
+export const AI_VIDEO_ITEMS: AiVideoItem[] = [
+  {
+    id: "ai-curestone-vuj",
+    number: "01",
+    title: "How Vuj stones are removed #urology",
+    channel: "Cure Stone",
+    platform: "YouTube Shorts",
+    url: "https://youtube.com/shorts/8YkvvUcFqAM?si=IEM0gCQ-3e0D63Vw",
+  },
+  {
+    id: "ai-curestone-bladder",
+    number: "02",
+    title: "Urinary Bladder stone कैसे निकलेंगे",
+    channel: "Cure Stone",
+    platform: "YouTube Shorts",
+    url: "https://youtube.com/shorts/12a9zq9zPoo?si=AbCCHM87zeebAiah",
+  },
+  {
+    id: "ai-curestone-pyonephrosis",
+    number: "03",
+    title: "What is pyonephrosis how it is treated #urology",
+    channel: "Cure Stone",
+    platform: "YouTube Shorts",
+    url: "https://youtube.com/shorts/mZqoXyhe70A?si=DsiXpOWimUUfUMv3",
+  },
+  {
+    id: "ai-curestone-pain",
+    number: "04",
+    title: "How to tell kidney stones location based on pain",
+    channel: "Cure Stone",
+    platform: "YouTube Shorts",
+    url: "https://youtube.com/shorts/muxdp5o2Bnk?si=UkytABFb6FppBTtW",
+  },
+  {
+    id: "ai-ivf-sneezing",
+    number: "05",
+    title: "Can Sneezing or Coughing Dislodge an Embryo After IVF Transfer?",
+    channel: "Cure Infertility",
+    platform: "YouTube Shorts",
+    url: "https://youtube.com/shorts/yQjmAGjOp4I?si=IxnBqcjPNQNUGzGa",
+  },
+  {
+    id: "ai-ivf-day5",
+    number: "06",
+    title: "कुछ Embryo Day 5 तक क्यों नहीं पहुँच पाते? | Embryo Growth Arrest",
+    channel: "Cure Infertility",
+    platform: "YouTube Shorts",
+    url: "https://youtube.com/shorts/UNApbtXrYEU?si=bd45E_uANRqCVo4m",
+  },
+  {
+    id: "ai-ivf-natural-cycle",
+    number: "07",
+    title: "बिना Injection के IVF कैसे होता है? | Natural Cycle IVF Explained",
+    channel: "Cure Infertility",
+    platform: "YouTube Shorts",
+    url: "https://youtube.com/shorts/jyeo0OVUl9U?si=sTByq0IFMcFaxnr_",
+  },
+  {
+    id: "ai-ivf-pcos-ohss",
+    number: "08",
+    title: "PCOS और IVF: इतने सारे Follicles क्यों बनते हैं? | OHSS Explained 3D",
+    channel: "Cure Infertility",
+    platform: "YouTube Shorts",
+    url: "https://youtube.com/shorts/o5DAL3uBFzA?si=lcl_91YFyGAAe8ZM",
+  },
+  {
+    id: "ai-ig-voice-of-people",
+    number: "09",
+    title: "हर सवाल की एक आवाज़ होती है — AI Social Awareness Reel",
+    channel: "Instagram (@srkwithai)",
+    platform: "Instagram Reels",
+    url: "https://www.instagram.com/reel/DeZczNAJhet/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+    fallbackImage: "/images/work/work-ai.jpg",
+  },
+  {
+    id: "ai-ig-jantar-mantar",
+    number: "10",
+    title: "AI Comedy Crossover — Jantar Mantar Viral Concept",
+    channel: "Instagram (@srkwithai)",
+    platform: "Instagram Reels",
+    url: "https://www.instagram.com/reel/DeTjk6upL0A/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+    fallbackImage: "/images/home/service-ai-videos.jpg",
+  },
+  {
+    id: "ai-ig-gandhi-jayanti",
+    number: "11",
+    title: "Gandhi Jayanti Tribute — AI-Generated Visual Story",
+    channel: "Instagram (@srkwithai)",
+    platform: "Instagram Reels",
+    url: "https://www.instagram.com/reel/Dd-8WxwJHyh/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+    fallbackImage: "/images/banner/hero-3d-gold.jpg",
+  },
+  {
+    id: "ai-ig-filmmaking",
+    number: "12",
+    title: "AI Filmmaking Showcase — Storytelling, Prompts & AI Tools",
+    channel: "Instagram (@srkwithai)",
+    platform: "Instagram Reels",
+    url: "https://www.instagram.com/reel/DeUS6_Tpm6k/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+    fallbackImage: "/images/work/work-video.jpg",
+  },
+];
+
+export const YOUTUBE_VIDEOS: YouTubeShowcaseItem[] = [
+  {
+    id: "yt-deepak-wealth-2026",
+    title: "2026 में अमीर बनने का Roadmap! 7 Money Skills to Build Wealth",
+    channel: "Deepak Bajaj",
+    category: "Long Video",
+    youtubeUrl: "https://youtu.be/DkIjU4zXH2Q?si=rcyB1X9ORd_EsFMh",
+  },
+  {
+    id: "yt-deepak-trust-rule",
+    title: "Freelancers और salespeople के लिए trust का golden rule",
+    channel: "Deepak Bajaj",
+    category: "Long Video",
+    youtubeUrl: "https://youtu.be/zN9IJmYmHaU?si=v6VZahtmwp8-H0vC",
+  },
+  {
+    id: "yt-curestone-pass-fast",
+    title: "How to Pass Kidney Stone Fast? | Beer, पत्थरचट्टा या दवाई? Pass vs Fail सच!",
+    channel: "Cure Stone",
+    category: "Long Video",
+    youtubeUrl: "https://youtu.be/Rpr_Tw2TuZs?si=MqVJ22gy5v9iZf5f",
+  },
+  {
+    id: "yt-curestone-diet-truth",
+    title: "Kidney Stone Diet Truth: क्या पानी, दूध और बियर पीने से पथरी निकलती है?",
+    channel: "Cure Stone",
+    category: "Long Video",
+    youtubeUrl: "https://youtu.be/CNsQbl10lN4?si=Pa7nOlKvClWsMJUq",
+  },
+  {
+    id: "yt-curestone-beer-truth",
+    title: "क्या Beer से पथरी निकलती है? | Truth About Kidney Stones by Dr. Deepanshu Gupta",
+    channel: "Cure Stone",
+    category: "Long Video",
+    youtubeUrl: "https://youtu.be/MMwNisXbz0I?si=VOq7GKwCUySTAVqN",
+  },
+  {
+    id: "yt-cure-infertility-ivf",
+    title: "IVF Embryo Transfer के बाद 14 दिन कैसे होते हैं? | Symptoms & Precautions",
+    channel: "Cure Infertility",
+    category: "Long Video",
+    youtubeUrl: "https://youtu.be/yJONw4bEcNw?si=tDWB_4ICHuYIs_Gl",
+  },
+  {
+    id: "yt-astro-arun-2027",
+    title: "2027 Yearly Horoscope: Mesh, Vrishabh, Mithun Aur Kark Rashi Ka Poora Bhavishya!",
+    channel: "Astro Arun Pandit",
+    category: "Long Video",
+    youtubeUrl: "https://youtu.be/CYjlF62ejU0?si=WxMl19Ywu76PSo3V",
+  },
+  {
+    id: "yt-astro-arun-jupiter",
+    title: "Jupiter Transit in Cancer 2025 | जानें सभी 12 राशियों पर प्रभाव और Remedies",
+    channel: "Astro Arun Pandit",
+    category: "Long Video",
+    youtubeUrl: "https://youtu.be/22yOPXEL6rQ?si=eOhYIjaAnIyzeCuA",
   },
 ];
 
