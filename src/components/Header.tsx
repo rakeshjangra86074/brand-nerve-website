@@ -51,7 +51,7 @@ export function Header() {
             : "border-[#D4AF37]/15 py-5"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex w-full max-w-[1480px] items-center justify-between px-5 sm:px-8 lg:px-10 xl:px-12">
           <BrandLogo />
 
           {/* Desktop Navigation */}

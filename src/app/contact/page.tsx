@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
 import { SectionDivider } from "@/components/SectionDivider";
+import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { CONTACT_COPY } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -16,17 +17,10 @@ export default function ContactPage() {
       <PageHero title="Contact Us" breadcrumb="Contact" />
 
       <section className="relative bg-[var(--bn-bg)] py-20 transition-colors duration-300 sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--bn-text)]/85">
-                <img
-                  src="/images/icons/sub-title-shape.png"
-                  alt=""
-                  className="h-3.5 w-3.5 object-contain"
-                />
-                <span>Contact</span>
-              </div>
+              <SectionEyebrow label="Contact" />
 
               <h2 className="mt-4 text-3xl font-semibold leading-[1.18] tracking-tight text-[var(--bn-text)] sm:text-4xl lg:text-[2.75rem]">
                 {CONTACT_COPY.headingLead}{" "}

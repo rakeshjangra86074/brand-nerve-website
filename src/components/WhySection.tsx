@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { WHY_COPY } from "@/lib/site-data";
 import { SectionDivider } from "./SectionDivider";
+import { SectionEyebrow } from "./SectionEyebrow";
 import { Section3DScene } from "./Section3DScene";
 
 interface WhySectionProps {
@@ -18,17 +19,10 @@ export function WhySection({
       className="relative overflow-hidden bg-[var(--bn-bg)] py-20 transition-colors duration-300 sm:py-28"
     >
       <Section3DScene variant="why" className="opacity-70" />
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--bn-text)]/85">
-              <img
-                src="/images/icons/sub-title-shape.png"
-                alt=""
-                className="h-3.5 w-3.5 object-contain"
-              />
-              <span>{WHY_COPY.eyebrow}</span>
-            </div>
+            <SectionEyebrow label={WHY_COPY.eyebrow} />
             <h2 className="mt-4 text-3xl font-semibold leading-[1.18] tracking-tight text-[var(--bn-text)] sm:text-4xl lg:text-[2.85rem]">
               {WHY_COPY.headingLead}{" "}
               <span className="text-[var(--bn-gold)]">

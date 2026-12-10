@@ -19,6 +19,17 @@ export interface ApproachStep {
   description: string;
 }
 
+export interface TestimonialItem {
+  id: string;
+  number: string;
+  name: string;
+  initials: string;
+  role: string;
+  company: string;
+  service: string;
+  quote: string;
+}
+
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
@@ -296,6 +307,62 @@ export const WHY_COPY = {
     "You’ll get a collaborative partner, a considered point of view, and work shaped around your business—not a one-size-fits-all formula.",
   ],
 } as const;
+
+export const TESTIMONIALS_COPY = {
+  eyebrow: "Client Testimonials",
+  headingLead: "Hear what clients say about",
+  headingAccent: "working with us.",
+  subtitle:
+    "Clear communication, thoughtful creative, and practical digital work—told in their words.",
+} as const;
+
+// Sample client testimonials — replace with your own real client quotes, names, and companies when ready.
+export const TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: "aarav-mehta",
+    number: "01",
+    name: "Aarav Mehta",
+    initials: "AM",
+    role: "Founder",
+    company: "Kaveri Craft Co.",
+    service: "Website Design",
+    quote:
+      "Brand Nerve turned a scattered brief into a calm, clear website our customers immediately understood. Communication stayed transparent from the first wireframe right through to launch.",
+  },
+  {
+    id: "neha-kulkarni",
+    number: "02",
+    name: "Neha Kulkarni",
+    initials: "NK",
+    role: "Co-founder",
+    company: "Solis Wellness",
+    service: "Social Media Marketing",
+    quote:
+      "We finally have a steady rhythm on social media without guessing what to post every week. The content feels genuinely aligned with our voice and makes every review effortless.",
+  },
+  {
+    id: "rohan-deshmukh",
+    number: "03",
+    name: "Rohan Deshmukh",
+    initials: "RD",
+    role: "Managing Partner",
+    company: "Verve Advisory",
+    service: "SEO & Web Structure",
+    quote:
+      "Working with Brand Nerve felt like having an extension of our own team. They cleaned up our site structure and search foundations with practical recommendations we could actually act on.",
+  },
+  {
+    id: "ananya-iyer",
+    number: "04",
+    name: "Ananya Iyer",
+    initials: "AI",
+    role: "Creative Lead",
+    company: "Loom & Clay",
+    service: "Content & Video Editing",
+    quote:
+      "Every short-form edit and creative piece came back sharp, well-paced, and true to how we want to sound. They take time to listen carefully before touching design or cuts.",
+  },
+];
 
 export const CONTACT_COPY = {
   eyebrow: "Start a project",

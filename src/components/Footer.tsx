@@ -43,7 +43,7 @@ export function Footer() {
         }`}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Main multi-column footer grid */}
         <div className="grid gap-12 pb-16 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: Brand summary & primary action */}
@@ -149,12 +149,12 @@ export function Footer() {
               wordmarkActive ? "opacity-100" : "opacity-0"
             }`}
           />
-          <p className="bn-footer-wordmark-base relative w-full py-8 text-[clamp(2.75rem,11vw,8.5rem)] font-extrabold uppercase leading-[0.9] tracking-[0.12em] sm:py-10">
+          <p className="bn-footer-wordmark-base relative w-full py-8 text-[clamp(2.75rem,10vw,9.25rem)] font-extrabold uppercase leading-[0.9] tracking-[0.12em] sm:py-10">
             BRAND NERVE
           </p>
           <p
             aria-hidden="true"
-            className={`bn-footer-wordmark-glow pointer-events-none absolute inset-0 w-full py-8 text-[clamp(2.75rem,11vw,8.5rem)] font-extrabold uppercase leading-[0.9] tracking-[0.12em] transition-opacity duration-300 sm:py-10 ${
+            className={`bn-footer-wordmark-glow pointer-events-none absolute inset-0 w-full py-8 text-[clamp(2.75rem,10vw,9.25rem)] font-extrabold uppercase leading-[0.9] tracking-[0.12em] transition-opacity duration-300 sm:py-10 ${
               wordmarkActive ? "opacity-100" : "opacity-0"
             }`}
           >

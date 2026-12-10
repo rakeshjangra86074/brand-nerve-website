@@ -61,7 +61,7 @@ export function PageHero({
         </>
       )}
 
-      <div className="relative z-10 mx-auto max-w-4xl px-5 text-center sm:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-5 text-center sm:px-8">
         {eyebrow && (
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/45 bg-[#0A0A0A]/45 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F4DC8B] backdrop-blur-sm">
             <img

@@ -194,6 +194,79 @@
   will-change: transform;
 }
 
+/* 3D Floating Social Media Icons in Section Backgrounds */
+@keyframes bn-social-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(12deg) rotateY(-14deg) rotateZ(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotateX(4deg) rotateY(-6deg) rotateZ(2deg);
+  }
+}
+
+@keyframes bn-social-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(-10deg) rotateY(15deg) rotateZ(5deg);
+  }
+  50% {
+    transform: translate3d(0, 13px, 0) rotateX(-3deg) rotateY(7deg) rotateZ(-2deg);
+  }
+}
+
+@keyframes bn-social-float-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(9deg) rotateY(12deg) rotateZ(-6deg);
+  }
+  50% {
+    transform: translate3d(0, -11px, 0) rotateX(15deg) rotateY(4deg) rotateZ(3deg);
+  }
+}
+
+.bn-social-float-a {
+  animation: bn-social-float-a 7.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.bn-social-float-b {
+  animation: bn-social-float-b 8.8s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.bn-social-float-c {
+  animation: bn-social-float-c 9.6s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Highlighted Section Eyebrow Badge */
+.bn-section-eyebrow {
+  border: 1px solid rgba(184, 137, 24, 0.48);
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.22) 0%,
+    rgba(212, 175, 55, 0.08) 100%
+  );
+  color: #7D5604;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 6px 18px rgba(184, 137, 24, 0.12);
+}
+
+:root[data-theme="dark"] .bn-section-eyebrow {
+  border-color: rgba(212, 175, 55, 0.5);
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.22) 0%,
+    rgba(212, 175, 55, 0.08) 100%
+  );
+  color: #F4DC8B;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 195, 0.18),
+    0 6px 20px rgba(212, 175, 55, 0.14);
+}
+
 /* Interactive Cursor-Tracking Gold Spotlight for Footer BRAND NERVE Wordmark */
 .bn-footer-wordmark-base {
   color: rgba(20, 19, 16, 0.06);
@@ -263,7 +336,10 @@
   .bn-marquee-track,
   .bn-animate-float,
   .bn-divider-beam,
-  .bn-hero-3d-img {
+  .bn-hero-3d-img,
+  .bn-social-float-a,
+  .bn-social-float-b,
+  .bn-social-float-c {
     animation: none;
   }
   .bn-divider-beam {

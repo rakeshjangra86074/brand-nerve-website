@@ -4,6 +4,7 @@ import {
   type ApproachStep,
 } from "@/lib/site-data";
 import { SectionDivider } from "./SectionDivider";
+import { SectionEyebrow } from "./SectionEyebrow";
 import { Section3DScene } from "./Section3DScene";
 
 interface ApproachSectionProps {
@@ -27,21 +28,14 @@ export function ApproachSection({
       className="relative overflow-hidden bg-[var(--bn-surface)] py-20 transition-colors duration-300 sm:py-28"
     >
       <Section3DScene variant="approach" className="opacity-70" />
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
         <div
           className={`mb-12 lg:mb-14 ${
             intro ? "grid items-end gap-8 lg:grid-cols-12" : ""
           }`}
         >
           <div className={intro ? "lg:col-span-6" : ""}>
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--bn-text)]/85">
-              <img
-                src="/images/icons/sub-title-shape.png"
-                alt=""
-                className="h-3.5 w-3.5 object-contain"
-              />
-              <span>{eyebrow}</span>
-            </div>
+            <SectionEyebrow label={eyebrow} />
             <h2 className="mt-4 text-3xl font-semibold leading-[1.18] tracking-tight text-[var(--bn-text)] sm:text-4xl lg:text-[2.85rem]">
               {headingLead}{" "}
               <span className="text-[var(--bn-gold)]">{headingAccent}</span>

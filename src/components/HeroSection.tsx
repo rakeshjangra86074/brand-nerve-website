@@ -46,7 +46,7 @@ export function HeroSection() {
       )}
 
       {/* Main Two-Column Hero: Left Copy + Right Dedicated Free Space for 3D Solar System */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <div className="relative z-10 mx-auto my-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
           {/* Left column: Hero Copy */}
           <div className="lg:col-span-5">

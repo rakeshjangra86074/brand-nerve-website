@@ -1,5 +1,6 @@
 import { INTRO_COPY } from "@/lib/site-data";
 import { SectionDivider } from "./SectionDivider";
+import { SectionEyebrow } from "./SectionEyebrow";
 import { Section3DScene } from "./Section3DScene";
 
 export function IntroSection() {
@@ -9,34 +10,46 @@ export function IntroSection() {
       className="relative overflow-hidden bg-[var(--bn-surface)] py-20 transition-colors duration-300 sm:py-28"
     >
       <Section3DScene variant="intro" className="opacity-75" />
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid items-start gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--bn-text)]/85">
-              <img
-                src="/images/icons/sub-title-shape.png"
-                alt=""
-                className="h-3.5 w-3.5 object-contain"
-              />
-              <span>{INTRO_COPY.eyebrow}</span>
-            </div>
+      <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <SectionEyebrow label={INTRO_COPY.eyebrow} />
             <h2 className="mt-4 text-3xl font-semibold leading-[1.18] tracking-tight text-[var(--bn-text)] sm:text-4xl lg:text-[2.85rem]">
               {INTRO_COPY.headingLead}{" "}
               <span className="text-[var(--bn-gold)]">
                 {INTRO_COPY.headingAccent}
               </span>
             </h2>
+
+            <div className="mt-7 space-y-5">
+              {INTRO_COPY.paragraphs.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="text-base leading-[1.8] text-[var(--bn-text-secondary)] sm:text-lg"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
 
-          <div className="space-y-6 lg:col-span-6 lg:col-start-7">
-            {INTRO_COPY.paragraphs.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="text-base leading-[1.8] text-[var(--bn-text-secondary)] sm:text-lg"
-              >
-                {paragraph}
-              </p>
-            ))}
+          <div className="lg:col-span-6">
+            <div
+              style={{ boxShadow: "var(--bn-card-shadow)" }}
+              className="group relative overflow-hidden rounded-3xl border border-[var(--bn-gold-border)] bg-[#11110F]"
+            >
+              <div className="aspect-[4/3] w-full overflow-hidden">
+                <img
+                  src="/images/home/intro-agency.jpg"
+                  alt="Brand Nerve creative strategists aligning brand moodboards, paper swatches, and website wireframe sketches on a sunlit studio table"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-black/10"
+              />
+            </div>
           </div>
         </div>
       </div>

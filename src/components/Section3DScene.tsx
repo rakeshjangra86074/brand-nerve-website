@@ -1,124 +1,373 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useTheme } from "./ThemeProvider";
 
 export type Section3DVariant =
   | "intro"
   | "marquee"
   | "approach"
   | "why"
+  | "testimonials"
   | "cta";
+
+type SocialPlatform =
+  | "instagram"
+  | "youtube"
+  | "linkedin"
+  | "x"
+  | "facebook"
+  | "whatsapp"
+  | "tiktok";
+
+interface FloatingSocialBadge {
+  id: string;
+  platform: SocialPlatform;
+  positionClass: string;
+  sizeClass: string;
+  iconSizeClass: string;
+  floatVariant: "a" | "b" | "c";
+  delaySeconds: number;
+  depth: number;
+  opacityClass: string;
+}
 
 interface Section3DSceneProps {
   variant: Section3DVariant;
   className?: string;
 }
 
-interface Vec3 {
-  x: number;
-  y: number;
-  z: number;
-}
+const SECTION_SOCIAL_BADGES: Record<
+  Exclude<Section3DVariant, "marquee">,
+  FloatingSocialBadge[]
+> = {
+  intro: [
+    {
+      id: "intro-ig",
+      platform: "instagram",
+      positionClass: "top-[7%] right-[2.5%] sm:right-[4%] flex",
+      sizeClass: "h-14 w-14 sm:h-16 sm:w-16",
+      iconSizeClass: "h-6 w-6 sm:h-7 sm:w-7",
+      floatVariant: "a",
+      delaySeconds: 0,
+      depth: 18,
+      opacityClass: "opacity-55 sm:opacity-75",
+    },
+    {
+      id: "intro-yt",
+      platform: "youtube",
+      positionClass: "bottom-[7%] right-[2.5%] hidden md:flex",
+      sizeClass: "h-13 w-13 sm:h-15 sm:w-15",
+      iconSizeClass: "h-6 w-6 sm:h-7 sm:w-7",
+      floatVariant: "b",
+      delaySeconds: 1.1,
+      depth: 14,
+      opacityClass: "opacity-65",
+    },
+    {
+      id: "intro-li",
+      platform: "linkedin",
+      positionClass: "bottom-[8%] left-[2%] sm:left-[3%] flex",
+      sizeClass: "h-13 w-13 sm:h-14 sm:w-14",
+      iconSizeClass: "h-5.5 w-5.5 sm:h-6 sm:w-6",
+      floatVariant: "c",
+      delaySeconds: 0.6,
+      depth: 12,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+    {
+      id: "intro-x",
+      platform: "x",
+      positionClass: "top-[10%] left-[44%] hidden lg:flex",
+      sizeClass: "h-11 w-11",
+      iconSizeClass: "h-4.5 w-4.5",
+      floatVariant: "b",
+      delaySeconds: 1.9,
+      depth: 9,
+      opacityClass: "opacity-65",
+    },
+  ],
+  approach: [
+    {
+      id: "approach-ig",
+      platform: "instagram",
+      positionClass: "top-[6%] right-[5%] sm:right-[9%] flex",
+      sizeClass: "h-14 w-14 sm:h-16 sm:w-16",
+      iconSizeClass: "h-6 w-6 sm:h-7 sm:w-7",
+      floatVariant: "a",
+      delaySeconds: 0.2,
+      depth: 18,
+      opacityClass: "opacity-60 sm:opacity-80",
+    },
+    {
+      id: "approach-yt",
+      platform: "youtube",
+      positionClass: "top-[13%] right-[18%] hidden sm:flex",
+      sizeClass: "h-12 w-12",
+      iconSizeClass: "h-5 w-5",
+      floatVariant: "c",
+      delaySeconds: 1.4,
+      depth: 11,
+      opacityClass: "opacity-65",
+    },
+    {
+      id: "approach-li",
+      platform: "linkedin",
+      positionClass: "top-[46%] left-[1.5%] hidden xl:flex",
+      sizeClass: "h-13 w-13",
+      iconSizeClass: "h-5.5 w-5.5",
+      floatVariant: "b",
+      delaySeconds: 0.8,
+      depth: 14,
+      opacityClass: "opacity-65",
+    },
+    {
+      id: "approach-fb",
+      platform: "facebook",
+      positionClass: "bottom-[7%] left-[2%] sm:left-[4%] flex",
+      sizeClass: "h-12 w-12 sm:h-14 sm:w-14",
+      iconSizeClass: "h-5 w-5 sm:h-6 sm:w-6",
+      floatVariant: "c",
+      delaySeconds: 1.8,
+      depth: 12,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+    {
+      id: "approach-tt",
+      platform: "tiktok",
+      positionClass: "bottom-[9%] right-[2%] sm:right-[4%] flex",
+      sizeClass: "h-13 w-13 sm:h-15 sm:w-15",
+      iconSizeClass: "h-5.5 w-5.5 sm:h-6 sm:w-6",
+      floatVariant: "a",
+      delaySeconds: 2.3,
+      depth: 16,
+      opacityClass: "opacity-50 sm:opacity-70",
+    },
+  ],
+  why: [
+    {
+      id: "why-li",
+      platform: "linkedin",
+      positionClass: "top-[8%] left-[3%] sm:left-[4%] flex",
+      sizeClass: "h-13 w-13 sm:h-15 sm:w-15",
+      iconSizeClass: "h-5.5 w-5.5 sm:h-6 sm:w-6",
+      floatVariant: "a",
+      delaySeconds: 0.3,
+      depth: 16,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+    {
+      id: "why-ig",
+      platform: "instagram",
+      positionClass: "bottom-[7%] left-[44%] hidden lg:flex",
+      sizeClass: "h-15 w-15",
+      iconSizeClass: "h-6.5 w-6.5",
+      floatVariant: "b",
+      delaySeconds: 1.2,
+      depth: 18,
+      opacityClass: "opacity-70",
+    },
+    {
+      id: "why-x",
+      platform: "x",
+      positionClass: "top-[12%] left-[44%] hidden lg:flex",
+      sizeClass: "h-12 w-12",
+      iconSizeClass: "h-5 w-5",
+      floatVariant: "c",
+      delaySeconds: 0.9,
+      depth: 11,
+      opacityClass: "opacity-65",
+    },
+    {
+      id: "why-yt",
+      platform: "youtube",
+      positionClass: "top-[9%] right-[2.5%] hidden md:flex",
+      sizeClass: "h-14 w-14",
+      iconSizeClass: "h-6 w-6",
+      floatVariant: "b",
+      delaySeconds: 1.7,
+      depth: 15,
+      opacityClass: "opacity-65",
+    },
+    {
+      id: "why-wa",
+      platform: "whatsapp",
+      positionClass: "bottom-[10%] right-[3%] hidden lg:flex",
+      sizeClass: "h-13 w-13",
+      iconSizeClass: "h-5.5 w-5.5",
+      floatVariant: "a",
+      delaySeconds: 2.2,
+      depth: 13,
+      opacityClass: "opacity-60",
+    },
+  ],
+  testimonials: [
+    {
+      id: "testi-ig",
+      platform: "instagram",
+      positionClass: "top-[8%] right-[4%] sm:right-[16%] flex",
+      sizeClass: "h-14 w-14 sm:h-15 sm:w-15",
+      iconSizeClass: "h-6 w-6 sm:h-6.5 sm:w-6.5",
+      floatVariant: "a",
+      delaySeconds: 0.1,
+      depth: 17,
+      opacityClass: "opacity-45 sm:opacity-70",
+    },
+    {
+      id: "testi-yt",
+      platform: "youtube",
+      positionClass: "top-[32%] left-[1.5%] hidden xl:flex",
+      sizeClass: "h-14 w-14",
+      iconSizeClass: "h-6 w-6",
+      floatVariant: "b",
+      delaySeconds: 1.3,
+      depth: 15,
+      opacityClass: "opacity-70",
+    },
+    {
+      id: "testi-li",
+      platform: "linkedin",
+      positionClass: "bottom-[8%] left-[3%] sm:left-[6%] flex",
+      sizeClass: "h-12 w-12 sm:h-14 sm:w-14",
+      iconSizeClass: "h-5 w-5 sm:h-6 sm:w-6",
+      floatVariant: "c",
+      delaySeconds: 0.7,
+      depth: 13,
+      opacityClass: "opacity-40 sm:opacity-65",
+    },
+    {
+      id: "testi-fb",
+      platform: "facebook",
+      positionClass: "bottom-[8%] right-[3%] sm:right-[8%] flex",
+      sizeClass: "h-13 w-13 sm:h-14 sm:w-14",
+      iconSizeClass: "h-5.5 w-5.5 sm:h-6 sm:w-6",
+      floatVariant: "b",
+      delaySeconds: 2.0,
+      depth: 14,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+  ],
+  cta: [
+    {
+      id: "cta-ig",
+      platform: "instagram",
+      positionClass: "top-[11%] right-[6%] hidden sm:flex",
+      sizeClass: "h-14 w-14",
+      iconSizeClass: "h-6 w-6",
+      floatVariant: "a",
+      delaySeconds: 0.2,
+      depth: 16,
+      opacityClass: "opacity-60",
+    },
+    {
+      id: "cta-li",
+      platform: "linkedin",
+      positionClass: "bottom-[11%] right-[22%] hidden lg:flex",
+      sizeClass: "h-12 w-12",
+      iconSizeClass: "h-5 w-5",
+      floatVariant: "b",
+      delaySeconds: 1.1,
+      depth: 12,
+      opacityClass: "opacity-55",
+    },
+    {
+      id: "cta-wa",
+      platform: "whatsapp",
+      positionClass: "top-[16%] right-[19%] hidden md:flex",
+      sizeClass: "h-11 w-11",
+      iconSizeClass: "h-5 w-5",
+      floatVariant: "c",
+      delaySeconds: 1.7,
+      depth: 10,
+      opacityClass: "opacity-50",
+    },
+  ],
+};
 
-interface Projected {
-  x: number;
-  y: number;
-  scale: number;
-  z: number;
-}
-
-function rotate3D(p: Vec3, yaw: number, pitch: number, roll = 0): Vec3 {
-  // Yaw (Y axis)
-  const cy = Math.cos(yaw);
-  const sy = Math.sin(yaw);
-  const x1 = p.x * cy - p.z * sy;
-  const z1 = p.x * sy + p.z * cy;
-
-  // Pitch (X axis)
-  const cp = Math.cos(pitch);
-  const sp = Math.sin(pitch);
-  const y2 = p.y * cp - z1 * sp;
-  const z2 = p.y * sp + z1 * cp;
-
-  if (roll === 0) return { x: x1, y: y2, z: z2 };
-
-  // Roll (Z axis)
-  const cr = Math.cos(roll);
-  const sr = Math.sin(roll);
-  return {
-    x: x1 * cr - y2 * sr,
-    y: x1 * sr + y2 * cr,
-    z: z2,
-  };
-}
-
-function project3D(
-  p: Vec3,
-  originX: number,
-  originY: number,
-  fov: number,
-  camZ = 620
-): Projected {
-  const depth = Math.max(120, camZ + p.z);
-  const scale = fov / depth;
-  return {
-    x: originX + p.x * scale,
-    y: originY - p.y * scale,
-    scale,
-    z: p.z,
-  };
-}
-
-// Precompute icosahedron geometry for the "intro" 3D brand core
-const PHI = (1 + Math.sqrt(5)) / 2;
-const ICO_VERTS: Vec3[] = [
-  { x: -1, y: PHI, z: 0 },
-  { x: 1, y: PHI, z: 0 },
-  { x: -1, y: -PHI, z: 0 },
-  { x: 1, y: -PHI, z: 0 },
-  { x: 0, y: -1, z: PHI },
-  { x: 0, y: 1, z: PHI },
-  { x: 0, y: -1, z: -PHI },
-  { x: 0, y: 1, z: -PHI },
-  { x: PHI, y: 0, z: -1 },
-  { x: PHI, y: 0, z: 1 },
-  { x: -PHI, y: 0, z: -1 },
-  { x: -PHI, y: 0, z: 1 },
-].map((v) => {
-  const len = Math.hypot(v.x, v.y, v.z);
-  return { x: (v.x / len) * 112, y: (v.y / len) * 112, z: (v.z / len) * 112 };
-});
-
-const ICO_EDGES: [number, number][] = [];
-for (let i = 0; i < ICO_VERTS.length; i++) {
-  for (let j = i + 1; j < ICO_VERTS.length; j++) {
-    const d = Math.hypot(
-      ICO_VERTS[i].x - ICO_VERTS[j].x,
-      ICO_VERTS[i].y - ICO_VERTS[j].y,
-      ICO_VERTS[i].z - ICO_VERTS[j].z
-    );
-    if (d < 130) ICO_EDGES.push([i, j]);
+function SocialIconGlyph({
+  platform,
+  className,
+}: {
+  platform: SocialPlatform;
+  className: string;
+}) {
+  switch (platform) {
+    case "instagram":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.85}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+        >
+          <rect x="3" y="3" width="18" height="18" rx="5.2" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "youtube":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className}>
+          <rect
+            x="2.2"
+            y="4.8"
+            width="19.6"
+            height="14.4"
+            rx="4.2"
+            stroke="currentColor"
+            strokeWidth={1.85}
+          />
+          <path d="M10.2 9.1L15.6 12L10.2 14.9V9.1Z" fill="currentColor" />
+        </svg>
+      );
+    case "linkedin":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+          <circle cx="6.5" cy="6.5" r="1.75" />
+          <rect x="5" y="10" width="3" height="9" rx="0.8" />
+          <path d="M11 10h2.85v1.32h.04c.48-.82 1.48-1.56 3.01-1.56 2.86 0 3.6 1.77 3.6 4.24V19h-3v-4.25c0-1.15-.3-2.12-1.58-2.12-1.12 0-1.92.75-1.92 2.12V19h-3v-9Z" />
+        </svg>
+      );
+    case "x":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+          <path d="M18.244 3H21.3l-6.674 7.628L22.5 21h-6.172l-4.833-6.32L5.963 21H2.905l7.14-8.16L2.5 3h6.328l4.369 5.776L18.244 3Zm-1.073 16.17h1.693L7.908 4.73H6.09l11.08 14.44Z" />
+        </svg>
+      );
+    case "facebook":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+          <path d="M13.85 21v-8.1h2.72l.41-3.16h-3.13V7.72c0-.91.25-1.54 1.56-1.54h1.67V3.36c-.29-.04-1.28-.12-2.43-.12-2.41 0-4.05 1.47-4.05 4.17v2.33H7.88v3.16h2.72V21h3.25Z" />
+        </svg>
+      );
+    case "whatsapp":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+        >
+          <path d="M20.5 11.7a8.5 8.5 0 0 1-12.53 7.48L3.5 20.5l1.36-4.32A8.5 8.5 0 1 1 20.5 11.7Z" />
+          <path d="M9.4 8.9c.22-.46.46-.47.68-.48h.58c.18 0 .44.07.66.52l.76 1.82c.13.3.08.53-.08.73l-.52.62c-.12.14-.14.32-.04.48a7.4 7.4 0 0 0 2.57 2.45c.18.1.35.06.48-.08l.63-.72c.19-.21.42-.24.7-.11l1.77.84c.38.18.48.4.46.66-.04.68-.55 1.4-1.25 1.66-.65.24-1.52.27-3.05-.37a10.45 10.45 0 0 1-4.82-4.63c-.74-1.45-.75-2.5-.33-3.39Z" />
+        </svg>
+      );
+    case "tiktok":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+          <path d="M16.65 4.2A4.86 4.86 0 0 0 19.6 6v2.75a7.55 7.55 0 0 1-2.95-.72v5.79a5.45 5.45 0 1 1-4.7-5.4v2.82a2.68 2.68 0 1 0 1.92 2.57V3h2.78v1.2Z" />
+        </svg>
+      );
   }
 }
 
-const CUBE_VERTS: Vec3[] = [
-  { x: -1, y: -1, z: -1 },
-  { x: 1, y: -1, z: -1 },
-  { x: 1, y: 1, z: -1 },
-  { x: -1, y: 1, z: -1 },
-  { x: -1, y: -1, z: 1 },
-  { x: 1, y: -1, z: 1 },
-  { x: 1, y: 1, z: 1 },
-  { x: -1, y: 1, z: 1 },
-];
-
-const CUBE_EDGES: [number, number][] = [
-  [0, 1], [1, 2], [2, 3], [3, 0],
-  [4, 5], [5, 6], [6, 7], [7, 4],
-  [0, 4], [1, 5], [2, 6], [3, 7],
-];
-
-export function Section3DScene({ variant, className = "" }: Section3DSceneProps) {
+function MarqueeWaveCanvas({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -162,309 +411,12 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
 
     const startTime = performance.now();
 
-    const getGold = (alpha: number, bright = false) => {
+    const getGold = (alpha: number) => {
       const isLight = document.documentElement.dataset.theme === "light";
       if (isLight) {
-        const a = Math.min(0.85, alpha * 1.45);
-        return bright
-          ? `rgba(156, 108, 12, ${a})`
-          : `rgba(168, 122, 20, ${a})`;
+        return `rgba(168, 122, 20, ${Math.min(0.85, alpha * 1.45)})`;
       }
-      return bright
-        ? `rgba(246, 224, 148, ${alpha})`
-        : `rgba(212, 175, 55, ${alpha})`;
-    };
-
-    const drawIntro = (t: number) => {
-      const ox = width >= 1024 ? width * 0.84 : width * 0.78;
-      const oy = height * 0.52;
-      const fov = Math.min(width, height) * 1.15;
-
-      // Subtle warm golden aura
-      const aura = ctx.createRadialGradient(ox, oy, 10, ox, oy, 220);
-      aura.addColorStop(0, getGold(0.14));
-      aura.addColorStop(0.55, getGold(0.03));
-      aura.addColorStop(1, "rgba(212, 175, 55, 0)");
-      ctx.fillStyle = aura;
-      ctx.fillRect(0, 0, width, height);
-
-      const yaw = t * 0.28 + smoothPX * 0.5;
-      const pitch = 0.35 + Math.sin(t * 0.25) * 0.15 + smoothPY * 0.35;
-
-      // Two tilted 3D gyroscopic orbital rings
-      const drawRing = (r: number, ry: number, rp: number, opacity: number) => {
-        ctx.beginPath();
-        const segs = 64;
-        for (let i = 0; i <= segs; i++) {
-          const a = (i / segs) * Math.PI * 2;
-          const v = rotate3D({ x: Math.cos(a) * r, y: 0, z: Math.sin(a) * r }, ry, rp);
-          const pt = project3D(v, ox, oy, fov);
-          if (i === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
-        }
-        ctx.strokeStyle = getGold(opacity);
-        ctx.lineWidth = 1.1;
-        ctx.stroke();
-      };
-
-      drawRing(168, yaw * 0.7, pitch + 0.65, 0.28);
-      drawRing(142, -yaw * 0.5, pitch - 0.55, 0.18);
-
-      // Rotating 3D Brand Diamond Icosahedron
-      const projected = ICO_VERTS.map((v) =>
-        project3D(rotate3D(v, yaw, pitch), ox, oy, fov)
-      );
-
-      for (const [i, j] of ICO_EDGES) {
-        const a = projected[i];
-        const b = projected[j];
-        const avgZ = (a.z + b.z) * 0.5;
-        const depthAlpha = Math.max(0.1, Math.min(0.52, 0.36 - avgZ / 420));
-        ctx.strokeStyle = getGold(depthAlpha);
-        ctx.lineWidth = avgZ < 0 ? 1.25 : 0.75;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
-      }
-
-      // Luminous gold vertices
-      for (const pt of projected) {
-        const alpha = Math.max(0.18, Math.min(0.85, 0.55 - pt.z / 300));
-        ctx.fillStyle = getGold(alpha, true);
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, Math.max(1.4, 2.3 * pt.scale), 0, Math.PI * 2);
-        ctx.fill();
-      }
-    };
-
-    const drawMarquee = (t: number) => {
-      const ox = width * 0.5;
-      const oy = height * 0.55;
-      const fov = Math.max(width * 0.58, 520);
-      const rows = 5;
-      const cols = 22;
-
-      for (let r = 0; r < rows; r++) {
-        const z = -110 + r * 58;
-        ctx.beginPath();
-        for (let c = 0; c <= cols; c++) {
-          const nx = c / cols - 0.5;
-          const x = nx * 980;
-          const y =
-            Math.sin(nx * 7 + t * 0.9 + r * 0.65) * 26 +
-            Math.cos(nx * 4 - t * 0.5) * 14 -
-            10;
-          const v = rotate3D({ x, y, z }, smoothPX * 0.14, 0.32 + smoothPY * 0.12);
-          const pt = project3D(v, ox, oy, fov, 660);
-          if (c === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
-        }
-        const alpha = 0.08 + (rows - r) * 0.032;
-        ctx.strokeStyle = getGold(alpha);
-        ctx.lineWidth = r === 0 ? 1.35 : 0.9;
-        ctx.stroke();
-      }
-    };
-
-    const drawApproach = (t: number) => {
-      const ox = width * 0.52;
-      const oy = height * 0.52;
-      const fov = Math.min(width, height) * 0.92;
-      const yaw = -0.22 + Math.sin(t * 0.22) * 0.1 + smoothPX * 0.32;
-      const pitch = 0.26 + smoothPY * 0.2;
-
-      const nodes: Vec3[] = [
-        { x: -340, y: -95, z: 60 },
-        { x: -115, y: -25, z: -20 },
-        { x: 115, y: 40, z: -40 },
-        { x: 340, y: 108, z: 25 },
-      ];
-
-      const projectedCenters = nodes.map((n, idx) => {
-        const floatY = Math.sin(t * 0.9 + idx * 1.1) * 12;
-        return project3D(
-          rotate3D({ x: n.x, y: n.y + floatY, z: n.z }, yaw, pitch),
-          ox,
-          oy,
-          fov,
-          720
-        );
-      });
-
-      ctx.beginPath();
-      projectedCenters.forEach((pt, idx) => {
-        if (idx === 0) ctx.moveTo(pt.x, pt.y);
-        else ctx.lineTo(pt.x, pt.y);
-      });
-      ctx.strokeStyle = getGold(0.24);
-      ctx.setLineDash([5, 7]);
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      nodes.forEach((center, idx) => {
-        const floatY = Math.sin(t * 0.9 + idx * 1.1) * 12;
-        const size = 34 + idx * 7;
-        const localYaw = t * (0.35 + idx * 0.08) + idx;
-        const localPitch = t * 0.22 + idx * 0.5;
-
-        const verts = CUBE_VERTS.map((cv) => {
-          const spun = rotate3D(
-            { x: cv.x * size, y: cv.y * size, z: cv.z * size },
-            localYaw,
-            localPitch
-          );
-          const world: Vec3 = {
-            x: center.x + spun.x,
-            y: center.y + floatY + spun.y,
-            z: center.z + spun.z,
-          };
-          return project3D(rotate3D(world, yaw, pitch), ox, oy, fov, 720);
-        });
-
-        for (const [a, b] of CUBE_EDGES) {
-          ctx.strokeStyle = idx === 3 ? getGold(0.36, true) : getGold(0.24);
-          ctx.lineWidth = 1.05;
-          ctx.beginPath();
-          ctx.moveTo(verts[a].x, verts[a].y);
-          ctx.lineTo(verts[b].x, verts[b].y);
-          ctx.stroke();
-        }
-
-        const cPt = projectedCenters[idx];
-        const glow = ctx.createRadialGradient(cPt.x, cPt.y, 1, cPt.x, cPt.y, 26);
-        glow.addColorStop(0, getGold(0.5, true));
-        glow.addColorStop(1, "rgba(212, 175, 55, 0)");
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(cPt.x, cPt.y, 26, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    };
-
-    const drawWhy = (t: number) => {
-      const ox = width >= 1024 ? width * 0.16 : width * 0.5;
-      const oy = height * 0.52;
-      const fov = Math.min(width, height) * 1.05;
-      const yaw = t * 0.24 + smoothPX * 0.45;
-      const pitch = 0.52 + Math.cos(t * 0.2) * 0.14 + smoothPY * 0.3;
-
-      const R = 135;
-      const r = 46;
-      const uSteps = 22;
-      const vSteps = 12;
-
-      for (let i = 0; i < uSteps; i++) {
-        const u = (i / uSteps) * Math.PI * 2;
-        ctx.beginPath();
-        for (let j = 0; j <= vSteps; j++) {
-          const v = (j / vSteps) * Math.PI * 2;
-          const x = (R + r * Math.cos(v)) * Math.cos(u);
-          const y = r * Math.sin(v);
-          const z = (R + r * Math.cos(v)) * Math.sin(u);
-          const pt = project3D(rotate3D({ x, y, z }, yaw, pitch, 0.35), ox, oy, fov);
-          if (j === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
-        }
-        ctx.strokeStyle = getGold(0.16);
-        ctx.lineWidth = 0.9;
-        ctx.stroke();
-      }
-
-      for (let j = 0; j < vSteps; j += 2) {
-        const v = (j / vSteps) * Math.PI * 2;
-        ctx.beginPath();
-        for (let i = 0; i <= uSteps; i++) {
-          const u = (i / uSteps) * Math.PI * 2;
-          const x = (R + r * Math.cos(v)) * Math.cos(u);
-          const y = r * Math.sin(v);
-          const z = (R + r * Math.cos(v)) * Math.sin(u);
-          const pt = project3D(rotate3D({ x, y, z }, yaw, pitch, 0.35), ox, oy, fov);
-          if (i === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
-        }
-        ctx.strokeStyle = getGold(0.2, true);
-        ctx.lineWidth = 0.9;
-        ctx.stroke();
-      }
-    };
-
-    const drawCta = (t: number) => {
-      const ox = width >= 1024 ? width * 0.78 : width * 0.55;
-      const oy = height * 0.52;
-      const fov = Math.min(width, height) * 1.15;
-      const yaw = t * 0.35 + smoothPX * 0.5;
-      const pitch = 0.22 + smoothPY * 0.25;
-
-      const count = 26;
-      const strandA: Projected[] = [];
-      const strandB: Projected[] = [];
-
-      for (let i = 0; i < count; i++) {
-        const p = i / (count - 1);
-        const angle = p * Math.PI * 3.4 + t * 0.65;
-        const radius = 58 + p * 68;
-        const y = (p - 0.5) * 320;
-
-        const ptA = project3D(
-          rotate3D({ x: Math.cos(angle) * radius, y, z: Math.sin(angle) * radius }, yaw, pitch, -0.35),
-          ox,
-          oy,
-          fov
-        );
-        const ptB = project3D(
-          rotate3D(
-            {
-              x: Math.cos(angle + Math.PI) * radius,
-              y,
-              z: Math.sin(angle + Math.PI) * radius,
-            },
-            yaw,
-            pitch,
-            -0.35
-          ),
-          ox,
-          oy,
-          fov
-        );
-
-        strandA.push(ptA);
-        strandB.push(ptB);
-      }
-
-      const strokeStrand = (pts: Projected[], color: string) => {
-        ctx.beginPath();
-        pts.forEach((pt, idx) => {
-          if (idx === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
-        });
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-      };
-
-      strokeStrand(strandA, getGold(0.42));
-      strokeStrand(strandB, getGold(0.28, true));
-
-      for (let i = 0; i < count; i++) {
-        if (i % 2 === 0) {
-          ctx.strokeStyle = getGold(0.16);
-          ctx.lineWidth = 0.85;
-          ctx.beginPath();
-          ctx.moveTo(strandA[i].x, strandA[i].y);
-          ctx.lineTo(strandB[i].x, strandB[i].y);
-          ctx.stroke();
-        }
-
-        for (const pt of [strandA[i], strandB[i]]) {
-          const r = Math.max(1.5, 2.6 * pt.scale);
-          ctx.fillStyle = getGold(0.72, true);
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+      return `rgba(212, 175, 55, ${alpha})`;
     };
 
     const render = (now: number) => {
@@ -479,22 +431,43 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
 
       ctx.clearRect(0, 0, width, height);
 
-      switch (variant) {
-        case "intro":
-          drawIntro(t);
-          break;
-        case "marquee":
-          drawMarquee(t);
-          break;
-        case "approach":
-          drawApproach(t);
-          break;
-        case "why":
-          drawWhy(t);
-          break;
-        case "cta":
-          drawCta(t);
-          break;
+      const ox = width * 0.5;
+      const oy = height * 0.55;
+      const fov = Math.max(width * 0.58, 520);
+      const rows = 5;
+      const cols = 22;
+      const yaw = smoothPX * 0.14;
+      const pitch = 0.32 + smoothPY * 0.12;
+      const cy = Math.cos(yaw);
+      const sy = Math.sin(yaw);
+      const cp = Math.cos(pitch);
+      const sp = Math.sin(pitch);
+
+      for (let r = 0; r < rows; r++) {
+        const z0 = -110 + r * 58;
+        ctx.beginPath();
+        for (let c = 0; c <= cols; c++) {
+          const nx = c / cols - 0.5;
+          const x0 = nx * 980;
+          const y0 =
+            Math.sin(nx * 7 + t * 0.9 + r * 0.65) * 26 +
+            Math.cos(nx * 4 - t * 0.5) * 14 -
+            10;
+
+          const x1 = x0 * cy - z0 * sy;
+          const z1 = x0 * sy + z0 * cy;
+          const y2 = y0 * cp - z1 * sp;
+          const z2 = y0 * sp + z1 * cp;
+          const scale = fov / Math.max(120, 660 + z2);
+          const px = ox + x1 * scale;
+          const py = oy - y2 * scale;
+
+          if (c === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = getGold(0.08 + (rows - r) * 0.032);
+        ctx.lineWidth = r === 0 ? 1.35 : 0.9;
+        ctx.stroke();
       }
 
       if (!prefersReducedMotion) {
@@ -504,8 +477,7 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const entry = entries[0];
-        isVisible = Boolean(entry?.isIntersecting);
+        isVisible = Boolean(entries[0]?.isIntersecting);
         if (isVisible && animId === 0) {
           animId = window.requestAnimationFrame(render);
         }
@@ -533,7 +505,7 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [variant]);
+  }, []);
 
   return (
     <canvas
@@ -541,5 +513,105 @@ export function Section3DScene({ variant, className = "" }: Section3DSceneProps)
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 z-0 h-full w-full ${className}`}
     />
+  );
+}
+
+export function Section3DScene({ variant, className = "" }: Section3DSceneProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const { theme } = useTheme();
+  const isLight = theme === "light";
+
+  useEffect(() => {
+    if (variant === "marquee") return;
+    const el = containerRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const onPointerMove = (e: PointerEvent) => {
+      const px = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+      const py = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+      el.style.setProperty("--bn-px", px.toFixed(4));
+      el.style.setProperty("--bn-py", py.toFixed(4));
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onPointerMove);
+  }, [variant]);
+
+  if (variant === "marquee") {
+    return <MarqueeWaveCanvas className={className} />;
+  }
+
+  const badges = SECTION_SOCIAL_BADGES[variant];
+
+  return (
+    <div
+      ref={containerRef}
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 z-0 overflow-hidden ${className}`}
+      style={
+        {
+          "--bn-px": "0",
+          "--bn-py": "0",
+        } as React.CSSProperties
+      }
+    >
+      {badges.map((badge) => {
+        const floatClass =
+          badge.floatVariant === "a"
+            ? "bn-social-float-a"
+            : badge.floatVariant === "b"
+              ? "bn-social-float-b"
+              : "bn-social-float-c";
+
+        return (
+          <div
+            key={badge.id}
+            className={`absolute ${badge.positionClass} ${badge.opacityClass} items-center justify-center`}
+            style={{
+              perspective: "700px",
+              transform: `translate3d(calc(var(--bn-px, 0) * ${badge.depth}px), calc(var(--bn-py, 0) * ${badge.depth}px), 0)`,
+              transition: "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+          >
+            {/* Soft Gold Ambient Halo behind the 3D Social Tile */}
+            <div
+              className="pointer-events-none absolute -inset-4 rounded-full blur-xl"
+              style={{
+                background: isLight
+                  ? "radial-gradient(circle, rgba(184, 137, 24, 0.16) 0%, transparent 70%)"
+                  : "radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%)",
+              }}
+            />
+
+            {/* Extruded 3D Social Media Icon Tile */}
+            <div
+              className={`${floatClass} ${badge.sizeClass} relative flex items-center justify-center rounded-[18px] border backdrop-blur-xs ${
+                isLight
+                  ? "border-[#B88918]/35 bg-gradient-to-br from-[#FFFFFF] via-[#FAF7EF] to-[#EFE6D2] text-[#A4760F]"
+                  : "border-[#D4AF37]/35 bg-gradient-to-br from-[#1D1B16] via-[#151411] to-[#0D0C0A] text-[#E5C158]"
+              }`}
+              style={{
+                animationDelay: `${badge.delaySeconds}s`,
+                boxShadow: isLight
+                  ? "inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 5px 0 rgba(184, 137, 24, 0.2), 0 16px 32px rgba(20, 19, 16, 0.08)"
+                  : "inset 0 1px 1px rgba(255, 240, 185, 0.16), 0 5px 0 rgba(212, 175, 55, 0.22), 0 18px 34px rgba(0, 0, 0, 0.55)",
+              }}
+            >
+              {/* Top-left specular highlight rim */}
+              <span
+                className={`pointer-events-none absolute inset-[2px] rounded-[15px] border ${
+                  isLight ? "border-white/75" : "border-[#F4DC8B]/10"
+                }`}
+              />
+              <SocialIconGlyph
+                platform={badge.platform}
+                className={`relative z-10 ${badge.iconSizeClass} drop-shadow-xs`}
+              />
+            </div>
+          </div>
+        );
+      })}
+    </div>
   );
 }
