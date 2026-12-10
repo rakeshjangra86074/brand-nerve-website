@@ -9,7 +9,14 @@ export type Section3DVariant =
   | "approach"
   | "why"
   | "testimonials"
-  | "cta";
+  | "cta"
+  | "pageHero"
+  | "services"
+  | "work"
+  | "shorts"
+  | "aiVideos"
+  | "youtube"
+  | "contact";
 
 type SocialPlatform =
   | "instagram"
@@ -35,6 +42,7 @@ interface FloatingSocialBadge {
 interface Section3DSceneProps {
   variant: Section3DVariant;
   className?: string;
+  forceDark?: boolean;
 }
 
 const SECTION_SOCIAL_BADGES: Record<
@@ -282,6 +290,306 @@ const SECTION_SOCIAL_BADGES: Record<
       opacityClass: "opacity-50",
     },
   ],
+  pageHero: [
+    {
+      id: "ph-ig",
+      platform: "instagram",
+      positionClass: "top-[28%] left-[3%] sm:left-[6%] flex",
+      sizeClass: "h-12 w-12 sm:h-14 sm:w-14",
+      iconSizeClass: "h-5 w-5 sm:h-6 sm:w-6",
+      floatVariant: "a",
+      delaySeconds: 0.1,
+      depth: 15,
+      opacityClass: "opacity-45 sm:opacity-70",
+    },
+    {
+      id: "ph-yt",
+      platform: "youtube",
+      positionClass: "bottom-[16%] left-[7%] hidden md:flex",
+      sizeClass: "h-12 w-12",
+      iconSizeClass: "h-5 w-5",
+      floatVariant: "b",
+      delaySeconds: 1.1,
+      depth: 12,
+      opacityClass: "opacity-60",
+    },
+    {
+      id: "ph-li",
+      platform: "linkedin",
+      positionClass: "top-[26%] right-[3%] sm:right-[6%] flex",
+      sizeClass: "h-12 w-12 sm:h-14 sm:w-14",
+      iconSizeClass: "h-5 w-5 sm:h-6 sm:w-6",
+      floatVariant: "c",
+      delaySeconds: 0.5,
+      depth: 16,
+      opacityClass: "opacity-45 sm:opacity-70",
+    },
+    {
+      id: "ph-x",
+      platform: "x",
+      positionClass: "bottom-[18%] right-[8%] hidden md:flex",
+      sizeClass: "h-11 w-11",
+      iconSizeClass: "h-4.5 w-4.5",
+      floatVariant: "b",
+      delaySeconds: 1.6,
+      depth: 11,
+      opacityClass: "opacity-55",
+    },
+  ],
+  services: [
+    {
+      id: "srv-ig",
+      platform: "instagram",
+      positionClass: "top-[5%] right-[3%] sm:right-[6%] flex",
+      sizeClass: "h-14 w-14 sm:h-15 sm:w-15",
+      iconSizeClass: "h-6 w-6 sm:h-6.5 sm:w-6.5",
+      floatVariant: "a",
+      delaySeconds: 0.2,
+      depth: 16,
+      opacityClass: "opacity-50 sm:opacity-70",
+    },
+    {
+      id: "srv-yt",
+      platform: "youtube",
+      positionClass: "top-[42%] left-[1.5%] hidden xl:flex",
+      sizeClass: "h-13 w-13",
+      iconSizeClass: "h-5.5 w-5.5",
+      floatVariant: "b",
+      delaySeconds: 1.2,
+      depth: 14,
+      opacityClass: "opacity-65",
+    },
+    {
+      id: "srv-li",
+      platform: "linkedin",
+      positionClass: "top-[52%] right-[1.5%] hidden xl:flex",
+      sizeClass: "h-13 w-13",
+      iconSizeClass: "h-5.5 w-5.5",
+      floatVariant: "c",
+      delaySeconds: 0.7,
+      depth: 13,
+      opacityClass: "opacity-65",
+    },
+    {
+      id: "srv-wa",
+      platform: "whatsapp",
+      positionClass: "bottom-[6%] left-[2.5%] sm:left-[4%] flex",
+      sizeClass: "h-12 w-12",
+      iconSizeClass: "h-5 w-5",
+      floatVariant: "a",
+      delaySeconds: 1.8,
+      depth: 11,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+    {
+      id: "srv-tt",
+      platform: "tiktok",
+      positionClass: "bottom-[7%] right-[3%] sm:right-[5%] flex",
+      sizeClass: "h-12 w-12 sm:h-14 sm:w-14",
+      iconSizeClass: "h-5 w-5 sm:h-6 sm:w-6",
+      floatVariant: "b",
+      delaySeconds: 2.1,
+      depth: 15,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+  ],
+  work: [
+    {
+      id: "wrk-ig",
+      platform: "instagram",
+      positionClass: "top-[6%] right-[3%] sm:right-[6%] flex",
+      sizeClass: "h-14 w-14 sm:h-15 sm:w-15",
+      iconSizeClass: "h-6 w-6",
+      floatVariant: "a",
+      delaySeconds: 0.2,
+      depth: 16,
+      opacityClass: "opacity-50 sm:opacity-70",
+    },
+    {
+      id: "wrk-li",
+      platform: "linkedin",
+      positionClass: "top-[44%] left-[1.5%] hidden xl:flex",
+      sizeClass: "h-13 w-13",
+      iconSizeClass: "h-5.5 w-5.5",
+      floatVariant: "b",
+      delaySeconds: 1.0,
+      depth: 14,
+      opacityClass: "opacity-65",
+    },
+    {
+      id: "wrk-yt",
+      platform: "youtube",
+      positionClass: "bottom-[7%] left-[2.5%] sm:left-[4%] flex",
+      sizeClass: "h-12 w-12 sm:h-14 sm:w-14",
+      iconSizeClass: "h-5 w-5 sm:h-6 sm:w-6",
+      floatVariant: "c",
+      delaySeconds: 1.6,
+      depth: 12,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+    {
+      id: "wrk-fb",
+      platform: "facebook",
+      positionClass: "bottom-[7%] right-[3%] sm:right-[5%] flex",
+      sizeClass: "h-12 w-12 sm:h-13 sm:w-13",
+      iconSizeClass: "h-5 w-5",
+      floatVariant: "a",
+      delaySeconds: 2.0,
+      depth: 14,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+  ],
+  shorts: [
+    {
+      id: "sh-yt",
+      platform: "youtube",
+      positionClass: "top-[8%] right-[3%] sm:right-[7%] flex",
+      sizeClass: "h-14 w-14 sm:h-15 sm:w-15",
+      iconSizeClass: "h-6 w-6",
+      floatVariant: "a",
+      delaySeconds: 0.1,
+      depth: 16,
+      opacityClass: "opacity-50 sm:opacity-70",
+    },
+    {
+      id: "sh-ig",
+      platform: "instagram",
+      positionClass: "bottom-[8%] left-[2%] sm:left-[4%] flex",
+      sizeClass: "h-12 w-12 sm:h-14 sm:w-14",
+      iconSizeClass: "h-5 w-5 sm:h-6 sm:w-6",
+      floatVariant: "b",
+      delaySeconds: 1.1,
+      depth: 14,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+    {
+      id: "sh-tt",
+      platform: "tiktok",
+      positionClass: "bottom-[9%] right-[3%] sm:right-[6%] flex",
+      sizeClass: "h-12 w-12 sm:h-13 sm:w-13",
+      iconSizeClass: "h-5 w-5",
+      floatVariant: "c",
+      delaySeconds: 1.8,
+      depth: 12,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+  ],
+  aiVideos: [
+    {
+      id: "aiv-ig",
+      platform: "instagram",
+      positionClass: "top-[8%] right-[3%] sm:right-[7%] flex",
+      sizeClass: "h-14 w-14 sm:h-15 sm:w-15",
+      iconSizeClass: "h-6 w-6",
+      floatVariant: "b",
+      delaySeconds: 0.3,
+      depth: 16,
+      opacityClass: "opacity-50 sm:opacity-70",
+    },
+    {
+      id: "aiv-yt",
+      platform: "youtube",
+      positionClass: "bottom-[8%] left-[2%] sm:left-[4%] flex",
+      sizeClass: "h-12 w-12 sm:h-14 sm:w-14",
+      iconSizeClass: "h-5 w-5 sm:h-6 sm:w-6",
+      floatVariant: "a",
+      delaySeconds: 1.3,
+      depth: 14,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+    {
+      id: "aiv-x",
+      platform: "x",
+      positionClass: "bottom-[9%] right-[3%] sm:right-[6%] flex",
+      sizeClass: "h-12 w-12",
+      iconSizeClass: "h-5 w-5",
+      floatVariant: "c",
+      delaySeconds: 2.0,
+      depth: 11,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+  ],
+  youtube: [
+    {
+      id: "ytv-yt",
+      platform: "youtube",
+      positionClass: "top-[8%] right-[3%] sm:right-[7%] flex",
+      sizeClass: "h-14 w-14 sm:h-15 sm:w-15",
+      iconSizeClass: "h-6 w-6",
+      floatVariant: "a",
+      delaySeconds: 0.2,
+      depth: 16,
+      opacityClass: "opacity-50 sm:opacity-70",
+    },
+    {
+      id: "ytv-li",
+      platform: "linkedin",
+      positionClass: "bottom-[8%] left-[2%] sm:left-[4%] flex",
+      sizeClass: "h-12 w-12 sm:h-14 sm:w-14",
+      iconSizeClass: "h-5 w-5 sm:h-6 sm:w-6",
+      floatVariant: "c",
+      delaySeconds: 1.0,
+      depth: 13,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+    {
+      id: "ytv-fb",
+      platform: "facebook",
+      positionClass: "bottom-[9%] right-[3%] sm:right-[6%] flex",
+      sizeClass: "h-12 w-12 sm:h-13 sm:w-13",
+      iconSizeClass: "h-5 w-5",
+      floatVariant: "b",
+      delaySeconds: 1.7,
+      depth: 12,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+  ],
+  contact: [
+    {
+      id: "cnt-wa",
+      platform: "whatsapp",
+      positionClass: "top-[8%] right-[3%] sm:right-[6%] flex",
+      sizeClass: "h-13 w-13 sm:h-15 sm:w-15",
+      iconSizeClass: "h-5.5 w-5.5 sm:h-6 sm:w-6",
+      floatVariant: "a",
+      delaySeconds: 0.2,
+      depth: 16,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+    {
+      id: "cnt-ig",
+      platform: "instagram",
+      positionClass: "bottom-[10%] left-[2.5%] sm:left-[5%] flex",
+      sizeClass: "h-13 w-13 sm:h-15 sm:w-15",
+      iconSizeClass: "h-5.5 w-5.5 sm:h-6 sm:w-6",
+      floatVariant: "b",
+      delaySeconds: 1.0,
+      depth: 15,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+    {
+      id: "cnt-li",
+      platform: "linkedin",
+      positionClass: "top-[42%] left-[44%] hidden lg:flex",
+      sizeClass: "h-12 w-12",
+      iconSizeClass: "h-5 w-5",
+      floatVariant: "c",
+      delaySeconds: 1.6,
+      depth: 12,
+      opacityClass: "opacity-65",
+    },
+    {
+      id: "cnt-x",
+      platform: "x",
+      positionClass: "bottom-[8%] right-[3%] hidden md:flex",
+      sizeClass: "h-12 w-12",
+      iconSizeClass: "h-5 w-5",
+      floatVariant: "a",
+      delaySeconds: 2.1,
+      depth: 11,
+      opacityClass: "opacity-60",
+    },
+  ],
 };
 
 function SocialIconGlyph({
@@ -516,10 +824,14 @@ function MarqueeWaveCanvas({ className = "" }: { className?: string }) {
   );
 }
 
-export function Section3DScene({ variant, className = "" }: Section3DSceneProps) {
+export function Section3DScene({
+  variant,
+  className = "",
+  forceDark = false,
+}: Section3DSceneProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const { theme } = useTheme();
-  const isLight = theme === "light";
+  const isLight = theme === "light" && !forceDark;
 
   useEffect(() => {
     if (variant === "marquee") return;

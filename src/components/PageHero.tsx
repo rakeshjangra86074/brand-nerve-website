@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { SectionDivider } from "./SectionDivider";
+import { Section3DScene } from "./Section3DScene";
 import { useTheme } from "./ThemeProvider";
 
 interface PageHeroProps {
@@ -60,6 +61,12 @@ export function PageHero({
           />
         </>
       )}
+
+      <Section3DScene
+        variant="pageHero"
+        forceDark={hasPhotoBanner || !isLight}
+        className="z-[1] opacity-80"
+      />
 
       <div className="relative z-10 mx-auto w-full max-w-5xl px-5 text-center sm:px-8">
         {eyebrow && (

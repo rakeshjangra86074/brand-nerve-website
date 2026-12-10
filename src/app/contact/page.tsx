@@ -3,6 +3,7 @@ import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
 import { SectionDivider } from "@/components/SectionDivider";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
+import { Section3DScene } from "@/components/Section3DScene";
 import { CONTACT_COPY } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -16,8 +17,9 @@ export default function ContactPage() {
     <>
       <PageHero title="Contact Us" breadcrumb="Contact" />
 
-      <section className="relative bg-[var(--bn-bg)] py-20 transition-colors duration-300 sm:py-28">
-        <div className="mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
+      <section className="relative overflow-hidden bg-[var(--bn-bg)] py-20 transition-colors duration-300 sm:py-28">
+        <Section3DScene variant="contact" className="opacity-75" />
+        <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <SectionEyebrow label="Contact" />

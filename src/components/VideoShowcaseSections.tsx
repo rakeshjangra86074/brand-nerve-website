@@ -19,6 +19,7 @@ import {
 import { getYouTubeThumbnailUrl } from "@/lib/youtube";
 import { SectionDivider } from "./SectionDivider";
 import { SectionEyebrow } from "./SectionEyebrow";
+import { Section3DScene } from "./Section3DScene";
 import { useTheme } from "./ThemeProvider";
 
 /** Round-robin interleaves items across channels so the same creator never appears back-to-back in "All" view. */
@@ -253,6 +254,7 @@ export function ShortsReelsSection() {
       id="shorts-reels"
       className="relative overflow-hidden bg-[var(--bn-surface)] py-20 transition-colors duration-300 sm:py-28"
     >
+      <Section3DScene variant="shorts" className="opacity-75" />
       <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
         <div className="mb-10 grid items-end gap-8 lg:mb-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -360,6 +362,7 @@ export function AiVideosSection() {
       id="ai-videos"
       className="relative overflow-hidden bg-[var(--bn-bg)] py-20 transition-colors duration-300 sm:py-28"
     >
+      <Section3DScene variant="aiVideos" className="opacity-75" />
       <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
         <div className="mb-10 grid items-end gap-8 lg:mb-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -500,6 +503,7 @@ export function YouTubeShowcaseSection() {
       id="youtube-videos"
       className="relative overflow-hidden bg-[var(--bn-surface)] py-20 transition-colors duration-300 sm:py-28"
     >
+      <Section3DScene variant="youtube" className="opacity-75" />
       <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
         <div className="mb-10 grid items-end gap-8 lg:mb-12 lg:grid-cols-12">
           <div className="lg:col-span-7">

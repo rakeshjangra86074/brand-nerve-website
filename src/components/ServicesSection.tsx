@@ -7,6 +7,7 @@ import {
 } from "@/lib/site-data";
 import { SectionDivider } from "./SectionDivider";
 import { SectionEyebrow } from "./SectionEyebrow";
+import { Section3DScene } from "./Section3DScene";
 
 interface ServicesSectionProps {
   showExploreButton?: boolean;
@@ -20,6 +21,7 @@ export function ServicesSection({
       id="services"
       className="relative overflow-hidden bg-[var(--bn-bg)] py-20 transition-colors duration-300 sm:py-28"
     >
+      <Section3DScene variant="services" className="opacity-75" />
       <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
         <div className="mb-12 grid items-end gap-8 lg:mb-14 lg:grid-cols-12">
           <div className="lg:col-span-7">

@@ -21,6 +21,7 @@ import {
 } from "@/lib/site-data";
 import { SectionDivider } from "./SectionDivider";
 import { SectionEyebrow } from "./SectionEyebrow";
+import { Section3DScene } from "./Section3DScene";
 import { useTheme } from "./ThemeProvider";
 
 export function WorkShowcaseSection() {
@@ -90,6 +91,7 @@ export function WorkShowcaseSection() {
       id="work-showcase"
       className="relative overflow-hidden bg-[var(--bn-bg)] py-20 transition-colors duration-300 sm:py-28"
     >
+      <Section3DScene variant="work" className="opacity-75" />
       <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Section Heading */}
         <div className="mb-10 grid items-end gap-8 lg:mb-12 lg:grid-cols-12">

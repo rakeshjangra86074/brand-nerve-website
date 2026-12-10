@@ -33,16 +33,16 @@ export function IntroSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5 lg:col-start-8">
             <div
               style={{ boxShadow: "var(--bn-card-shadow)" }}
-              className="group relative overflow-hidden rounded-3xl border border-[var(--bn-gold-border)] bg-[#11110F]"
+              className="group relative mx-auto w-full max-w-[440px] overflow-hidden rounded-3xl border border-[var(--bn-gold-border)] bg-[#11110F] lg:ml-auto lg:mr-0"
             >
-              <div className="aspect-[4/3] w-full overflow-hidden">
+              <div className="aspect-[4/5] w-full overflow-hidden">
                 <img
-                  src="/images/home/intro-agency.jpg"
-                  alt="Brand Nerve creative strategists aligning brand moodboards, paper swatches, and website wireframe sketches on a sunlit studio table"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  src="/images/home/intro-founder.jpg"
+                  alt="Brand Nerve founder portrait in a modern sunlit office"
+                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
               <div
