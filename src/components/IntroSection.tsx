@@ -38,10 +38,10 @@ export function IntroSection() {
               style={{ boxShadow: "var(--bn-card-shadow)" }}
               className="group relative mx-auto w-full max-w-[440px] overflow-hidden rounded-3xl border border-[var(--bn-gold-border)] bg-[#11110F] lg:ml-auto lg:mr-0"
             >
-              <div className="aspect-[4/5] w-full overflow-hidden">
+              <div className="aspect-[3/4] w-full overflow-hidden">
                 <img
-                  src="/images/home/intro-founder.jpg"
-                  alt="Brand Nerve founder portrait in a modern sunlit office"
+                  src="/images/home/founder-portrait.jpg"
+                  alt="Brand Nerve founder seated in a modern wood-paneled office"
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
