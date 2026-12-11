@@ -6,6 +6,7 @@ import {
   ShortsReelsSection,
   YouTubeShowcaseSection,
 } from "@/components/VideoShowcaseSections";
+import { WorkStudioFeatureSection } from "@/components/WorkStudioFeatureSection";
 import { ContactCtaSection } from "@/components/ContactCtaSection";
 import { WORK_PAGE_COPY } from "@/lib/site-data";
 
@@ -29,12 +30,14 @@ export default function WorkPage() {
       <ShortsReelsSection />
       <AiVideosSection />
       <YouTubeShowcaseSection />
+      <WorkStudioFeatureSection />
       <ContactCtaSection
         eyebrow={WORK_PAGE_COPY.ctaEyebrow}
         heading={WORK_PAGE_COPY.ctaHeading}
         body={WORK_PAGE_COPY.ctaBody}
         buttonLabel={WORK_PAGE_COPY.ctaButtonLabel}
         smallLine=""
+        surface="surface"
       />
     </>
   );

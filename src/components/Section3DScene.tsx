@@ -16,7 +16,8 @@ export type Section3DVariant =
   | "shorts"
   | "aiVideos"
   | "youtube"
-  | "contact";
+  | "contact"
+  | "about";
 
 type SocialPlatform =
   | "instagram"
@@ -588,6 +589,52 @@ const SECTION_SOCIAL_BADGES: Record<
       delaySeconds: 2.1,
       depth: 11,
       opacityClass: "opacity-60",
+    },
+  ],
+  about: [
+    {
+      id: "abt-ig",
+      platform: "instagram",
+      positionClass: "top-[8%] right-[3%] sm:right-[6%] flex",
+      sizeClass: "h-14 w-14 sm:h-15 sm:w-15",
+      iconSizeClass: "h-6 w-6",
+      floatVariant: "a",
+      delaySeconds: 0.2,
+      depth: 16,
+      opacityClass: "opacity-50 sm:opacity-70",
+    },
+    {
+      id: "abt-li",
+      platform: "linkedin",
+      positionClass: "top-[42%] left-[1.5%] hidden xl:flex",
+      sizeClass: "h-13 w-13",
+      iconSizeClass: "h-5.5 w-5.5",
+      floatVariant: "b",
+      delaySeconds: 1.0,
+      depth: 13,
+      opacityClass: "opacity-65",
+    },
+    {
+      id: "abt-yt",
+      platform: "youtube",
+      positionClass: "bottom-[8%] left-[2.5%] sm:left-[4%] flex",
+      sizeClass: "h-12 w-12 sm:h-14 sm:w-14",
+      iconSizeClass: "h-5 w-5 sm:h-6 sm:w-6",
+      floatVariant: "c",
+      delaySeconds: 1.6,
+      depth: 14,
+      opacityClass: "opacity-45 sm:opacity-65",
+    },
+    {
+      id: "abt-wa",
+      platform: "whatsapp",
+      positionClass: "bottom-[8%] right-[3%] sm:right-[5%] flex",
+      sizeClass: "h-12 w-12 sm:h-13 sm:w-13",
+      iconSizeClass: "h-5 w-5",
+      floatVariant: "a",
+      delaySeconds: 2.1,
+      depth: 12,
+      opacityClass: "opacity-45 sm:opacity-65",
     },
   ],
 };

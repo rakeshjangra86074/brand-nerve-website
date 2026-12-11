@@ -3,11 +3,17 @@ import { SectionDivider } from "./SectionDivider";
 import { SectionEyebrow } from "./SectionEyebrow";
 import { Section3DScene } from "./Section3DScene";
 
-export function IntroSection() {
+interface IntroSectionProps {
+  surface?: "bg" | "surface";
+}
+
+export function IntroSection({ surface = "surface" }: IntroSectionProps) {
   return (
     <section
       id="intro"
-      className="relative overflow-hidden bg-[var(--bn-surface)] py-20 transition-colors duration-300 sm:py-28"
+      className={`relative overflow-hidden py-20 transition-colors duration-300 sm:py-28 ${
+        surface === "bg" ? "bg-[var(--bn-bg)]" : "bg-[var(--bn-surface)]"
+      }`}
     >
       <Section3DScene variant="intro" className="opacity-75" />
       <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">

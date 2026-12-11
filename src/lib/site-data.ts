@@ -803,6 +803,125 @@ export const YOUTUBE_VIDEOS: YouTubeShowcaseItem[] = [
   },
 ];
 
+export interface AboutPrinciple {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface AboutPartnerStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export const ABOUT_PAGE_COPY = {
+  heroEyebrow: "Brand Nerve · About the Studio",
+  heroSubtitle:
+    "An independent digital creative studio helping businesses communicate clearly across websites, search, social media, and video.",
+  missionEyebrow: "Our Background",
+  missionHeadingLead: "Built for businesses that care",
+  missionHeadingAccent: "how they show up online.",
+  missionParagraphs: [
+    "Brand Nerve started with a simple observation: great doctors, founders, and local businesses often lose potential customers online—not because their work lacks quality, but because their digital presence feels rushed or fragmented.",
+    "We built Brand Nerve to replace noisy agency jargon with calm, thoughtful execution. Every website structure, search update, content calendar, and short-form video edit is crafted around making your business easier to understand and trust.",
+  ],
+  studioEyebrow: "Studio Philosophy",
+  studioHeadingLead: "Built to bring clarity and craft",
+  studioHeadingAccent: "to every digital touchpoint.",
+  storyParagraphs: [
+    "Many growing businesses end up juggling separate vendors for their website, search structure, social media, and video production—leaving their online presence feeling disconnected.",
+    "Brand Nerve brings those disciplines under one roof. Whether we are designing a clear medical or service website, organising on-page SEO foundations, planning monthly social calendars, or editing Reels, YouTube videos, and AI motion concepts, everything starts by understanding your business and audience first.",
+    "Instead of buzzwords or one-size-fits-all templates, we stay grounded in direct collaboration, honest scope, and creative work built to represent your brand cleanly wherever people find you.",
+  ],
+  principlesHeading: "What guides every project",
+  principles: [
+    {
+      number: "01",
+      title: "Clarity before decoration",
+      description:
+        "Design, copy, and edits exist to make your business easier to understand and trust—not to clutter the page.",
+    },
+    {
+      number: "02",
+      title: "Connected channels",
+      description:
+        "Your website, SEO structure, social feed, and video creative work best when they speak the same visual and verbal language.",
+    },
+    {
+      number: "03",
+      title: "Scoped around real goals",
+      description:
+        "From a focused 3-to-5 page website launch to monthly social and short-form video edits, scope and pricing are agreed upfront.",
+    },
+    {
+      number: "04",
+      title: "Direct collaboration",
+      description:
+        "Clear milestones, thoughtful review rounds, and practical next steps from kick-off conversation through launch and beyond.",
+    },
+  ] as AboutPrinciple[],
+  focusEyebrow: "What We Bring Together",
+  focusItems: [
+    {
+      title: "Websites & SEO",
+      detail: "Responsive builds paired with clean page structure, metadata, and search-ready foundations.",
+    },
+    {
+      title: "Social Media & Content Planning",
+      detail: "Consistent monthly calendars, editorial posts, and platform-ready copy across channels.",
+    },
+    {
+      title: "Video Editing, Shorts & AI Videos",
+      detail: "Paced long-form YouTube edits, vertical Shorts/Reels, and concept-led AI motion pieces.",
+    },
+  ],
+  partnerEyebrow: "Working Together",
+  partnerHeadingLead: "Structured execution,",
+  partnerHeadingAccent: "personal accountability.",
+  partnerIntro:
+    "Every engagement follows a practical rhythm designed around clarity, speed of feedback, and real-world usefulness.",
+  partnerSteps: [
+    {
+      number: "01",
+      title: "Audit & Context",
+      description:
+        "We review your existing website, search footprint, and content channels so recommendations come from your actual starting point.",
+    },
+    {
+      number: "02",
+      title: "Practical Roadmap",
+      description:
+        "You receive a clear breakdown of deliverables, timelines, and INR starting estimates before production begins.",
+    },
+    {
+      number: "03",
+      title: "Focused Production",
+      description:
+        "Design, SEO updates, written copy, and video cuts move forward together with scheduled check-ins at key milestones.",
+    },
+    {
+      number: "04",
+      title: "Handover & Continuity",
+      description:
+        "Whether concluding a one-time website build or running monthly social and video retainers, everything stays organised and easy to maintain.",
+    },
+  ] as AboutPartnerStep[],
+  serveHeading: "Who we partner with",
+  serveGroups: [
+    "Healthcare clinics & medical specialists",
+    "Service firms & independent consultancies",
+    "Consumer & lifestyle brands building online trust",
+    "Educators, founders & YouTube creators",
+  ],
+  ctaEyebrow: "Work With Brand Nerve",
+  ctaHeading: "Looking for a steady digital partner?",
+  ctaBody:
+    "Share where your website, search visibility, or content stand today—we’ll suggest a practical starting point with clear deliverables.",
+  ctaButtonLabel: "Discuss your project",
+  ctaSmallLine: "Focused project launches or ongoing monthly creative support.",
+} as const;
+
 export const CONTACT_COPY = {
   eyebrow: "Start a project",
   heading: "Ready to give your brand a little more nerve?",
