@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { WorkShowcaseSection } from "@/components/WorkShowcaseSection";
@@ -26,7 +27,9 @@ export default function WorkPage() {
         subtitle={WORK_PAGE_COPY.heroSubtitle}
         bannerImage="/images/background/services-hero-banner.jpg?v=2"
       />
-      <WorkShowcaseSection />
+      <Suspense fallback={null}>
+        <WorkShowcaseSection />
+      </Suspense>
       <ShortsReelsSection />
       <AiVideosSection />
       <YouTubeShowcaseSection />

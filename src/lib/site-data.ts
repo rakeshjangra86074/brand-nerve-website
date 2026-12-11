@@ -309,14 +309,19 @@ export const SERVICES_PAGE_CTA_COPY = {
   buttonLabel: "Start a conversation",
 } as const;
 
-export const MARQUEE_ITEMS = [
-  "Website Design",
-  "SEO",
-  "Social Media Marketing",
-  "Content & Creative",
-  "Video Editing",
-  "AI Videos",
-] as const;
+export interface MarqueeLinkItem {
+  label: string;
+  href: string;
+}
+
+export const MARQUEE_ITEMS: MarqueeLinkItem[] = [
+  { label: "Website Design", href: "/work?category=Website+Design#work-showcase" },
+  { label: "SEO", href: "/work?category=SEO#work-showcase" },
+  { label: "Social Media Marketing", href: "/work?category=Social+Media+Marketing#work-showcase" },
+  { label: "Content & Creative", href: "/work?category=Content+%26+Creative#work-showcase" },
+  { label: "Video Editing", href: "/work#shorts-reels" },
+  { label: "AI Videos", href: "/work#ai-videos" },
+];
 
 export const APPROACH_SECTION_COPY = {
   eyebrow: "Approach",

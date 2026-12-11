@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowDown,
   ArrowRight,
@@ -27,10 +28,26 @@ import { useTheme } from "./ThemeProvider";
 export function WorkShowcaseSection() {
   const { theme } = useTheme();
   const isLight = theme === "light";
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get("category");
 
-  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [activeCategory, setActiveCategory] = useState<string>(() =>
+    categoryParam &&
+    (WORK_CATEGORIES as readonly string[]).includes(categoryParam)
+      ? categoryParam
+      : "All"
+  );
   const [selectedProject, setSelectedProject] =
     useState<WorkShowcaseItem | null>(null);
+
+  useEffect(() => {
+    if (
+      categoryParam &&
+      (WORK_CATEGORIES as readonly string[]).includes(categoryParam)
+    ) {
+      setActiveCategory(categoryParam);
+    }
+  }, [categoryParam]);
 
   const filteredItems =
     activeCategory === "All"
