@@ -13,6 +13,7 @@ interface ContactCtaSectionProps {
   body?: string;
   buttonLabel?: string;
   smallLine?: string;
+  surface?: "bg" | "surface";
 }
 
 export function ContactCtaSection({
@@ -21,6 +22,7 @@ export function ContactCtaSection({
   body = CONTACT_COPY.body,
   buttonLabel = CONTACT_COPY.buttonLabel,
   smallLine = CONTACT_COPY.smallLine,
+  surface = "bg",
 }: ContactCtaSectionProps) {
   const { theme } = useTheme();
   const isLight = theme === "light";
@@ -28,7 +30,9 @@ export function ContactCtaSection({
   return (
     <section
       id="contact"
-      className="relative bg-[var(--bn-bg)] py-20 transition-colors duration-300 sm:py-24"
+      className={`relative py-20 transition-colors duration-300 sm:py-24 ${
+        surface === "surface" ? "bg-[var(--bn-surface)]" : "bg-[var(--bn-bg)]"
+      }`}
     >
       <div className="mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
         <div

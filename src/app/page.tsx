@@ -4,6 +4,7 @@ import { MarqueeSection } from "@/components/MarqueeSection";
 import { ApproachSection } from "@/components/ApproachSection";
 import { WhySection } from "@/components/WhySection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { HomeWorkSection } from "@/components/HomeWorkSection";
 import { ContactCtaSection } from "@/components/ContactCtaSection";
 
 export default function HomePage() {
@@ -12,10 +13,11 @@ export default function HomePage() {
       <HeroSection />
       <IntroSection />
       <MarqueeSection />
-      <ApproachSection />
-      <WhySection ctaLabel="About Brand Nerve" ctaHref="/about" />
+      <WhySection ctaLabel="About Brand Nerve" ctaHref="/about" surface="surface" />
+      <ApproachSection surface="bg" />
+      <HomeWorkSection />
       <TestimonialsSection />
-      <ContactCtaSection />
+      <ContactCtaSection surface="surface" />
     </>
   );
 }

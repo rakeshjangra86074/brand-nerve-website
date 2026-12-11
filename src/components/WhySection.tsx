@@ -7,16 +7,20 @@ import { Section3DScene } from "./Section3DScene";
 interface WhySectionProps {
   ctaLabel?: string;
   ctaHref?: string;
+  surface?: "bg" | "surface";
 }
 
 export function WhySection({
   ctaLabel = "About Brand Nerve",
   ctaHref = "/about",
+  surface = "bg",
 }: WhySectionProps) {
   return (
     <section
       id="why-brand-nerve"
-      className="relative overflow-hidden bg-[var(--bn-bg)] py-20 transition-colors duration-300 sm:py-28"
+      className={`relative overflow-hidden py-20 transition-colors duration-300 sm:py-28 ${
+        surface === "surface" ? "bg-[var(--bn-surface)]" : "bg-[var(--bn-bg)]"
+      }`}
     >
       <Section3DScene variant="why" className="opacity-70" />
       <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">

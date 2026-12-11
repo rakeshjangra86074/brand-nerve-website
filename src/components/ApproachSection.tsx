@@ -13,6 +13,7 @@ interface ApproachSectionProps {
   headingAccent?: string;
   intro?: string;
   steps?: ApproachStep[];
+  surface?: "bg" | "surface";
 }
 
 export function ApproachSection({
@@ -21,11 +22,14 @@ export function ApproachSection({
   headingAccent = APPROACH_SECTION_COPY.headingAccent,
   intro,
   steps = APPROACH_STEPS,
+  surface = "surface",
 }: ApproachSectionProps) {
   return (
     <section
       id="approach"
-      className="relative overflow-hidden bg-[var(--bn-surface)] py-20 transition-colors duration-300 sm:py-28"
+      className={`relative overflow-hidden py-20 transition-colors duration-300 sm:py-28 ${
+        surface === "bg" ? "bg-[var(--bn-bg)]" : "bg-[var(--bn-surface)]"
+      }`}
     >
       <Section3DScene variant="approach" className="opacity-70" />
       <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
