@@ -33,25 +33,16 @@ export function ApproachSection({
     >
       <Section3DScene variant="approach" className="opacity-70" />
       <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
-        <div
-          className={`mb-12 lg:mb-14 ${
-            intro ? "grid items-end gap-8 lg:grid-cols-12" : ""
-          }`}
-        >
-          <div className={intro ? "lg:col-span-6" : ""}>
-            <SectionEyebrow label={eyebrow} />
-            <h2 className="mt-4 text-3xl font-semibold leading-[1.18] tracking-tight text-[var(--bn-text)] sm:text-4xl lg:text-[2.85rem]">
-              {headingLead}{" "}
-              <span className="text-[var(--bn-gold)]">{headingAccent}</span>
-            </h2>
-          </div>
-
+        <div className="mb-12 max-w-2xl lg:mb-14">
+          <SectionEyebrow label={eyebrow} />
+          <h2 className="mt-4 text-3xl font-semibold leading-[1.18] tracking-tight text-[var(--bn-text)] sm:text-4xl lg:text-[2.85rem]">
+            {headingLead}{" "}
+            <span className="text-[var(--bn-gold)]">{headingAccent}</span>
+          </h2>
           {intro && (
-            <div className="lg:col-span-5 lg:col-start-8">
-              <p className="text-base leading-[1.75] text-[var(--bn-muted)] sm:text-[17px]">
-                {intro}
-              </p>
-            </div>
+            <p className="mt-4 text-base leading-[1.75] text-[var(--bn-muted)] sm:text-[17px]">
+              {intro}
+            </p>
           )}
         </div>
 
