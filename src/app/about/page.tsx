@@ -9,16 +9,19 @@ import { ContactCtaSection } from "@/components/ContactCtaSection";
 import { ABOUT_PAGE_COPY } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "About Us — Creative Digital Growth Agency",
   description:
-    "About Brand Nerve—our studio background, guiding principles, and practical collaboration across web design, SEO, social media, and video creative.",
+    "Learn how Brand Nerve combines strategy, creativity, and digital execution across websites, SEO, social media marketing, content writing, and video production.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        title="About Us"
+        title={ABOUT_PAGE_COPY.heroTitle}
         breadcrumb="About"
         eyebrow={ABOUT_PAGE_COPY.heroEyebrow}
         subtitle={ABOUT_PAGE_COPY.heroSubtitle}

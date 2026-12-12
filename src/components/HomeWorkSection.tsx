@@ -5,8 +5,8 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink, Globe, Play, Sparkles, Youtube } from "lucide-react";
 import {
   AI_VIDEO_ITEMS,
+  HOME_WORK_COPY,
   WORK_ITEMS,
-  WORK_PAGE_COPY,
   YOUTUBE_VIDEOS,
 } from "@/lib/site-data";
 import { getYouTubeThumbnailUrl } from "@/lib/youtube";
@@ -46,7 +46,11 @@ function HomeYouTubeThumb({
   );
 }
 
-export function HomeWorkSection() {
+interface HomeWorkSectionProps {
+  surface?: "bg" | "surface";
+}
+
+export function HomeWorkSection({ surface = "bg" }: HomeWorkSectionProps) {
   const { theme } = useTheme();
   const isLight = theme === "light";
 
@@ -58,7 +62,9 @@ export function HomeWorkSection() {
   return (
     <section
       id="our-work"
-      className="relative overflow-hidden bg-[var(--bn-surface)] py-20 transition-colors duration-300 sm:py-28"
+      className={`relative overflow-hidden py-20 transition-colors duration-300 sm:py-28 ${
+        surface === "surface" ? "bg-[var(--bn-surface)]" : "bg-[var(--bn-bg)]"
+      }`}
     >
       <Section3DScene variant="work" className="opacity-75" />
 
@@ -66,15 +72,15 @@ export function HomeWorkSection() {
         {/* Header Row: Heading + Sub-text on Left, Button on Right */}
         <div className="mb-12 flex flex-col justify-between gap-6 lg:mb-14 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <SectionEyebrow label={WORK_PAGE_COPY.sectionEyebrow} />
+            <SectionEyebrow label={HOME_WORK_COPY.eyebrow} />
             <h2 className="mt-4 text-3xl font-semibold leading-[1.18] tracking-tight text-[var(--bn-text)] sm:text-4xl lg:text-[2.85rem]">
-              {WORK_PAGE_COPY.sectionHeadingLead}{" "}
+              {HOME_WORK_COPY.headingLead}{" "}
               <span className="text-[var(--bn-gold)]">
-                {WORK_PAGE_COPY.sectionHeadingAccent}
+                {HOME_WORK_COPY.headingAccent}
               </span>
             </h2>
             <p className="mt-4 text-base leading-[1.75] text-[var(--bn-muted)] sm:text-[17px]">
-              A quick snapshot across our capabilities—from live websites and SEO to long-form YouTube edits and AI video campaigns.
+              {HOME_WORK_COPY.subtitle}
             </p>
           </div>
 
@@ -87,7 +93,7 @@ export function HomeWorkSection() {
                   : "bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E3BE48] hover:shadow-[0_12px_28px_rgba(212,175,55,0.22)]"
               }`}
             >
-              <span>View All Work</span>
+              <span>{HOME_WORK_COPY.ctaLabel}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

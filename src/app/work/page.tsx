@@ -12,9 +12,12 @@ import { ContactCtaSection } from "@/components/ContactCtaSection";
 import { WORK_PAGE_COPY } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Portfolio & Work — Websites, SEO, Video & AI",
   description:
-    "Explore selected websites, SEO foundations, social media systems, content planning, Shorts & Reels, and AI videos crafted by Brand Nerve.",
+    "Explore Brand Nerve’s creative work across responsive website design, SEO foundations, social media marketing, long-form YouTube editing, Shorts, Reels, and AI videos.",
+  alternates: {
+    canonical: "/work",
+  },
 };
 
 export default function WorkPage() {

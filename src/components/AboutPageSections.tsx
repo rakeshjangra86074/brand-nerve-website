@@ -110,7 +110,7 @@ export function AboutPartnershipSection() {
         {/* Who We Partner With Bar */}
         <div className="mt-10 rounded-[24px] border border-[var(--bn-gold-border)]/70 bg-[var(--bn-surface)] p-7 sm:p-9">
           <SectionEyebrow label={ABOUT_PAGE_COPY.serveHeading} />
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ABOUT_PAGE_COPY.serveGroups.map((group) => (
               <div
                 key={group}

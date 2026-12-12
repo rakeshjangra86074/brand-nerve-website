@@ -1,20 +1,46 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import { CONTACT_COPY, SERVICES } from "@/lib/site-data";
 import { useTheme } from "./ThemeProvider";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+const BUDGET_OPTIONS = [
+  "Prefer to discuss first",
+  "₹1,500 – ₹10,000 (Video Editing / Content Starter)",
+  "₹10,000 – ₹25,000 (Monthly SEO / Social / Website Starter)",
+  "₹25,000 – ₹50,000 (Website Design + SEO Foundations)",
+  "₹50,000+ (Multi-Channel Digital Growth Partnership)",
+] as const;
+
 export function ContactForm() {
   const { theme } = useTheme();
   const isLight = theme === "light";
+  const searchParams = useSearchParams();
+  const requestedService = searchParams.get("service");
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState(SERVICES[0].title);
+  const [company, setCompany] = useState("");
+  const [subject, setSubject] = useState<string>(SERVICES[0].title);
+  const [budget, setBudget] = useState<string>(BUDGET_OPTIONS[0]);
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState("");
+
+  useEffect(() => {
+    if (!requestedService) return;
+    const match = SERVICES.find(
+      (s) =>
+        s.title.toLowerCase() === requestedService.toLowerCase() ||
+        s.slug.toLowerCase() === requestedService.toLowerCase()
+    );
+    if (match) {
+      setSubject(match.title);
+    }
+  }, [requestedService]);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -25,7 +51,7 @@ export function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, subject, message }),
+        body: JSON.stringify({ name, email, company, subject, budget, message }),
       });
 
       const data = (await response.json()) as { ok?: boolean; message?: string };
@@ -41,11 +67,13 @@ export function ContactForm() {
       setStatus("success");
       setFeedback(
         data.message ||
-          "Your message has been received. We’ll review what you’ve shared and follow up on next steps."
+          "Your inquiry has been received. We’ll review your brief and follow up on next steps."
       );
       setName("");
       setEmail("");
+      setCompany("");
       setSubject(SERVICES[0].title);
+      setBudget(BUDGET_OPTIONS[0]);
       setMessage("");
     } catch {
       setStatus("error");
@@ -66,7 +94,7 @@ export function ContactForm() {
           className="mb-6 rounded-2xl border border-[var(--bn-gold-border)] bg-[var(--bn-gold-soft)] p-5"
         >
           <h3 className="text-lg font-semibold text-[var(--bn-gold)]">
-            Message received
+            Inquiry received
           </h3>
           <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--bn-text-secondary)]">
             {feedback}
@@ -94,7 +122,7 @@ export function ContactForm() {
               htmlFor="bn-name"
               className="mb-2 block text-[13px] font-semibold tracking-[0.04em] text-[var(--bn-text-secondary)]"
             >
-              Name
+              Full Name
             </label>
             <input
               id="bn-name"
@@ -103,7 +131,7 @@ export function ContactForm() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Your name"
+              placeholder="Your full name"
               className="w-full rounded-xl border border-[var(--bn-border)] bg-[var(--bn-input-bg)] px-4 py-3.5 text-[15px] text-[var(--bn-text)] placeholder-[var(--bn-subtle)] outline-none transition-all focus:border-[var(--bn-gold)] focus:ring-2 focus:ring-[#D4AF37]/25"
             />
           </div>
@@ -113,7 +141,7 @@ export function ContactForm() {
               htmlFor="bn-email"
               className="mb-2 block text-[13px] font-semibold tracking-[0.04em] text-[var(--bn-text-secondary)]"
             >
-              Email
+              Business Email
             </label>
             <input
               id="bn-email"
@@ -128,12 +156,58 @@ export function ContactForm() {
           </div>
         </div>
 
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="bn-company"
+              className="mb-2 block text-[13px] font-semibold tracking-[0.04em] text-[var(--bn-text-secondary)]"
+            >
+              Company / Brand Name
+            </label>
+            <input
+              id="bn-company"
+              name="company"
+              type="text"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              placeholder="Your business or channel name"
+              className="w-full rounded-xl border border-[var(--bn-border)] bg-[var(--bn-input-bg)] px-4 py-3.5 text-[15px] text-[var(--bn-text)] placeholder-[var(--bn-subtle)] outline-none transition-all focus:border-[var(--bn-gold)] focus:ring-2 focus:ring-[#D4AF37]/25"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="bn-budget"
+              className="mb-2 block text-[13px] font-semibold tracking-[0.04em] text-[var(--bn-text-secondary)]"
+            >
+              Project Budget (Optional)
+            </label>
+            <select
+              id="bn-budget"
+              name="budget"
+              value={budget}
+              onChange={(e) => setBudget(e.target.value)}
+              className="w-full rounded-xl border border-[var(--bn-border)] bg-[var(--bn-input-bg)] px-4 py-3.5 text-[15px] text-[var(--bn-text)] outline-none transition-all focus:border-[var(--bn-gold)] focus:ring-2 focus:ring-[#D4AF37]/25"
+            >
+              {BUDGET_OPTIONS.map((option) => (
+                <option
+                  key={option}
+                  value={option}
+                  className={isLight ? "bg-white text-[#141310]" : "bg-[#141412] text-white"}
+                >
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
         <div>
           <label
             htmlFor="bn-service"
             className="mb-2 block text-[13px] font-semibold tracking-[0.04em] text-[var(--bn-text-secondary)]"
           >
-            What are you looking to work on?
+            Service Required
           </label>
           <select
             id="bn-service"
@@ -152,10 +226,10 @@ export function ContactForm() {
               </option>
             ))}
             <option
-              value="Something else / Exploring an idea"
+              value="Multiple Services / Exploring an Idea"
               className={isLight ? "bg-white text-[#141310]" : "bg-[#141412] text-white"}
             >
-              Something else / Exploring an idea
+              Multiple Services / Exploring an Idea
             </option>
           </select>
         </div>
@@ -165,7 +239,7 @@ export function ContactForm() {
             htmlFor="bn-message"
             className="mb-2 block text-[13px] font-semibold tracking-[0.04em] text-[var(--bn-text-secondary)]"
           >
-            Tell us about your project
+            Project Details
           </label>
           <textarea
             id="bn-message"
@@ -174,7 +248,7 @@ export function ContactForm() {
             required
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Where are you now, and where do you want to go?"
+            placeholder="Tell us about your business, website or content goals, timeline, and what you’d like to improve."
             className="w-full resize-y rounded-xl border border-[var(--bn-border)] bg-[var(--bn-input-bg)] px-4 py-3.5 text-[15px] text-[var(--bn-text)] placeholder-[var(--bn-subtle)] outline-none transition-all focus:border-[var(--bn-gold)] focus:ring-2 focus:ring-[#D4AF37]/25"
           />
         </div>

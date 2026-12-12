@@ -66,9 +66,11 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-[48ch] text-base leading-[1.75] text-[var(--bn-text-secondary)] sm:text-lg">
-              {HERO_COPY.supportingText}
-            </p>
+            <div className="mt-6 max-w-[50ch] space-y-3.5 text-base leading-[1.72] text-[var(--bn-text-secondary)] sm:text-[17px]">
+              {HERO_COPY.supportingParagraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
 
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-7">
               <Link

@@ -412,16 +412,16 @@ export function WorkShowcaseSection() {
               <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--bn-gold)]">
-                    Overview
+                    Project Objective
                   </h4>
                   <p className="mt-2.5 text-[15px] leading-[1.75] text-[var(--bn-text-secondary)]">
-                    {selectedProject.summary}
+                    {selectedProject.objective}
                   </p>
                 </div>
 
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--bn-gold)]">
-                    Creative Direction
+                    Our Approach
                   </h4>
                   <p className="mt-2.5 text-[15px] leading-[1.75] text-[var(--bn-text-secondary)]">
                     {selectedProject.direction}
@@ -431,7 +431,7 @@ export function WorkShowcaseSection() {
 
               <div className="mt-6 rounded-2xl border border-[var(--bn-border)] bg-[var(--bn-surface)] p-5">
                 <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--bn-text)]/85">
-                  Included Deliverables
+                  Deliverables
                 </h4>
                 <ul className="mt-3 grid gap-2.5 sm:grid-cols-3">
                   {selectedProject.deliverables.map((deliv) => (

@@ -64,7 +64,7 @@ export function Footer() {
                     : "border-[#D4AF37]/45 bg-[#D4AF37]/10 text-[#F4DC8B] hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A0A0A]"
                 }`}
               >
-                <span>Start a conversation</span>
+                <span>Let’s Discuss Your Project</span>
                 <ArrowUpRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"

@@ -84,6 +84,13 @@ export function ServicesSection({
                     {service.description}
                   </p>
 
+                  <p className="mt-3 text-[13.5px] leading-relaxed text-[var(--bn-text-secondary)]">
+                    <span className="font-semibold text-[var(--bn-gold)]">
+                      Solves:
+                    </span>{" "}
+                    {service.problemSolved}
+                  </p>
+
                   {/* Package Name & Starting Price */}
                   <div className="mt-5 rounded-2xl border border-[var(--bn-gold-border)]/70 bg-[var(--bn-gold-soft)] px-4 py-3.5">
                     <div className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--bn-gold)]">
@@ -124,6 +131,28 @@ export function ServicesSection({
                       ))}
                     </ul>
 
+                    <div className="mt-5 border-t border-[var(--bn-border)]/70 pt-4">
+                      <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--bn-text)]/75">
+                        Key benefits
+                      </h4>
+                      <ul className="mt-2.5 space-y-1.5">
+                        {service.keyBenefits.map((benefit) => (
+                          <li
+                            key={benefit}
+                            className="text-[13.5px] leading-relaxed text-[var(--bn-muted)]"
+                          >
+                            • {benefit}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-3 text-[13px] leading-relaxed text-[var(--bn-subtle)]">
+                        <span className="font-semibold text-[var(--bn-text-secondary)]">
+                          Ideal for:
+                        </span>{" "}
+                        {service.idealClients}
+                      </p>
+                    </div>
+
                     {service.note && (
                       <p className="mt-4 rounded-xl bg-[var(--bn-surface)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--bn-subtle)]">
                         <span className="font-semibold text-[var(--bn-muted)]">
@@ -136,7 +165,7 @@ export function ServicesSection({
 
                   <div className="mt-7 border-t border-[var(--bn-border)] pt-5">
                     <Link
-                      href="/contact"
+                      href={`/contact?service=${encodeURIComponent(service.title)}`}
                       className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--bn-text)] transition-colors group-hover:text-[var(--bn-gold)]"
                     >
                       <span>{service.ctaLabel}</span>

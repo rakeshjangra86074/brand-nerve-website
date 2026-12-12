@@ -3,7 +3,9 @@ import { NextResponse } from "next/server";
 interface ContactPayload {
   name?: string;
   email?: string;
+  company?: string;
   subject?: string;
+  budget?: string;
   message?: string;
 }
 
@@ -21,7 +23,7 @@ export async function POST(request: Request) {
         {
           ok: false,
           message:
-            "Please fill in your name, email, and a short note about your project.",
+            "Please enter your full name, business email, and a short overview of your project.",
         },
         { status: 400 }
       );
@@ -29,14 +31,14 @@ export async function POST(request: Request) {
 
     if (!EMAIL_PATTERN.test(email)) {
       return NextResponse.json(
-        { ok: false, message: "Please enter a valid email address." },
+        { ok: false, message: "Please enter a valid business email address." },
         { status: 400 }
       );
     }
 
     return NextResponse.json({
       ok: true,
-      message: `Thank you, ${name}. Your message has been received — we’ll review what you’ve shared and follow up on next steps.`,
+      message: `Thank you, ${name}. Your inquiry has been received—we’ll review your project details and follow up on next steps.`,
     });
   } catch {
     return NextResponse.json(

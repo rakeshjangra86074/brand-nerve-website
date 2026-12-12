@@ -8,7 +8,13 @@ import { SectionDivider } from "./SectionDivider";
 import { SectionEyebrow } from "./SectionEyebrow";
 import { useTheme } from "./ThemeProvider";
 
-export function TestimonialsSection() {
+interface TestimonialsSectionProps {
+  surface?: "bg" | "surface";
+}
+
+export function TestimonialsSection({
+  surface = "surface",
+}: TestimonialsSectionProps) {
   const { theme } = useTheme();
   const isLight = theme === "light";
   const [activeIndex, setActiveIndex] = useState(0);
@@ -46,7 +52,9 @@ export function TestimonialsSection() {
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
-      className="relative overflow-hidden bg-[var(--bn-bg)] py-20 transition-colors duration-300 sm:py-28"
+      className={`relative overflow-hidden py-20 transition-colors duration-300 sm:py-28 ${
+        surface === "surface" ? "bg-[var(--bn-surface)]" : "bg-[var(--bn-bg)]"
+      }`}
     >
       <Section3DScene variant="testimonials" className="opacity-70" />
 
@@ -112,12 +120,19 @@ export function TestimonialsSection() {
             />
 
             <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--bn-gold-border)] bg-[var(--bn-gold-soft)] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--bn-gold)]">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-[var(--bn-gold)]"
-                />
-                <span>{active.service}</span>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--bn-gold-border)] bg-[var(--bn-gold-soft)] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--bn-gold)]">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-[var(--bn-gold)]"
+                  />
+                  <span>{active.service}</span>
+                </div>
+                {!active.verified && (
+                  <span className="inline-flex items-center rounded-full border border-[var(--bn-border)] bg-[var(--bn-surface)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--bn-subtle)]">
+                    Sample Placeholder · Replace with Verified Client Quote
+                  </span>
+                )}
               </div>
 
               <blockquote
@@ -127,6 +142,11 @@ export function TestimonialsSection() {
               >
                 “{active.quote}”
               </blockquote>
+              {!active.verified && (
+                <p className="mt-4 text-xs text-[var(--bn-subtle)]">
+                  {TESTIMONIALS_COPY.placeholderNotice}
+                </p>
+              )}
             </div>
 
             <div className="relative z-10 mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-[var(--bn-border)] pt-6">

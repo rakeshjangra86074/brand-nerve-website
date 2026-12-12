@@ -78,6 +78,27 @@ export function WhySection({
             </div>
           </div>
         </div>
+
+        {/* Four Core Differentiators */}
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {WHY_COPY.pillars.map((pillar) => (
+            <div
+              key={pillar.number}
+              style={{ boxShadow: "var(--bn-card-shadow)" }}
+              className="flex h-full flex-col rounded-[20px] border border-[var(--bn-border)] bg-[var(--bn-card)]/92 p-6 backdrop-blur-xs transition-all duration-300 hover:border-[var(--bn-gold)]/55"
+            >
+              <span className="text-xs font-bold tracking-[0.14em] text-[var(--bn-gold)]">
+                {pillar.number}
+              </span>
+              <h3 className="mt-3 text-lg font-semibold leading-snug text-[var(--bn-text)]">
+                {pillar.title}
+              </h3>
+              <p className="mt-2.5 text-sm leading-[1.7] text-[var(--bn-muted)]">
+                {pillar.description}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
       <SectionDivider delaySeconds={1.2} />
     </section>
