@@ -180,7 +180,7 @@ export function Footer() {
             }`}
           />
           <p className="bn-footer-wordmark-base relative w-full py-8 text-[clamp(2.75rem,10vw,9.25rem)] font-extrabold uppercase leading-[0.9] tracking-[0.12em] sm:py-10">
-            BRAND NERVE
+            BRANDS NERVE
           </p>
           <p
             aria-hidden="true"
@@ -188,14 +188,14 @@ export function Footer() {
               wordmarkActive ? "opacity-100" : "opacity-0"
             }`}
           >
-            BRAND NERVE
+            BRANDS NERVE
           </p>
         </div>
 
         {/* Bottom bar with copyright and required links */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-[var(--bn-border)] pt-7 text-sm sm:flex-row">
           <div className="text-[var(--bn-subtle)]">
-            &copy; {year} Brand Nerve. All Rights Reserved.
+            &copy; {year} Brands Nerve. All Rights Reserved.
           </div>
 
           <nav

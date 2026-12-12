@@ -13,10 +13,10 @@ import { APPROACH_SECTION_COPY, HOME_FINAL_CTA_COPY } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Brand Nerve | Creative Digital Growth Agency",
+    absolute: "Brands Nerve | Creative Digital Growth Agency",
   },
   description:
-    "Brand Nerve is a creative digital growth agency offering website design, SEO, social media marketing, content writing, video editing, and AI video production.",
+    "Brands Nerve is a creative digital growth agency offering website design, SEO, social media marketing, content writing, video editing, and AI video production.",
   alternates: {
     canonical: "/",
   },
@@ -29,7 +29,7 @@ export default function HomePage() {
       <IntroSection surface="surface" />
       <MarqueeSection />
       <WhySection
-        ctaLabel="About Brand Nerve"
+        ctaLabel="About Brands Nerve"
         ctaHref="/about"
         surface="surface"
       />

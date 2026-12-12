@@ -11,7 +11,7 @@ interface WhySectionProps {
 }
 
 export function WhySection({
-  ctaLabel = "About Brand Nerve",
+  ctaLabel = "About Brands Nerve",
   ctaHref = "/about",
   surface = "bg",
 }: WhySectionProps) {

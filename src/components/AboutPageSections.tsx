@@ -42,7 +42,7 @@ export function AboutMissionSection() {
               <div className="aspect-[3/4] w-full overflow-hidden">
                 <img
                   src="/images/about/our-background-portrait.jpg"
-                  alt="Brand Nerve founder seated in the studio lounge"
+                  alt="Brands Nerve founder seated in the studio lounge"
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>

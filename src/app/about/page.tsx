@@ -11,7 +11,7 @@ import { ABOUT_PAGE_COPY } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "About Us — Creative Digital Growth Agency",
   description:
-    "Learn how Brand Nerve combines strategy, creativity, and digital execution across websites, SEO, social media marketing, content writing, and video production.",
+    "Learn how Brands Nerve combines strategy, creativity, and digital execution across websites, SEO, social media marketing, content writing, and video production.",
   alternates: {
     canonical: "/about",
   },

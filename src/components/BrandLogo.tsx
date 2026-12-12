@@ -22,7 +22,7 @@ export function BrandLogo({
       <Link
         href="/"
         onClick={onClick}
-        aria-label="Brand Nerve — Home"
+        aria-label="Brands Nerve — Home"
         className={`inline-flex items-center transition-all hover:opacity-92 ${
           isLight
             ? "rounded-2xl bg-[#141310] px-6 py-4 shadow-[0_12px_28px_rgba(20,19,16,0.16)] ring-1 ring-[#D4AF37]/40"
@@ -31,7 +31,7 @@ export function BrandLogo({
       >
         <img
           src="/images/brand-nerve-logo.png"
-          alt="Brand Nerve"
+          alt="Brands Nerve"
           className="h-20 w-auto object-contain sm:h-24"
         />
       </Link>
@@ -45,7 +45,7 @@ export function BrandLogo({
     <Link
       href="/"
       onClick={onClick}
-      aria-label="Brand Nerve — Home"
+      aria-label="Brands Nerve — Home"
       className="inline-flex items-center gap-3 whitespace-nowrap transition-opacity hover:opacity-90"
     >
       <span
@@ -65,7 +65,7 @@ export function BrandLogo({
       <span
         className={`font-extrabold uppercase tracking-[0.09em] leading-none text-[var(--bn-text)] ${textSize}`}
       >
-        BRAND <span className="text-[var(--bn-gold)]">NERVE</span>
+        BRANDS <span className="text-[var(--bn-gold)]">NERVE</span>
       </span>
     </Link>
   );

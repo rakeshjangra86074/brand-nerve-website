@@ -11,7 +11,7 @@ import { CONTACT_COPY, SITE_BRAND } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Contact Us — Start Your Digital Project",
   description:
-    "Have a website, SEO, social media, content, video editing, or AI video project in mind? Share your goals and start a conversation with Brand Nerve.",
+    "Have a website, SEO, social media, content, video editing, or AI video project in mind? Share your goals and start a conversation with Brands Nerve.",
   alternates: {
     canonical: "/contact",
   },

@@ -47,7 +47,7 @@ export function IntroSection({ surface = "surface" }: IntroSectionProps) {
               <div className="aspect-[3/4] w-full overflow-hidden">
                 <img
                   src="/images/home/founder-portrait.jpg"
-                  alt="Brand Nerve founder seated in a modern wood-paneled office"
+                  alt="Brands Nerve founder seated in a modern wood-paneled office"
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>

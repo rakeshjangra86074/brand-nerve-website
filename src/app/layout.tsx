@@ -17,13 +17,13 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_BRAND.siteUrl),
   title: {
-    default: "Brand Nerve | Creative Digital Growth Agency",
-    template: "%s | Brand Nerve",
+    default: "Brands Nerve | Creative Digital Growth Agency",
+    template: "%s | Brands Nerve",
   },
   description:
-    "Brand Nerve is a creative digital growth agency helping businesses grow online with website design, SEO, social media marketing, content writing, video editing, and AI video production.",
+    "Brands Nerve is a creative digital growth agency helping businesses grow online with website design, SEO, social media marketing, content writing, video editing, and AI video production.",
   keywords: [
-    "Brand Nerve",
+    "Brands Nerve",
     "Creative Digital Growth Agency",
     "Digital Marketing Agency",
     "Website Design Services",
@@ -36,14 +36,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_BRAND.name,
-    title: "Brand Nerve | Creative Digital Growth Agency",
+    title: "Brands Nerve | Creative Digital Growth Agency",
     description:
       "Clear thinking. Distinctive creative. Websites, SEO, social media, content writing, video editing, and AI videos built to move your business forward.",
     url: SITE_BRAND.siteUrl,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brand Nerve | Creative Digital Growth Agency",
+    title: "Brands Nerve | Creative Digital Growth Agency",
     description:
       "Creative digital growth agency helping businesses improve online visibility and generate enquiries.",
   },

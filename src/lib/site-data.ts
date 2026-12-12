@@ -103,7 +103,7 @@ export interface FaqItem {
 }
 
 export const SITE_BRAND = {
-  name: "Brand Nerve",
+  name: "Brands Nerve",
   positioning: "Creative Digital Growth Agency",
   tagline: "Clear thinking. Distinctive creative. Digital built to move you forward.",
   siteUrl: "https://brand-nerve-website.vercel.app",
@@ -138,15 +138,15 @@ export const FOOTER_LINKS = [
 ] as const;
 
 export const HERO_COPY = {
-  eyebrow: "BRAND NERVE · CREATIVE DIGITAL GROWTH AGENCY",
+  eyebrow: "BRANDS NERVE · CREATIVE DIGITAL GROWTH AGENCY",
   headlineLead: "Make your brand",
   headlineAccent: "impossible to overlook.",
   supportingParagraphs: [
-    "Brand Nerve is a creative digital growth agency helping businesses build a stronger online presence through strategic social media marketing, SEO, website development, content creation, and AI-powered video production.",
+    "Brands Nerve is a creative digital growth agency helping businesses build a stronger online presence through strategic social media marketing, SEO, website development, content creation, and AI-powered video production.",
     "We combine creative thinking, digital expertise, and marketing strategy to help brands improve visibility, connect with their audience, and create meaningful business opportunities.",
   ],
   supportingText:
-    "Brand Nerve is a creative digital growth agency helping businesses build a stronger online presence through strategic social media marketing, SEO, website development, content creation, and AI-powered video production.",
+    "Brands Nerve is a creative digital growth agency helping businesses build a stronger online presence through strategic social media marketing, SEO, website development, content creation, and AI-powered video production.",
   primaryCta: {
     label: "Let’s Grow Your Business",
     href: "/contact",
@@ -412,7 +412,7 @@ export const SERVICES_PRICING_NOTE =
   "Prices are starting estimates. Final pricing depends on the project scope and will be confirmed before work begins. Domain, hosting, paid advertising budgets, third-party costs, and premium software are not included unless stated in your proposal.";
 
 export const SERVICES_PAGE_HERO_COPY = {
-  eyebrow: "Brand Nerve · Services & Pricing",
+  eyebrow: "Brands Nerve · Services & Pricing",
   title: "Digital services built to earn attention and trust.",
   subtitle:
     "Website design, SEO, social media marketing, content writing, video editing, and AI video production—clearly scoped around your goals and budget.",
@@ -515,12 +515,12 @@ export const APPROACH_STEPS: ApproachStep[] = [
 ];
 
 export const WHY_COPY = {
-  eyebrow: "Why Brand Nerve",
+  eyebrow: "Why Brands Nerve",
   headingLead: "Creative work with a",
   headingAccent: "reason behind it.",
   paragraphs: [
     "Great businesses lose opportunities online when their digital presence feels pieced together—one tone on their website, another on social media, and no search strategy linking them.",
-    "Brand Nerve unites strategy, creativity, and execution under one partner so every webpage, caption, and video edit has a clear role in building trust.",
+    "Brands Nerve unites strategy, creativity, and execution under one partner so every webpage, caption, and video edit has a clear role in building trust.",
   ],
   pillars: [
     {
@@ -571,7 +571,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     company: "Kaveri Craft Co.",
     service: "Website Design",
     quote:
-      "Placeholder quote awaiting verified client review: Brand Nerve turned a scattered brief into a calm, clear website our customers immediately understood.",
+      "Placeholder quote awaiting verified client review: Brands Nerve turned a scattered brief into a calm, clear website our customers immediately understood.",
     verified: false,
   },
   {
@@ -630,7 +630,7 @@ export const WORK_CATEGORIES = [
 ] as const;
 
 export const WORK_PAGE_COPY = {
-  heroEyebrow: "Brand Nerve · Portfolio & Case Showcase",
+  heroEyebrow: "Brands Nerve · Portfolio & Case Showcase",
   heroTitle: "Work that speaks beyond words.",
   heroSubtitle:
     "Explore a selection of websites, SEO foundations, social media creative, long-form YouTube edits, Shorts, and AI-powered visual projects developed for businesses and creators.",
@@ -1040,7 +1040,7 @@ export interface AboutPartnerStep {
 }
 
 export const ABOUT_PAGE_COPY = {
-  heroEyebrow: "Brand Nerve · About the Agency",
+  heroEyebrow: "Brands Nerve · About the Agency",
   heroTitle: "Creative Thinking. Strategic Execution. Digital Growth.",
   heroSubtitle:
     "An independent creative digital growth agency helping businesses communicate better, build stronger online identities, and connect with the right audience.",
@@ -1050,7 +1050,7 @@ export const ABOUT_PAGE_COPY = {
   missionParagraphs: [
     "Many capable businesses face the same quiet frustration online: their website and digital channels do not reflect the true quality of their work.",
     "When messaging, social feeds, search pages, and videos come from separate hands without a unified plan, brand communication loses consistency and prospects struggle to see why they should choose you.",
-    "Brand Nerve exists to connect strategy, design, search optimisation, content creation, and video production into one coherent digital system.",
+    "Brands Nerve exists to connect strategy, design, search optimisation, content creation, and video production into one coherent digital system.",
   ],
   studioEyebrow: "Our Philosophy",
   studioHeadingLead: "Good marketing starts",
@@ -1145,7 +1145,7 @@ export const ABOUT_PAGE_COPY = {
     "E-commerce & lifestyle brands shaping audience trust",
     "Personal brands, founders & YouTube creators",
   ],
-  ctaEyebrow: "Work With Brand Nerve",
+  ctaEyebrow: "Work With Brands Nerve",
   ctaHeading: "Let’s build something meaningful together.",
   ctaBody:
     "Share where your website, search presence, or content channels stand today—we’ll recommend a practical scope built around your goals.",
@@ -1159,19 +1159,19 @@ export const FAQ_SECTION_COPY = {
   headingLead: "Clear answers before",
   headingAccent: "we start working together.",
   intro:
-    "Everything you may want to know about Brand Nerve’s services, process, timelines, and transparent INR starting estimates.",
+    "Everything you may want to know about Brands Nerve’s services, process, timelines, and transparent INR starting estimates.",
 } as const;
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "faq-services",
-    question: "What services does Brand Nerve provide?",
+    question: "What services does Brands Nerve provide?",
     answer:
-      "Brand Nerve focuses on six core creative and digital growth services: Website Design & Development, Search Engine Optimisation (SEO), Social Media Marketing & Management, Content Writing & Creative, Professional Video Editing, and AI Video Production.",
+      "Brands Nerve focuses on six core creative and digital growth services: Website Design & Development, Search Engine Optimisation (SEO), Social Media Marketing & Management, Content Writing & Creative, Professional Video Editing, and AI Video Production.",
   },
   {
     id: "faq-clients",
-    question: "Does Brand Nerve work with startups and small businesses?",
+    question: "Does Brands Nerve work with startups and small businesses?",
     answer:
       "Yes. Alongside healthcare clinics, doctors, real estate companies, e-commerce brands, consultants, and YouTube creators, we regularly partner with startups and small-to-medium businesses looking to establish a stronger, more consistent online presence.",
   },
@@ -1213,13 +1213,13 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: "faq-pricing",
-    question: "How much do Brand Nerve services cost?",
+    question: "How much do Brands Nerve services cost?",
     answer:
       "Starting estimates are Website Design from ₹25,000, SEO from ₹10,000 per month, Social Media Marketing from ₹12,000 per month, Content & Creative from ₹8,000, Video Editing from ₹1,500 per video, and AI Videos from ₹3,000 per video. Final pricing depends on your exact project scope and is confirmed before work begins.",
   },
   {
     id: "faq-start",
-    question: "How can I start a project with Brand Nerve?",
+    question: "How can I start a project with Brands Nerve?",
     answer:
       "Use the project inquiry form on our Contact page to share your name, business email, desired service, optional budget range, and project details. We review your goals and get back to you to discuss the best starting scope.",
   },
@@ -1262,5 +1262,5 @@ export const HOME_FINAL_CTA_COPY = {
 
 export const FOOTER_COPY = {
   description:
-    "Brand Nerve is a creative digital growth agency helping businesses build clearer brands and stronger digital experiences through website design, SEO, social media marketing, content writing, video editing, and AI video production.",
+    "Brands Nerve is a creative digital growth agency helping businesses build clearer brands and stronger digital experiences through website design, SEO, social media marketing, content writing, video editing, and AI video production.",
 } as const;

@@ -16,7 +16,7 @@ export function StructuredData() {
         "@id": organizationId,
         name: SITE_BRAND.name,
         description:
-          "Brand Nerve is a creative digital growth agency helping businesses grow online through Website Design & Development, Search Engine Optimisation (SEO), Social Media Marketing & Management, Content Writing & Creative, Video Editing, and AI Video Production.",
+          "Brands Nerve is a creative digital growth agency helping businesses grow online through Website Design & Development, Search Engine Optimisation (SEO), Social Media Marketing & Management, Content Writing & Creative, Video Editing, and AI Video Production.",
         slogan: SITE_BRAND.tagline,
         url: SITE_BRAND.siteUrl,
         telephone: SITE_BRAND.phone,
@@ -41,7 +41,7 @@ export function StructuredData() {
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Brand Nerve Digital Growth Services",
+          name: "Brands Nerve Digital Growth Services",
           itemListElement: SERVICES.map((service) => ({
             "@type": "Offer",
             name: `${service.title} — ${service.packageName}`,
