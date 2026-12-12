@@ -46,29 +46,16 @@ export function Footer() {
 
       <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Main multi-column footer grid */}
-        <div className="grid gap-12 pb-16 lg:grid-cols-12 lg:gap-8">
+        <div className="grid gap-10 pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: Brand summary & primary action */}
-          <div className="lg:col-span-5">
+          <div className="sm:col-span-2 lg:col-span-4">
             <BrandLogo variant="stacked" />
-            <p className="mt-5 max-w-[44ch] text-[15px] leading-[1.8] text-[var(--bn-muted)]">
+            <p className="mt-5 max-w-[40ch] text-[15px] leading-[1.8] text-[var(--bn-muted)]">
               {FOOTER_COPY.description}
             </p>
             <p className="mt-4 text-xs font-medium tracking-[0.04em] text-[var(--bn-subtle)]">
               {HERO_COPY.smallLine}
             </p>
-            <div className="mt-5 flex flex-col gap-2.5 text-sm text-[var(--bn-text-secondary)]">
-              <a
-                href={SITE_BRAND.phoneHref}
-                className="inline-flex w-fit items-center gap-2.5 transition-colors hover:text-[var(--bn-gold)]"
-              >
-                <Phone className="h-4 w-4 shrink-0 text-[var(--bn-gold)]" aria-hidden="true" />
-                <span>{SITE_BRAND.phone}</span>
-              </a>
-              <div className="inline-flex items-start gap-2.5 text-[var(--bn-muted)]">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bn-gold)]" aria-hidden="true" />
-                <span>{SITE_BRAND.address}</span>
-              </div>
-            </div>
             <div className="mt-7">
               <Link
                 href="/contact"
@@ -88,7 +75,7 @@ export function Footer() {
           </div>
 
           {/* Column 2: Explore */}
-          <div className="sm:col-span-1 lg:col-span-2 lg:col-start-7">
+          <div className="sm:col-span-1 lg:col-span-2">
             <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--bn-gold)]">
               Explore
             </h2>
@@ -111,7 +98,8 @@ export function Footer() {
           </div>
 
           {/* Column 3: Capabilities */}
-          <div className="lg:col-span-3">
+          {/* Column 3: Capabilities */}
+          <div className="sm:col-span-1 lg:col-span-3">
             <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--bn-gold)]">
               Capabilities
             </h2>
@@ -133,8 +121,36 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Back to top control */}
-          <div className="flex items-start lg:col-span-1 lg:justify-end">
+          {/* Column 4: Contact */}
+          <div className="sm:col-span-1 lg:col-span-2">
+            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--bn-gold)]">
+              Contact
+            </h2>
+            <ul className="mt-5 space-y-4">
+              <li>
+                <a
+                  href={SITE_BRAND.phoneHref}
+                  className="group inline-flex items-center gap-2.5 text-[15px] font-medium text-[var(--bn-text-secondary)] transition-colors hover:text-[var(--bn-gold)]"
+                >
+                  <Phone
+                    className="h-4 w-4 shrink-0 text-[var(--bn-gold)]"
+                    aria-hidden="true"
+                  />
+                  <span>{SITE_BRAND.phone}</span>
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-[var(--bn-muted)]">
+                <MapPin
+                  className="mt-1 h-4 w-4 shrink-0 text-[var(--bn-gold)]"
+                  aria-hidden="true"
+                />
+                <span>{SITE_BRAND.address}</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 5: Back to top control */}
+          <div className="flex items-start sm:col-span-1 sm:justify-end lg:col-span-1 lg:justify-end">
             <button
               type="button"
               onClick={scrollToTop}
