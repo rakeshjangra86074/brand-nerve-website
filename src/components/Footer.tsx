@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { Fragment, useRef, useState, type PointerEvent } from "react";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, MapPin, Phone } from "lucide-react";
 import {
   FOOTER_COPY,
   FOOTER_LINKS,
   HERO_COPY,
   NAV_LINKS,
   SERVICES,
+  SITE_BRAND,
 } from "@/lib/site-data";
 import { BrandLogo } from "./BrandLogo";
 import { useTheme } from "./ThemeProvider";
@@ -55,6 +56,19 @@ export function Footer() {
             <p className="mt-4 text-xs font-medium tracking-[0.04em] text-[var(--bn-subtle)]">
               {HERO_COPY.smallLine}
             </p>
+            <div className="mt-5 flex flex-col gap-2.5 text-sm text-[var(--bn-text-secondary)]">
+              <a
+                href={SITE_BRAND.phoneHref}
+                className="inline-flex w-fit items-center gap-2.5 transition-colors hover:text-[var(--bn-gold)]"
+              >
+                <Phone className="h-4 w-4 shrink-0 text-[var(--bn-gold)]" aria-hidden="true" />
+                <span>{SITE_BRAND.phone}</span>
+              </a>
+              <div className="inline-flex items-start gap-2.5 text-[var(--bn-muted)]">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bn-gold)]" aria-hidden="true" />
+                <span>{SITE_BRAND.address}</span>
+              </div>
+            </div>
             <div className="mt-7">
               <Link
                 href="/contact"

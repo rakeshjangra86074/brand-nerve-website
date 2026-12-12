@@ -108,6 +108,16 @@ export const SITE_BRAND = {
   tagline: "Clear thinking. Distinctive creative. Digital built to move you forward.",
   siteUrl: "https://brand-nerve-website.vercel.app",
   areaServed: ["India", "Worldwide"],
+  phone: "+91-9588798848",
+  phoneHref: "tel:+919588798848",
+  address: "Sector 11, Gurugram-Haryana 122001",
+  structuredAddress: {
+    streetAddress: "Sector 11",
+    addressLocality: "Gurugram",
+    addressRegion: "Haryana",
+    postalCode: "122001",
+    addressCountry: "IN",
+  },
 } as const;
 
 export const NAV_LINKS = [

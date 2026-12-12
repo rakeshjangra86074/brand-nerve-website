@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
 import { SectionDivider } from "@/components/SectionDivider";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { Section3DScene } from "@/components/Section3DScene";
-import { CONTACT_COPY } from "@/lib/site-data";
+import { CONTACT_COPY, SITE_BRAND } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Contact Us — Start Your Digital Project",
@@ -60,6 +61,43 @@ export default function ContactPage() {
                     <span>{pillar.text}</span>
                   </div>
                 ))}
+              </div>
+
+              <div className="mt-8 grid gap-4 border-t border-[var(--bn-border)] pt-7 sm:grid-cols-2">
+                <a
+                  href={SITE_BRAND.phoneHref}
+                  style={{ boxShadow: "var(--bn-card-shadow)" }}
+                  className="group flex items-start gap-3.5 rounded-2xl border border-[var(--bn-border)] bg-[var(--bn-card)]/90 p-4 transition-all hover:border-[var(--bn-gold)]/60"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--bn-gold-border)] bg-[var(--bn-gold-soft)] text-[var(--bn-gold)]">
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--bn-subtle)]">
+                      Phone / Call
+                    </div>
+                    <div className="mt-1 text-[15px] font-semibold text-[var(--bn-text)] transition-colors group-hover:text-[var(--bn-gold)]">
+                      {SITE_BRAND.phone}
+                    </div>
+                  </div>
+                </a>
+
+                <div
+                  style={{ boxShadow: "var(--bn-card-shadow)" }}
+                  className="flex items-start gap-3.5 rounded-2xl border border-[var(--bn-border)] bg-[var(--bn-card)]/90 p-4"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--bn-gold-border)] bg-[var(--bn-gold-soft)] text-[var(--bn-gold)]">
+                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--bn-subtle)]">
+                      Office Address
+                    </div>
+                    <div className="mt-1 text-[14.5px] font-medium leading-snug text-[var(--bn-text)]">
+                      {SITE_BRAND.address}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
