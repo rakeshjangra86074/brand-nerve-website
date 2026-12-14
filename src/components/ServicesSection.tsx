@@ -53,13 +53,13 @@ export function ServicesSection({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="flex flex-wrap justify-center gap-6">
           {SERVICES.map((service) => (
               <article
                 key={service.slug}
                 id={service.slug}
                 style={{ boxShadow: "var(--bn-card-shadow)" }}
-                className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[var(--bn-border)] bg-[var(--bn-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--bn-gold)]/60"
+                className="group flex w-full flex-col overflow-hidden rounded-[22px] border border-[var(--bn-border)] bg-[var(--bn-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--bn-gold)]/60 md:w-[calc(50%-0.75rem)] xl:w-[calc(25%-1.125rem)]"
               >
                 <div className="relative aspect-[16/9.5] w-full overflow-hidden border-b border-[var(--bn-border)] bg-[#0A0A0A]">
                   <img

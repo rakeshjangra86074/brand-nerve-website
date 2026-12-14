@@ -50,12 +50,12 @@ export function HomeServicesOverviewSection({
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-wrap justify-center gap-6">
           {SERVICES.map((service) => (
             <article
               key={service.slug}
               style={{ boxShadow: "var(--bn-card-shadow)" }}
-              className="group flex h-full flex-col rounded-[22px] border border-[var(--bn-border)] bg-[var(--bn-card)]/95 p-6 backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-[var(--bn-gold)]/60 sm:p-7"
+              className="group flex w-full flex-col rounded-[22px] border border-[var(--bn-border)] bg-[var(--bn-card)]/95 p-6 backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-[var(--bn-gold)]/60 sm:p-7 md:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center rounded-full border border-[var(--bn-gold-border)] bg-[var(--bn-gold-soft)] px-3 py-1 text-xs font-bold tracking-[0.12em] text-[var(--bn-gold)]">

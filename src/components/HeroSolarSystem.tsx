@@ -9,7 +9,6 @@ import {
   Search,
   Share2,
   Sparkles,
-  TrendingUp,
 } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
@@ -65,18 +64,8 @@ const MARKETING_TOOLS: MarketingToolOrbit[] = [
     tiltX: -0.34,
     tiltZ: 0.24,
     speed: -0.24,
-    startAngle: 0.85,
+    startAngle: 1.15,
     Icon: Share2,
-  },
-  {
-    id: "performance",
-    label: "Performance Marketing",
-    orbitRadius: 208,
-    tiltX: -0.34,
-    tiltZ: 0.24,
-    speed: -0.24,
-    startAngle: 2.95,
-    Icon: TrendingUp,
   },
   {
     id: "content",
@@ -85,7 +74,7 @@ const MARKETING_TOOLS: MarketingToolOrbit[] = [
     tiltX: -0.34,
     tiltZ: 0.24,
     speed: -0.24,
-    startAngle: 5.05,
+    startAngle: 4.28,
     Icon: PenTool,
   },
   {
@@ -95,7 +84,7 @@ const MARKETING_TOOLS: MarketingToolOrbit[] = [
     tiltX: 0.28,
     tiltZ: 0.16,
     speed: 0.18,
-    startAngle: 1.15,
+    startAngle: 0.65,
     Icon: Palette,
   },
   {
@@ -105,7 +94,7 @@ const MARKETING_TOOLS: MarketingToolOrbit[] = [
     tiltX: 0.28,
     tiltZ: 0.16,
     speed: 0.18,
-    startAngle: 3.25,
+    startAngle: 2.74,
     Icon: Film,
   },
   {
@@ -115,7 +104,7 @@ const MARKETING_TOOLS: MarketingToolOrbit[] = [
     tiltX: 0.28,
     tiltZ: 0.16,
     speed: 0.18,
-    startAngle: 5.35,
+    startAngle: 4.84,
     Icon: Sparkles,
   },
 ];

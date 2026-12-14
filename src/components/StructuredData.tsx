@@ -16,7 +16,7 @@ export function StructuredData() {
         "@id": organizationId,
         name: SITE_BRAND.name,
         description:
-          "Brands Nerve is a creative digital growth agency helping businesses grow online through Website Design & Development, Search Engine Optimisation (SEO), Social Media Marketing & Management, Performance Marketing, Content Writing & Creative, Graphic Design, Video Editing, and AI Video Production.",
+          "Brands Nerve is a creative digital growth agency helping businesses grow online through Website Design & Development, Search Engine Optimisation (SEO), Social Media Marketing & Management, Content Writing & Creative, Graphic Design, Video Editing, and AI Video Production.",
         slogan: SITE_BRAND.tagline,
         url: SITE_BRAND.siteUrl,
         telephone: SITE_BRAND.phone,
@@ -35,7 +35,6 @@ export function StructuredData() {
           "Website Design & Development",
           "Search Engine Optimisation (SEO)",
           "Social Media Marketing & Management",
-          "Performance Marketing",
           "Content Writing & Creative",
           "Graphic Design",
           "Video Editing",

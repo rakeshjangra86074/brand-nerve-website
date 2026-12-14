@@ -142,11 +142,11 @@ export const HERO_COPY = {
   headlineLead: "Make your brand",
   headlineAccent: "impossible to overlook.",
   supportingParagraphs: [
-    "Brands Nerve is a creative digital growth agency helping businesses build a stronger online presence through strategic social media marketing, performance marketing, SEO, website development, graphic design, content creation, and AI-powered video production.",
+    "Brands Nerve is a creative digital growth agency helping businesses build a stronger online presence through strategic social media marketing, SEO, website development, graphic design, content creation, and AI-powered video production.",
     "We combine creative thinking, digital expertise, and marketing strategy to help brands improve visibility, connect with their audience, and create meaningful business opportunities.",
   ],
   supportingText:
-    "Brands Nerve is a creative digital growth agency helping businesses build a stronger online presence through strategic social media marketing, performance marketing, SEO, website development, graphic design, content creation, and AI-powered video production.",
+    "Brands Nerve is a creative digital growth agency helping businesses build a stronger online presence through strategic social media marketing, SEO, website development, graphic design, content creation, and AI-powered video production.",
   primaryCta: {
     label: "Let’s Grow Your Business",
     href: "/contact",
@@ -174,7 +174,7 @@ export const HOME_SERVICES_OVERVIEW_COPY = {
   headingLead: "Everything your brand needs",
   headingAccent: "to grow digitally.",
   intro:
-    "Eight focused digital capabilities designed to strengthen visibility, sharpen your visual presence, and turn attention into qualified business enquiries.",
+    "Seven focused digital capabilities designed to strengthen visibility, sharpen your visual presence, and turn attention into qualified business enquiries.",
 } as const;
 
 export const SERVICES_SECTION_COPY = {
@@ -182,7 +182,7 @@ export const SERVICES_SECTION_COPY = {
   headingLead: "Clear digital packages,",
   headingAccent: "transparent starting prices.",
   intro:
-    "Explore Website Design, SEO, Social Media Marketing, Performance Marketing, Content Writing, Graphic Design, Video Editing, and AI Video Production—each clearly scoped around your goals and budget.",
+    "Explore Website Design, SEO, Social Media Marketing, Content Writing, Graphic Design, Video Editing, and AI Video Production—each clearly scoped around your goals and budget.",
 } as const;
 
 export const SERVICES: ServiceItem[] = [
@@ -299,44 +299,6 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     number: "04",
-    slug: "performance-marketing",
-    title: "Performance Marketing",
-    seoTitle: "Meta & Google Ads Campaign Management",
-    valueProposition:
-      "Reach high-intent buyers faster with structured, measurable paid ad campaigns.",
-    shortExplanation:
-      "Targeted Meta and Google Ads setup, audience structuring, creative testing, and clear monthly reporting.",
-    packageName: "Performance Starter",
-    startingPrice: "₹12,000",
-    priceSuffix: "per month",
-    description:
-      "Focused Meta and Google Ads campaign management built around your commercial priorities—structuring audiences, ad copy, landing-page alignment, and weekly optimisations to attract relevant leads without wasted ad spend.",
-    problemSolved:
-      "Stops guesswork ad boosting and poorly targeted campaigns that drain budget without bringing qualified enquiries.",
-    deliverables: [
-      "Meta & Google Ads account review and setup",
-      "Audience targeting and campaign structure",
-      "Ad copy variations and creative guidance",
-      "Conversion tracking and pixel verification",
-      "Ongoing bid & budget optimisation",
-      "Monthly performance report",
-    ],
-    keyBenefits: [
-      "Clear campaign structure focused on qualified lead or inquiry intent",
-      "Consistent monitoring to reduce wasted clicks and refine targeting",
-      "Transparent monthly reporting separating ad spend from management fees",
-    ],
-    idealClients:
-      "Clinics, local service providers, real estate businesses, e-commerce stores, and founders scaling customer acquisition.",
-    note: "Ad spend / media budget is paid directly to Meta or Google and is not included in the management fee.",
-    ctaLabel: "Discuss Performance Ads",
-    overviewCtaLabel: "Explore Performance Ads",
-    image: "/images/home/service-performance-marketing.jpg",
-    imageAlt:
-      "Performance marketing strategist reviewing digital ad campaign metrics and planning sheets on a laptop at a sunlit desk",
-  },
-  {
-    number: "05",
     slug: "content-creative",
     title: "Content Writing & Creative",
     seoTitle: "Website Copywriting, SEO Content & Brand Messaging",
@@ -370,7 +332,7 @@ export const SERVICES: ServiceItem[] = [
       "Creative studio production setup with cinema camera, soft lighting, and content planning storyboards",
   },
   {
-    number: "06",
+    number: "05",
     slug: "graphic-design",
     title: "Graphic Design",
     seoTitle: "Marketing Graphics, Social Creatives & Brand Collateral",
@@ -406,7 +368,7 @@ export const SERVICES: ServiceItem[] = [
       "Minimalist sunlit graphic design workspace with layered paper swatches, layouts, ruler, and pencil",
   },
   {
-    number: "07",
+    number: "06",
     slug: "video-editing",
     title: "Professional Video Editing",
     seoTitle: "YouTube Video Editing, Reels & Shorts Post-Production",
@@ -444,7 +406,7 @@ export const SERVICES: ServiceItem[] = [
       "Video editor cutting a timeline sequence with studio monitor, keyboard, and headphones in natural light",
   },
   {
-    number: "08",
+    number: "07",
     slug: "ai-videos",
     title: "AI Video Production",
     seoTitle: "AI-Powered Promotional & Explainer Video Creation",
@@ -489,7 +451,7 @@ export const SERVICES_PAGE_HERO_COPY = {
   eyebrow: "Brands Nerve · Services & Pricing",
   title: "Digital services built to earn attention and trust.",
   subtitle:
-    "Website design, SEO, social media, performance marketing, content writing, graphic design, video editing, and AI video production—clearly scoped around your goals and budget.",
+    "Website design, SEO, social media marketing, content writing, graphic design, video editing, and AI video production—clearly scoped around your goals and budget.",
 } as const;
 
 export const SERVICES_PAGE_APPROACH_COPY = {
@@ -545,7 +507,6 @@ export const MARQUEE_ITEMS: MarqueeLinkItem[] = [
     label: "Social Media Marketing",
     href: "/work?category=Social+Media+Marketing#work-showcase",
   },
-  { label: "Performance Marketing", href: "/services#performance-marketing" },
   {
     label: "Content & Creative",
     href: "/work?category=Content+%26+Creative#work-showcase",
@@ -1243,7 +1204,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "faq-services",
     question: "What services does Brands Nerve provide?",
     answer:
-      "Brands Nerve provides eight core creative and digital growth services: Website Design & Development, Search Engine Optimisation (SEO), Social Media Marketing & Management, Performance Marketing (Meta & Google Ads), Content Writing & Creative, Graphic Design, Professional Video Editing, and AI Video Production.",
+      "Brands Nerve provides seven core creative and digital growth services: Website Design & Development, Search Engine Optimisation (SEO), Social Media Marketing & Management, Content Writing & Creative, Graphic Design, Professional Video Editing, and AI Video Production.",
   },
   {
     id: "faq-clients",
@@ -1294,16 +1255,10 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Our Graphic Starter package starts at ₹5,000 per project and covers up to five custom marketing creatives—such as social media visuals, campaign banners, YouTube thumbnails, or promotional collateral—aligned with your brand typography and colours across two revision rounds.",
   },
   {
-    id: "faq-performance-marketing",
-    question: "Do you manage paid ads through Performance Marketing?",
-    answer:
-      "Yes. Our Performance Starter service starts at ₹12,000 per month and includes Meta and Google Ads campaign setup, audience structuring, ad copy variations, conversion tracking verification, ongoing optimisation, and monthly reporting. Paid ad spend is paid directly to Meta or Google.",
-  },
-  {
     id: "faq-pricing",
     question: "How much do Brands Nerve services cost?",
     answer:
-      "Starting estimates are Website Design from ₹25,000, SEO from ₹10,000 per month, Social Media Marketing from ₹12,000 per month, Performance Marketing from ₹12,000 per month (ad spend excluded), Content & Creative from ₹8,000, Graphic Design from ₹5,000, Video Editing from ₹1,500 per video, and AI Videos from ₹3,000 per video. Final pricing depends on project scope and is confirmed before work begins.",
+      "Starting estimates are Website Design from ₹25,000, SEO from ₹10,000 per month, Social Media Marketing from ₹12,000 per month, Content & Creative from ₹8,000, Graphic Design from ₹5,000, Video Editing from ₹1,500 per video, and AI Videos from ₹3,000 per video. Final pricing depends on project scope and is confirmed before work begins.",
   },
   {
     id: "faq-start",
@@ -1350,5 +1305,5 @@ export const HOME_FINAL_CTA_COPY = {
 
 export const FOOTER_COPY = {
   description:
-    "Brands Nerve is a creative digital growth agency helping businesses build clearer brands and stronger digital experiences through website design, SEO, social media marketing, performance marketing, content writing, graphic design, video editing, and AI video production.",
+    "Brands Nerve is a creative digital growth agency helping businesses build clearer brands and stronger digital experiences through website design, SEO, social media marketing, content writing, graphic design, video editing, and AI video production.",
 } as const;
