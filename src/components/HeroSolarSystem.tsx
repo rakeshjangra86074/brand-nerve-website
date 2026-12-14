@@ -4,10 +4,12 @@ import { useEffect, useRef } from "react";
 import {
   Film,
   Globe,
+  Palette,
   PenTool,
   Search,
   Share2,
   Sparkles,
+  TrendingUp,
 } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
@@ -63,8 +65,18 @@ const MARKETING_TOOLS: MarketingToolOrbit[] = [
     tiltX: -0.34,
     tiltZ: 0.24,
     speed: -0.24,
-    startAngle: 1.15,
+    startAngle: 0.85,
     Icon: Share2,
+  },
+  {
+    id: "performance",
+    label: "Performance Marketing",
+    orbitRadius: 208,
+    tiltX: -0.34,
+    tiltZ: 0.24,
+    speed: -0.24,
+    startAngle: 2.95,
+    Icon: TrendingUp,
   },
   {
     id: "content",
@@ -73,8 +85,18 @@ const MARKETING_TOOLS: MarketingToolOrbit[] = [
     tiltX: -0.34,
     tiltZ: 0.24,
     speed: -0.24,
-    startAngle: 4.28,
+    startAngle: 5.05,
     Icon: PenTool,
+  },
+  {
+    id: "graphic-design",
+    label: "Graphic Design",
+    orbitRadius: 244,
+    tiltX: 0.28,
+    tiltZ: 0.16,
+    speed: 0.18,
+    startAngle: 1.15,
+    Icon: Palette,
   },
   {
     id: "video",
@@ -83,7 +105,7 @@ const MARKETING_TOOLS: MarketingToolOrbit[] = [
     tiltX: 0.28,
     tiltZ: 0.16,
     speed: 0.18,
-    startAngle: 2.05,
+    startAngle: 3.25,
     Icon: Film,
   },
   {
@@ -93,7 +115,7 @@ const MARKETING_TOOLS: MarketingToolOrbit[] = [
     tiltX: 0.28,
     tiltZ: 0.16,
     speed: 0.18,
-    startAngle: 5.18,
+    startAngle: 5.35,
     Icon: Sparkles,
   },
 ];

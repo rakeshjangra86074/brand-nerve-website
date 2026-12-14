@@ -53,16 +53,13 @@ export function ServicesSection({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-6">
-          {SERVICES.map((service) => {
-            const spanClass = "md:col-span-3 lg:col-span-2";
-
-            return (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {SERVICES.map((service) => (
               <article
                 key={service.slug}
                 id={service.slug}
                 style={{ boxShadow: "var(--bn-card-shadow)" }}
-                className={`group flex h-full flex-col overflow-hidden rounded-[22px] border border-[var(--bn-border)] bg-[var(--bn-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--bn-gold)]/60 ${spanClass}`}
+                className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[var(--bn-border)] bg-[var(--bn-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--bn-gold)]/60"
               >
                 <div className="relative aspect-[16/9.5] w-full overflow-hidden border-b border-[var(--bn-border)] bg-[#0A0A0A]">
                   <img
@@ -75,7 +72,7 @@ export function ServicesSection({
                   </span>
                 </div>
 
-                <div className="flex flex-grow flex-col p-6 sm:p-8">
+                <div className="flex flex-grow flex-col p-6">
                   <h3 className="text-2xl font-semibold leading-snug text-[var(--bn-text)]">
                     {service.title}
                   </h3>
@@ -177,8 +174,7 @@ export function ServicesSection({
                   </div>
                 </div>
               </article>
-            );
-          })}
+          ))}
         </div>
 
         {/* Starting Price Note */}

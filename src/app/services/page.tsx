@@ -11,14 +11,16 @@ import {
 } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Services — Website Design, SEO, Social Media & Video",
+  title: "Services — Website Design, SEO, Social, Performance Ads & Graphic Design",
   description:
-    "Explore Brands Nerve services & starting INR pricing: Website Design (₹25,000), SEO (₹10,000/mo), Social Media Marketing (₹12,000/mo), Content Writing (₹8,000), Video Editing (₹1,500), and AI Videos (₹3,000).",
+    "Explore Brands Nerve services & starting INR pricing: Website Design (₹25,000), SEO (₹10,000/mo), Social Media (₹12,000/mo), Performance Marketing (₹12,000/mo), Content Writing (₹8,000), Graphic Design (₹5,000), Video Editing (₹1,500), and AI Videos (₹3,000).",
   keywords: [
     "Website Design Services",
     "SEO Services",
     "Social Media Marketing",
+    "Performance Marketing",
     "Content Writing Services",
+    "Graphic Design Services",
     "Video Editing Services",
     "AI Video Production",
   ],

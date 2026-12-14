@@ -9,7 +9,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 const BUDGET_OPTIONS = [
   "Prefer to discuss first",
-  "₹1,500 – ₹10,000 (Video Editing / Content Starter)",
+  "₹1,500 – ₹10,000 (Video Editing / Graphic Design / Content Starter)",
   "₹10,000 – ₹25,000 (Monthly SEO / Social / Website Starter)",
   "₹25,000 – ₹50,000 (Website Design + SEO Foundations)",
   "₹50,000+ (Multi-Channel Digital Growth Partnership)",

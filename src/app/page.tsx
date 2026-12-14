@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     absolute: "Brands Nerve | Creative Digital Growth Agency",
   },
   description:
-    "Brands Nerve is a creative digital growth agency offering website design, SEO, social media marketing, content writing, video editing, and AI video production.",
+    "Brands Nerve is a creative digital growth agency offering website design, SEO, social media marketing, performance marketing, content writing, graphic design, video editing, and AI video production.",
   alternates: {
     canonical: "/",
   },

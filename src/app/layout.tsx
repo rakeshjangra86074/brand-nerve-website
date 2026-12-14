@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | Brands Nerve",
   },
   description:
-    "Brands Nerve is a creative digital growth agency helping businesses grow online with website design, SEO, social media marketing, content writing, video editing, and AI video production.",
+    "Brands Nerve is a creative digital growth agency helping businesses grow online with website design, SEO, social media marketing, performance marketing, content writing, graphic design, video editing, and AI video production.",
   keywords: [
     "Brands Nerve",
     "Creative Digital Growth Agency",
@@ -29,7 +29,9 @@ export const metadata: Metadata = {
     "Website Design Services",
     "SEO Services",
     "Social Media Marketing",
+    "Performance Marketing",
     "Content Writing Services",
+    "Graphic Design Services",
     "Video Editing Services",
     "AI Video Production",
   ],
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
     siteName: SITE_BRAND.name,
     title: "Brands Nerve | Creative Digital Growth Agency",
     description:
-      "Clear thinking. Distinctive creative. Websites, SEO, social media, content writing, video editing, and AI videos built to move your business forward.",
+      "Clear thinking. Distinctive creative. Websites, SEO, social media, performance marketing, content writing, graphic design, video editing, and AI videos built to move your business forward.",
     url: SITE_BRAND.siteUrl,
   },
   twitter: {
