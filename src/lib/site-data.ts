@@ -145,7 +145,7 @@ export const SOCIAL_LINKS = [
   {
     id: "instagram",
     label: "Instagram",
-    href: "https://www.instagram.com/brand_nerve/",
+    href: "https://www.instagram.com/brands_nerve/",
   },
   {
     id: "facebook",

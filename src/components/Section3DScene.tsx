@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { SOCIAL_LINKS } from "@/lib/site-data";
 import { useTheme } from "./ThemeProvider";
+
+const CLICKABLE_SOCIAL_MAP: Partial<
+  Record<SocialPlatform, { label: string; href: string }>
+> = Object.fromEntries(
+  SOCIAL_LINKS.map((item) => [item.id, { label: item.label, href: item.href }])
+);
 
 export type Section3DVariant =
   | "intro"
@@ -906,10 +913,10 @@ export function Section3DScene({
   return (
     <div
       ref={containerRef}
-      aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 z-0 overflow-hidden ${className}`}
+      className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
       style={
         {
+          zIndex: 20,
           "--bn-px": "0",
           "--bn-py": "0",
         } as React.CSSProperties
@@ -922,11 +929,45 @@ export function Section3DScene({
             : badge.floatVariant === "b"
               ? "bn-social-float-b"
               : "bn-social-float-c";
+        const socialLink = CLICKABLE_SOCIAL_MAP[badge.platform];
+
+        const tileStyle: React.CSSProperties = {
+          animationDelay: `${badge.delaySeconds}s`,
+          boxShadow: isLight
+            ? "inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 5px 0 rgba(184, 137, 24, 0.2), 0 16px 32px rgba(20, 19, 16, 0.08)"
+            : "inset 0 1px 1px rgba(255, 240, 185, 0.16), 0 5px 0 rgba(212, 175, 55, 0.22), 0 18px 34px rgba(0, 0, 0, 0.55)",
+        };
+
+        const tileBaseClasses = `${floatClass} ${badge.sizeClass} relative flex items-center justify-center rounded-[18px] border backdrop-blur-xs ${
+          isLight
+            ? "border-[#B88918]/35 bg-gradient-to-br from-[#FFFFFF] via-[#FAF7EF] to-[#EFE6D2] text-[#A4760F]"
+            : "border-[#D4AF37]/35 bg-gradient-to-br from-[#1D1B16] via-[#151411] to-[#0D0C0A] text-[#E5C158]"
+        }`;
+
+        const tileInner = (
+          <>
+            {/* Top-left specular highlight rim */}
+            <span
+              className={`pointer-events-none absolute inset-[2px] rounded-[15px] border ${
+                isLight ? "border-white/75" : "border-[#F4DC8B]/10"
+              }`}
+            />
+            <SocialIconGlyph
+              platform={badge.platform}
+              className={`relative z-10 ${badge.iconSizeClass} drop-shadow-xs`}
+            />
+          </>
+        );
 
         return (
           <div
             key={badge.id}
-            className={`absolute ${badge.positionClass} ${badge.opacityClass} items-center justify-center`}
+            aria-hidden={socialLink ? undefined : "true"}
+            className={`absolute ${badge.positionClass} ${badge.opacityClass} items-center justify-center ${
+              socialLink
+                ? "transition-opacity duration-200 hover:opacity-100"
+                : "pointer-events-none"
+            }`}
             style={{
               perspective: "700px",
               transform: `translate3d(calc(var(--bn-px, 0) * ${badge.depth}px), calc(var(--bn-py, 0) * ${badge.depth}px), 0)`,
@@ -944,30 +985,23 @@ export function Section3DScene({
             />
 
             {/* Extruded 3D Social Media Icon Tile */}
-            <div
-              className={`${floatClass} ${badge.sizeClass} relative flex items-center justify-center rounded-[18px] border backdrop-blur-xs ${
-                isLight
-                  ? "border-[#B88918]/35 bg-gradient-to-br from-[#FFFFFF] via-[#FAF7EF] to-[#EFE6D2] text-[#A4760F]"
-                  : "border-[#D4AF37]/35 bg-gradient-to-br from-[#1D1B16] via-[#151411] to-[#0D0C0A] text-[#E5C158]"
-              }`}
-              style={{
-                animationDelay: `${badge.delaySeconds}s`,
-                boxShadow: isLight
-                  ? "inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 5px 0 rgba(184, 137, 24, 0.2), 0 16px 32px rgba(20, 19, 16, 0.08)"
-                  : "inset 0 1px 1px rgba(255, 240, 185, 0.16), 0 5px 0 rgba(212, 175, 55, 0.22), 0 18px 34px rgba(0, 0, 0, 0.55)",
-              }}
-            >
-              {/* Top-left specular highlight rim */}
-              <span
-                className={`pointer-events-none absolute inset-[2px] rounded-[15px] border ${
-                  isLight ? "border-white/75" : "border-[#F4DC8B]/10"
-                }`}
-              />
-              <SocialIconGlyph
-                platform={badge.platform}
-                className={`relative z-10 ${badge.iconSizeClass} drop-shadow-xs`}
-              />
-            </div>
+            {socialLink ? (
+              <a
+                href={socialLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit Brands Nerve on ${socialLink.label}`}
+                title={`Visit Brands Nerve on ${socialLink.label}`}
+                className={`${tileBaseClasses} pointer-events-auto cursor-pointer transition-all duration-200 hover:scale-110 hover:border-[var(--bn-gold)] hover:shadow-[0_14px_30px_rgba(184,137,24,0.28)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bn-gold)]`}
+                style={tileStyle}
+              >
+                {tileInner}
+              </a>
+            ) : (
+              <div className={tileBaseClasses} style={tileStyle}>
+                {tileInner}
+              </div>
+            )}
           </div>
         );
       })}

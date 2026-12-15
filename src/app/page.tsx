@@ -18,10 +18,10 @@ import {
 import { buildFaqSchema, createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Brands Nerve | Creative Digital Growth Agency",
+  title: "Digital Marketing & Creative Studio | Brand Nerve",
   absoluteTitle: true,
   description:
-    "Brands Nerve is a creative digital growth agency in Gurugram, India offering website design, SEO & GEO, social media marketing, content writing, graphic design, video editing, and AI video production.",
+    "Brand Nerve helps businesses grow online with professional website design, SEO, social media marketing, graphic design, content creation and video production.",
   path: "/",
   keywords: [
     "Brands Nerve",
