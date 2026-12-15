@@ -10,6 +10,7 @@ import {
   NAV_LINKS,
   SERVICES,
   SITE_BRAND,
+  SOCIAL_LINKS,
 } from "@/lib/site-data";
 import { BrandLogo } from "./BrandLogo";
 import { useTheme } from "./ThemeProvider";
@@ -147,6 +148,71 @@ export function Footer() {
                 <span>{SITE_BRAND.address}</span>
               </li>
             </ul>
+
+            <div className="mt-7">
+              <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--bn-gold)]">
+                Follow Us
+              </h3>
+              <div className="mt-3.5 flex items-center gap-3">
+                {SOCIAL_LINKS.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Brands Nerve on ${item.label}`}
+                    title={item.label}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--bn-border)] bg-[var(--bn-card)]/80 text-[var(--bn-text)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--bn-gold)] hover:bg-[var(--bn-gold-soft)] hover:text-[var(--bn-gold)]"
+                  >
+                    {item.id === "instagram" && (
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.85"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-4.5 w-4.5"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="3" width="18" height="18" rx="5.2" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+                      </svg>
+                    )}
+                    {item.id === "facebook" && (
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="h-4.5 w-4.5"
+                        aria-hidden="true"
+                      >
+                        <path d="M13.5 21v-7.5h2.52l.38-2.92H13.5V8.72c0-.85.24-1.43 1.46-1.43h1.56V4.68A20.8 20.8 0 0 0 14.25 4.56c-2.25 0-3.79 1.37-3.79 3.9v2.12H7.9v2.92h2.56V21h3.04Z" />
+                      </svg>
+                    )}
+                    {item.id === "youtube" && (
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="h-4.5 w-4.5"
+                        aria-hidden="true"
+                      >
+                        <rect
+                          x="2.2"
+                          y="4.8"
+                          width="19.6"
+                          height="14.4"
+                          rx="4.2"
+                          stroke="currentColor"
+                          strokeWidth="1.85"
+                        />
+                        <path d="M10.2 9.1L15.6 12L10.2 14.9V9.1Z" fill="currentColor" />
+                      </svg>
+                    )}
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Column 5: Back to top control */}

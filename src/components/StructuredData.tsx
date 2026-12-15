@@ -1,4 +1,4 @@
-import { FAQ_ITEMS, SERVICES, SITE_BRAND } from "@/lib/site-data";
+import { FAQ_ITEMS, SERVICES, SITE_BRAND, SOCIAL_LINKS } from "@/lib/site-data";
 
 function parseInrNumeric(price: string): string {
   return price.replace(/[^0-9]/g, "");
@@ -19,6 +19,7 @@ export function StructuredData() {
           "Brands Nerve is a creative digital growth agency helping businesses grow online through Website Design & Development, Search Engine Optimisation (SEO), Social Media Marketing & Management, Content Writing & Creative, Graphic Design, Video Editing, and AI Video Production.",
         slogan: SITE_BRAND.tagline,
         url: SITE_BRAND.siteUrl,
+        sameAs: SOCIAL_LINKS.map((item) => item.href),
         telephone: SITE_BRAND.phone,
         address: {
           "@type": "PostalAddress",

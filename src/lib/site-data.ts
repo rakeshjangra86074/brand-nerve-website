@@ -137,6 +137,24 @@ export const FOOTER_LINKS = [
   { label: "Privacy", href: "/contact#privacy-note" },
 ] as const;
 
+export const SOCIAL_LINKS = [
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/brand_nerve/",
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61597611595148",
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    href: "https://www.youtube.com/@brandsnerve",
+  },
+] as const;
+
 export const HERO_COPY = {
   eyebrow: "BRANDS NERVE · CREATIVE DIGITAL GROWTH AGENCY",
   headlineLead: "Make your brand",
