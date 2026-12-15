@@ -216,13 +216,14 @@ export const SERVICES: ServiceItem[] = [
     shortExplanation:
       "Mobile-responsive business websites and landing pages designed for clarity, credibility, and effortless contact.",
     packageName: "Website Essentials",
-    startingPrice: "₹25,000",
+    startingPrice: "₹5,000",
+    priceSuffix: "per page",
     description:
       "A clear, modern, responsive website designed around your customers—combining thoughtful navigation, clean visual hierarchy, and on-page search foundations so visitors immediately grasp what you do and how to reach you.",
     problemSolved:
       "Replaces outdated layouts, confusing navigation, and slow mobile pages that cost your business credibility and enquiries.",
     deliverables: [
-      "Up to five pages",
+      "Custom responsive page design & build (per page)",
       "Mobile-friendly design",
       "Contact form",
       "Basic on-page SEO setup",
@@ -1236,7 +1237,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "faq-websites",
     question: "Do you design custom business websites?",
     answer:
-      "Yes. Our Website Design & Development service creates custom, mobile-responsive websites (up to five pages in the Website Essentials package) featuring clear navigation, contact forms, social links, basic on-page SEO setup, and two revision rounds.",
+      "Yes. Our Website Design & Development service creates custom, mobile-responsive websites starting at ₹5,000 per page—featuring clear navigation, contact forms, social links, basic on-page SEO setup, and two revision rounds.",
   },
   {
     id: "faq-seo",
@@ -1278,7 +1279,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "faq-pricing",
     question: "How much do Brands Nerve services cost?",
     answer:
-      "Starting estimates are Website Design from ₹25,000, SEO from ₹10,000 per month, Social Media Marketing from ₹12,000 per month, Content & Creative from ₹8,000, Graphic Design from ₹5,000, Video Editing from ₹1,500 per video, and AI Videos from ₹3,000 per video. Final pricing depends on project scope and is confirmed before work begins.",
+      "Starting estimates are Website Design from ₹5,000 per page, SEO from ₹10,000 per month, Social Media Marketing from ₹12,000 per month, Content & Creative from ₹8,000, Graphic Design from ₹5,000, Video Editing from ₹1,500 per video, and AI Videos from ₹3,000 per video. Final pricing depends on project scope and is confirmed before work begins.",
   },
   {
     id: "faq-start",
