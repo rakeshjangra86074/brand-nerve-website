@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Fragment, useRef, useState, type PointerEvent } from "react";
-import { ArrowUp, ArrowUpRight, MapPin, Phone } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import {
   FOOTER_COPY,
   FOOTER_LINKS,
@@ -138,6 +138,18 @@ export function Footer() {
                     aria-hidden="true"
                   />
                   <span>{SITE_BRAND.phone}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_BRAND.emailHref}
+                  className="group inline-flex items-center gap-2.5 text-[15px] font-medium text-[var(--bn-text-secondary)] transition-colors hover:text-[var(--bn-gold)]"
+                >
+                  <Mail
+                    className="h-4 w-4 shrink-0 text-[var(--bn-gold)]"
+                    aria-hidden="true"
+                  />
+                  <span className="break-all">{SITE_BRAND.email}</span>
                 </a>
               </li>
               <li className="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-[var(--bn-muted)]">

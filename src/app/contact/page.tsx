@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
 import { SectionDivider } from "@/components/SectionDivider";
@@ -82,9 +82,27 @@ export default function ContactPage() {
                   </div>
                 </a>
 
+                <a
+                  href={SITE_BRAND.emailHref}
+                  style={{ boxShadow: "var(--bn-card-shadow)" }}
+                  className="group flex items-start gap-3.5 rounded-2xl border border-[var(--bn-border)] bg-[var(--bn-card)]/90 p-4 transition-all hover:border-[var(--bn-gold)]/60"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--bn-gold-border)] bg-[var(--bn-gold-soft)] text-[var(--bn-gold)]">
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--bn-subtle)]">
+                      Email Us
+                    </div>
+                    <div className="mt-1 break-all text-[15px] font-semibold text-[var(--bn-text)] transition-colors group-hover:text-[var(--bn-gold)]">
+                      {SITE_BRAND.email}
+                    </div>
+                  </div>
+                </a>
+
                 <div
                   style={{ boxShadow: "var(--bn-card-shadow)" }}
-                  className="flex items-start gap-3.5 rounded-2xl border border-[var(--bn-border)] bg-[var(--bn-card)]/90 p-4"
+                  className="flex items-start gap-3.5 rounded-2xl border border-[var(--bn-border)] bg-[var(--bn-card)]/90 p-4 sm:col-span-2"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--bn-gold-border)] bg-[var(--bn-gold-soft)] text-[var(--bn-gold)]">
                     <MapPin className="h-4 w-4" aria-hidden="true" />

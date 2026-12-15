@@ -21,6 +21,7 @@ export function StructuredData() {
         url: SITE_BRAND.siteUrl,
         sameAs: SOCIAL_LINKS.map((item) => item.href),
         telephone: SITE_BRAND.phone,
+        email: SITE_BRAND.email,
         address: {
           "@type": "PostalAddress",
           streetAddress: SITE_BRAND.structuredAddress.streetAddress,

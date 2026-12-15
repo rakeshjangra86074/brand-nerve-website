@@ -110,6 +110,8 @@ export const SITE_BRAND = {
   areaServed: ["India", "Worldwide"],
   phone: "+91-9588798848",
   phoneHref: "tel:+919588798848",
+  email: "info@brandsnerve.com",
+  emailHref: "mailto:info@brandsnerve.com",
   address: "Sector 11, Gurugram-Haryana 122001",
   structuredAddress: {
     streetAddress: "Sector 11",
