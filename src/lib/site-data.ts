@@ -237,9 +237,9 @@ export const SERVICES: ServiceItem[] = [
     note: "The client provides final website copy and images.",
     ctaLabel: "Discuss Website Design",
     overviewCtaLabel: "Explore Website Design",
-    image: "/images/home/service-web.jpg?v=3",
+    image: "/images/home/service-web.jpg?v=4",
     imageAlt:
-      "Web designer planning a responsive business website wireframe on laptop and sketchbook at a sunlit studio desk",
+      "Sunlit workspace displaying a laptop with a responsive website design layout alongside a smartphone, notebook, pen holder, coffee mug, and potted plant",
   },
   {
     number: "02",
