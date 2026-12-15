@@ -6,20 +6,46 @@ import { ContactForm } from "@/components/ContactForm";
 import { SectionDivider } from "@/components/SectionDivider";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { Section3DScene } from "@/components/Section3DScene";
+import { JsonLd } from "@/components/StructuredData";
 import { CONTACT_COPY, SITE_BRAND } from "@/lib/site-data";
+import {
+  buildBreadcrumbSchema,
+  buildWebPageSchema,
+  createPageMetadata,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+const CONTACT_DESCRIPTION =
+  "Have a website, SEO, social media, content, video editing, or AI video project in mind? Share your goals and start a conversation with Brands Nerve in Gurugram, India.";
+
+export const metadata: Metadata = createPageMetadata({
   title: "Contact Us — Start Your Digital Project",
-  description:
-    "Have a website, SEO, social media, content, video editing, or AI video project in mind? Share your goals and start a conversation with Brands Nerve.",
-  alternates: {
-    canonical: "/contact",
-  },
-};
+  description: CONTACT_DESCRIPTION,
+  path: "/contact",
+  keywords: [
+    "Contact Brands Nerve",
+    "Hire Digital Marketing Agency Gurugram",
+    "Website Design Quote India",
+    "SEO Consultation India",
+  ],
+});
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
+      <JsonLd
+        data={buildWebPageSchema({
+          name: "Contact Brands Nerve",
+          description: CONTACT_DESCRIPTION,
+          path: "/contact",
+          type: "ContactPage",
+        })}
+      />
       <PageHero
         title={CONTACT_COPY.heading}
         breadcrumb="Contact"

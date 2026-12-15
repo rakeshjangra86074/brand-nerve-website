@@ -9,20 +9,47 @@ import {
 } from "@/components/VideoShowcaseSections";
 import { WorkStudioFeatureSection } from "@/components/WorkStudioFeatureSection";
 import { ContactCtaSection } from "@/components/ContactCtaSection";
+import { JsonLd } from "@/components/StructuredData";
 import { WORK_PAGE_COPY } from "@/lib/site-data";
+import {
+  buildBreadcrumbSchema,
+  buildWebPageSchema,
+  createPageMetadata,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Portfolio & Work — Websites, SEO, Video & AI",
-  description:
-    "Explore Brands Nerve’s creative work across responsive website design, SEO foundations, social media marketing, long-form YouTube editing, Shorts, Reels, and AI videos.",
-  alternates: {
-    canonical: "/work",
-  },
-};
+const WORK_DESCRIPTION =
+  "Explore Brands Nerve’s creative work across responsive website design, SEO foundations, social media marketing, long-form YouTube editing, Shorts, Reels, and AI videos.";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "Portfolio & Case Studies — Websites, SEO, Video & AI",
+  description: WORK_DESCRIPTION,
+  path: "/work",
+  keywords: [
+    "Brands Nerve Portfolio",
+    "Website Design Case Studies",
+    "Healthcare SEO Case Studies India",
+    "YouTube Video Editing Showcase",
+    "AI Video Portfolio",
+  ],
+});
 
 export default function WorkPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Work", path: "/work" },
+        ])}
+      />
+      <JsonLd
+        data={buildWebPageSchema({
+          name: "Brands Nerve Portfolio & Case Studies",
+          description: WORK_DESCRIPTION,
+          path: "/work",
+          type: "CollectionPage",
+        })}
+      />
       <PageHero
         title={WORK_PAGE_COPY.heroTitle}
         breadcrumb="Work"

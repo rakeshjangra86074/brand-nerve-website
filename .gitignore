@@ -9,6 +9,8 @@
 
 # Production
 /build
+/dist
+/.sanity
 
 # Misc
 .DS_Store

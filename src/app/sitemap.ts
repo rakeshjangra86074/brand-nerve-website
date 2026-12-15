@@ -1,39 +1,58 @@
 import type { MetadataRoute } from "next";
-import { SITE_BRAND } from "@/lib/site-data";
+import { absoluteUrl } from "@/lib/seo";
+import { getAllPostSlugsForSitemap } from "@/sanity/lib/queries";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+export const dynamic = "force-dynamic";
 
-  return [
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const now = new Date();
+  const blogPosts = await getAllPostSlugsForSitemap();
+
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: SITE_BRAND.siteUrl,
-      lastModified,
+      url: absoluteUrl("/"),
+      lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${SITE_BRAND.siteUrl}/services`,
-      lastModified,
+      url: absoluteUrl("/services"),
+      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${SITE_BRAND.siteUrl}/work`,
-      lastModified,
+      url: absoluteUrl("/work"),
+      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${SITE_BRAND.siteUrl}/about`,
-      lastModified,
+      url: absoluteUrl("/blog"),
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: absoluteUrl("/about"),
+      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${SITE_BRAND.siteUrl}/contact`,
-      lastModified,
+      url: absoluteUrl("/contact"),
+      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
   ];
+
+  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: absoluteUrl(`/blog/${post.slug}`),
+    lastModified: post.updatedAt ? new Date(post.updatedAt) : now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...blogRoutes];
 }
