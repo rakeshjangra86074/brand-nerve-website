@@ -3,9 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Calendar, Clock, Search, Tag } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ContactCtaSection } from "@/components/ContactCtaSection";
-import { BlogStudioBar } from "@/components/BlogStudioBar";
 import { JsonLd } from "@/components/StructuredData";
-import { isSanityConfigured } from "@/sanity/env";
 import { getAllCategories, getAllPosts } from "@/sanity/lib/queries";
 import { getSanityImageUrl } from "@/sanity/lib/image";
 import {
@@ -97,17 +95,14 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         title="Insights built for search & AI visibility."
         breadcrumb="Blog"
         eyebrow="Brands Nerve · Editorial & Insights"
-        subtitle="Practical playbooks on website design, technical SEO, Generative Engine Optimization (GEO), social media, and video production—server-rendered directly from Sanity CMS."
+        subtitle="Practical playbooks on website design, technical SEO, Generative Engine Optimization (GEO), social media, and video production."
         bannerImage="/images/background/services-hero-banner.jpg?v=2"
       />
 
       <section className="relative bg-[var(--bn-bg)] py-14 transition-colors duration-300 sm:py-20">
         <div className="mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10 xl:px-12">
-          {/* Integrated Sanity Studio CMS Control Bar */}
-          <BlogStudioBar isConfigured={isSanityConfigured} />
-
           {/* Search & Category Filter Row */}
-          <div className="mt-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href="/blog"
@@ -165,17 +160,17 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           {posts.length === 0 ? (
             <div className="mt-12 rounded-3xl border border-[var(--bn-border)] bg-[var(--bn-card)] p-10 text-center sm:p-16">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--bn-gold)]">
-                {isSanityConfigured ? "No Matching Posts" : "Sanity CMS Ready"}
+                {q || category ? "No Matching Posts" : "Brands Nerve Journal"}
               </p>
               <h2 className="mt-3 text-2xl font-bold text-[var(--bn-text)] sm:text-3xl">
                 {q || category
                   ? "No articles matched your filter."
-                  : "Publish your first article in Sanity Studio."}
+                  : "Fresh insights are on the way."}
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-base text-[var(--bn-text-secondary)]">
                 {q || category
-                  ? "Try clearing your search filter or browse all published Brands Nerve articles."
-                  : "Use the inline Sanity Studio toolbar above or open /studio to create and publish SEO & GEO optimized blog posts."}
+                  ? "Try clearing your search filter or browse all Brands Nerve articles."
+                  : "We’re preparing practical guides on SEO, GEO, website design, social media, and video growth. Explore our services or reach out in the meantime."}
               </p>
               <div className="mt-7 flex flex-wrap justify-center gap-3">
                 {(q || category) && (
@@ -187,10 +182,10 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                   </Link>
                 )}
                 <Link
-                  href="/studio"
+                  href="/services"
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--bn-gold)] px-6 py-3 text-sm font-bold text-[#0A0A0A] transition-opacity hover:opacity-90"
                 >
-                  Open Sanity Studio
+                  Explore Our Services
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>

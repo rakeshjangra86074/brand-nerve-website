@@ -11,14 +11,12 @@ import {
   Tag,
   User,
 } from "lucide-react";
-import { BlogStudioBar } from "@/components/BlogStudioBar";
 import { ContactCtaSection } from "@/components/ContactCtaSection";
 import {
   extractHeadings,
   PortableTextContent,
 } from "@/components/PortableTextContent";
 import { JsonLd } from "@/components/StructuredData";
-import { isSanityConfigured } from "@/sanity/env";
 import { getSanityImageUrl } from "@/sanity/lib/image";
 import { getPostBySlug, getRelatedPosts } from "@/sanity/lib/queries";
 import {
@@ -171,16 +169,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </nav>
           </div>
 
-          {/* Integrated Sanity Studio Bar for this exact post */}
-          <div className="mt-6">
-            <BlogStudioBar
-              isConfigured={isSanityConfigured}
-              postId={post._id}
-              postTitle={post.title}
-            />
-          </div>
-
-          <article className="mt-10">
+          <article className="mt-8">
             <header>
               {post.categories && post.categories.length > 0 && (
                 <div className="mb-4 flex flex-wrap gap-2">
@@ -329,7 +318,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <PortableTextContent value={post.body} />
                 ) : (
                   <p className="text-base text-[var(--bn-text-secondary)]">
-                    This article is ready for content in Sanity Studio.
+                    Article content coming soon.
                   </p>
                 )}
 
