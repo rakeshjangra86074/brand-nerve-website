@@ -106,7 +106,7 @@ export const SITE_BRAND = {
   name: "Brands Nerve",
   positioning: "Creative Digital Growth Agency",
   tagline: "Clear thinking. Distinctive creative. Digital built to move you forward.",
-  siteUrl: "https://brandsnerve.vercel.app",
+  siteUrl: "https://brandsnerve.com",
   areaServed: ["India", "Worldwide"],
   phone: "+91-9588798848",
   phoneHref: "tel:+919588798848",

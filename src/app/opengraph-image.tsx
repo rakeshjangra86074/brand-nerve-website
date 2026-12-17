@@ -87,7 +87,7 @@ export default function OpenGraphImage() {
         >
           <span>Gurugram, India · Serving Worldwide</span>
           <span style={{ color: "#D4AF37", fontWeight: 700 }}>
-            brandsnerve.vercel.app
+            brandsnerve.com
           </span>
         </div>
       </div>
